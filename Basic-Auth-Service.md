@@ -6,7 +6,7 @@ Basic Auth Service can be used to authenticate users with their phone numbers (M
 
 ## Service Id
 
-rbs.basicauth
+**rbs.basicauth**
 
 ## Actions
 
