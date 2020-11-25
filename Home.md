@@ -12,7 +12,7 @@ RBS is a service middleware for business services.
 
 RBS consists of services which can be reached by RBS-SDK. Some services are:
 
-* Auth Service
+* [Basic Auth Service](Basic-Auth-Service)
 * [Product Service](Product-Service) 
 * Order Service
 
