@@ -5,7 +5,7 @@ RBS is a service middleware for business services.
 # SDK's
 
 * [iOS SDK](ios-sdk) 
-* [JS SDK](js-sdk) 
+* [JS SDK](RBS-JS-SDK) 
 
 
 # Services
