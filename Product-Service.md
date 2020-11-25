@@ -6,9 +6,7 @@
 
 ## Actions
 
-```
-rbs.product.request.GET_PRODUCTS 
-```
+**rbs.product.request.GET_PRODUCTS**
 
 `(productIds:String) -> [Product]`
 
@@ -19,9 +17,8 @@ Example productIds:
 
 ***
 
-```
-rbs.product.request.SEARCH 
-```
+**rbs.product.request.SEARCH**
+
 
 `(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, int, size:int, inStock:bool, sortBy:string = 'price', sortOrder:string = 'desc') -> [Product]`
 
@@ -29,10 +26,21 @@ Search action searches products in projects product catalog.
 
 ***
 
-```
-rbs.product.request.AGGREGATE 
-```
+
+
+**rbs.product.request.AGGREGATE**
+
 
 `(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, inStock:bool) -> [Product]`
 
 Aggregate action fetches the filter aggregations for a search. It is mostly be called together with search action.
+
+***
+
+**rbs.product.request.GET_CATEGORIES**
+
+`() -> CategoryTree`
+
+Returns the category tree for the project.
+
+
