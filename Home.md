@@ -1,3 +1,3 @@
 Welcome to the rbs-docs wiki!
 
-[iOS SDK](ios-sdk)
+[iOS SDK](ios-sdk)* 
