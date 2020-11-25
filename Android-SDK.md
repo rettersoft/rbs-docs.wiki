@@ -3,7 +3,7 @@ val rbs = RBS(applicationContext = applicationContext, projectId = "{PROJECT_ID}
 ```
 
 ```
- rbs.setOnClientAuthStatusChangeListener { rbsClientAuthStatus, rbsUser -> }
+rbs.setOnClientAuthStatusChangeListener { rbsClientAuthStatus, rbsUser -> }
 ```
 
 ```
