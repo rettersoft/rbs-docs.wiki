@@ -2,7 +2,7 @@
 
 ## Models
 
-[Product](dfd)
+[Product](Product-Model)
 
 ## Actions
 
