@@ -1,3 +1,26 @@
-Welcome to the rbs-docs wiki!
+# Retter Business Services (RBS)
 
-[iOS SDK](ios-sdk)* 
+RBS is a service middleware for business services. 
+
+# SDK's
+
+* [iOS SDK](ios-sdk) 
+
+# Services
+
+RBS consists of services which can be reached by RBS-SDK. Some services are:
+
+* Auth Service
+* Product Service
+* Order Service
+
+Each service declares RBS Actions it handles. Actions can be like:
+
+* rbs.oms.request.INSERT_ORDER
+* rbs.basicauth.request.SEND_OTP
+
+
+
+
+
+
