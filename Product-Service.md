@@ -2,7 +2,7 @@
 
 ## Models
 
-[All Product Service Models](Product-Model)
+[All Product Service Models](Product-Service-Models)
 
 ## Actions
 
