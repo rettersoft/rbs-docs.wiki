@@ -39,7 +39,7 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 
 **rbs.product.request.GET_CATEGORIES**
 
-`() -> CategoryTree`
+`(culture:string) -> CategoryTree`
 
 Returns the category tree for the project.
 
