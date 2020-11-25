@@ -10,19 +10,29 @@
 rbs.product.request.GET_PRODUCTS 
 ```
 
-### Params: 
+`(productIds:String) -> [Product]`
 
-(productIds:String)
-
-Example:
+Example productIds:
 
 4600702095791|8714100918425
 
 
-### Returns:
+***
 
-`
-[Product]
-`
+```
+rbs.product.request.SEARCH 
+```
 
+`(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, int, size:int, inStock:bool, sortBy:string = 'price', sortOrder:string = 'desc') -> [Product]`
 
+Search action searches products in projects product catalog.
+
+***
+
+```
+rbs.product.request.AGGREGATE 
+```
+
+`(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, inStock:bool) -> [Product]`
+
+Aggregate action fetches the filter aggregations for a search. It is mostly be called together with search action.
