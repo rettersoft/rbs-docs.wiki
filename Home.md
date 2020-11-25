@@ -6,12 +6,13 @@ RBS is a service middleware for business services.
 
 * [iOS SDK](ios-sdk) 
 
+
 # Services
 
 RBS consists of services which can be reached by RBS-SDK. Some services are:
 
 * Auth Service
-* Product Service
+* [iOS SDK](ios-sdk) 
 * Order Service
 
 Each service declares RBS Actions it handles. Actions can be like:
