@@ -1,0 +1,40 @@
+### Installation
+
+`npm install @rettersoft/rbs-sdk`
+
+### Usage
+
+RBS JS SDK can be used in two types of clients:
+
+1. User Apps: A user app can be any web app for different end user types like: end users, admin users, reporting users etc. 
+2. Services: A service is a RBS service which sends actions to RBS Core service. 
+
+### User initialization
+
+Client can be initialized with a project id. **Project ID** can is a unique id of a project created in RBS developer console.
+
+```
+const rbs = new RBS({
+    projectId: "{PROJECT_ID}"
+})
+```
+
+### Service initialization
+
+```
+const rbs = new RBS({
+    projectId: "{PROJECT_ID}",
+    developerId: "{COMPANY_ID}",
+    serviceId: "{SERVICE_ID}",
+    secretKey: "{SECRET_KEY}"
+})
+```
+
+**Developer Id**: The id of the developer registered in RBS developer console.
+
+**Service Id**: The id of the service this developer has registered in RBS developer console.
+
+**Secret Key**: The secret key generated for this service in RBS developer console.
+
+
+
