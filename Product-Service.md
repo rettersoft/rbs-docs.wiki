@@ -1,5 +1,9 @@
 # RBS Product Service
 
+## Models
+
+[Product](dfd)
+
 ## Actions
 
 ```
