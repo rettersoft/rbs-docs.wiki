@@ -22,6 +22,7 @@ Each service declares RBS Actions it handles. Actions can be like:
 * rbs.oms.request.INSERT_ORDER
 * rbs.basicauth.request.SEND_OTP
 
+[Developing a service](Developing-a-service)
 
 
 
