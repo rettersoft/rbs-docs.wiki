@@ -26,10 +26,12 @@ Every RBS service declares a manifest file to list events and requests it receiv
 
 ### Handlers
 
-There should be two types of handlers in your manifest. 
+There should be two handlers in your manifest. 
 
-* API Handlers: will handle actions having an actionType 'request'
-* Event Handlers: will handle actions having an actionType 'event'
+* API Handler: will handle actions having an actionType 'request'
+* Event Handler: will handle actions having an actionType 'event'
+
+### Actions
 
 Actions are formatted like:
 
@@ -52,6 +54,10 @@ Every action sent from RBS to a service has the following header values:
 * X-Rbs-ServiceId : If X-Rbs-Identity belongs to a service, this is the id of that service.
 * X-Rbs-UserId : If X-Rbs-Identity belongs to a user role (will be described later) this is the id of that user.
 * Authorization : JWT token which is signed by RBS with the secretKey in manifest file. Every service has a different secret stored in RBS.
+
+### Action Payload
+
+Data sent for this action is sent in body of this request.
 
 ### X-Rbs-Identity
 
@@ -136,14 +142,38 @@ A special user role should be defined in userRoles section if this service needs
 }
 ```
 
-This manifest states that anonymous users can send **rbs.basicauth.request.LOGIN** action to this service.
+This manifest states that anonymous users can send `rbs.basicauth.request.LOGIN` action to this service.
 
 
 ### A typical flow for creating users
 
-1. A service receives an action from an anonymous user.
+1. A service receives an action from an anonymous user. For example: `rbs.basicauth.request.LOGIN`
+2. Service validates some kind of credentials sent in action payload. This could be a SMS authentication or a users email and password. Some kind of authentication mechanism only this service is familiar with. 
+3. If the service is satisfied with credentials, it uses RBS SDK to send an ACTION to rbs.core service. This action is: `rbs.core.request.GENERATE_CUSTOM_TOKEN`. 
 
+**userId and userRole should be sent.**
 
+```
+rbs.send({
+    action: 'rbs.core.request.GENERATE_CUSTOM_TOKEN',
+    data: {
+        userId,
+        userRoleId: 'enduser'
+    },
+    onSuccess: (resp:any) => {
 
+    },
+    onError: (e:any) => {
+
+    }
+})
+```
+
+**userId** is an arbitrary user id created by this service.
+
+**userRoleId** is the ID of the role in service manifest userRoles list. It cannot be anonymous. That is reserved.
+
+4. `rbs.core.request.GENERATE_CUSTOM_TOKEN` action returns a custom token with a 30 seconds expiration date. Service returns this token to the anonymous user who sent the action: `rbs.basicauth.request.LOGIN` in this example.
+5. Upon receiving this customToken this anonymous user uses RBS SDK authenticateWithCustomToken method. At that point this user is not an anonymous user anymore but is authenticated as the user with **userId**.
 
 
