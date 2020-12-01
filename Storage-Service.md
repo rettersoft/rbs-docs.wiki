@@ -1,1 +1,15 @@
-Storage Service
+# RBS Storage Service
+
+## Models
+
+
+
+## Actions
+
+**rbs.storage.request.PUT_IMAGE**
+
+Put an image type of jpeg, jpg, png with base64 enconding.
+
+***
+
+
