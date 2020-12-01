@@ -8,7 +8,8 @@
 
 **rbs.storage.request.PUT_IMAGE**
 
-Put an image type of jpeg, jpg, png with base64 enconding.
+Put an image type of jpeg, jpg, png with base64 enconding. 
+Action payload is **ImageConfig** model
 
 ***
 
