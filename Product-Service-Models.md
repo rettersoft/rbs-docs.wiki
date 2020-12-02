@@ -106,6 +106,7 @@ Product {
 
 ```
 CategoryLayout {
+    name?: string
     categories: Array<string>
     widgets: Array<CategoryLayoutWidget>
 }
@@ -271,5 +272,27 @@ Stock {
     merchantId: string,
     variant: string,
     qty: number
+}
+```
+
+```
+ProjectSearchConfiguration {
+    projectId?: string
+    lastUpdate?: number
+    rootCategoryId: string // "B2B"
+    currency: string // USD
+    filters: Array<Filter> // []
+    searchProjectionFields: Array<string> // []
+    textSearchFields: Array<TextSearchField> // []
+    textSearchPrefixLength?: number,
+    textSearchFuzziness?: string,
+    locales: Array<string> // ["en_US"]
+    loc_keys: any // {}
+    lists?: Array<List> // []
+    defaultMerchantId?: string
+    defaultMerchantPriceFieldName?: string
+    defaultMerchantDiscountedPriceFieldName?: string
+    layouts?: Array<CategoryLayout>
+    updateToken?: string
 }
 ```
