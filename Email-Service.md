@@ -21,3 +21,6 @@ Example:
 
 ***
 
+**rbs.email.request.ADMIN_UPDATE_CONFIG**
+
+`(fromAddress:string,updateToken:string)`
