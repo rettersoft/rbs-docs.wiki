@@ -106,7 +106,7 @@ Product {
 
 ```
 CategoryLayout {
-    name?: string
+    layoutName?: string
     categories: Array<string>
     widgets: Array<CategoryLayoutWidget>
 }
