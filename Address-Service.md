@@ -8,7 +8,7 @@ AddressInput has following attributes.
 
 ```typescript
 {
-    addressId: string
+    addressId?: string // If you prefer auto-generated ID, please do not send addressId to create a new address
     name: string
     userId?: string // This attribute is for admin access only.
     recipient?: string
