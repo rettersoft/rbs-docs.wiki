@@ -1,4 +1,4 @@
-# Address Service
+# RBS Address Service
 
 This service provides queries and mutations for address-related data.
 
@@ -8,9 +8,9 @@ AddressInput has following attributes.
 
 ```typescript
 {
-    userId: string
     addressId: string
     name: string
+    userId?: string // This attribute is for admin access only.
     recipient?: string
     note?: string
     country?: string
@@ -21,7 +21,7 @@ AddressInput has following attributes.
     building?: string
     floor?: string
     door?: string
-    zipCode?: string
+    postalCode?: string
     lat?: number
     lng?: number
     acc?: number
@@ -39,35 +39,39 @@ AddressInput has following attributes.
 
 **rbs.address.request.GET_CITIES :** returns cities by country
 
-GET ?country=TR
+country: CountryId
+
+**Example:** { "country": "TR" }
 ***
 
 **rbs.address.request.GET_DISTRICTS :** returns districts by city
 
-GET ?city=TR_ISTANBUL
+city: CityId
+
+**Example:** { "city": "TR_ISTANBUL" }
 ***
 
 **rbs.address.request.GET_NEIGHBORHOODS :** returns neighborhoods by district
 
-GET ?district=TR_ISTANBUL_ATASEHIR
+district: DistrictId
+
+**Example:** { "district": "TR_ISTANBUL_ATASEHIR" }
 
 ## Working With Users' Addresses
 
 **rbs.address.request.UPSERT_ADDRESS :** inserts a new address or updates an existing address
 
-POST/PUT {AddressInput}
 ***
 
 **rbs.address.request.LIST_ADDRESSES :** returns list of user's addresses
 
-GET ?addressId=ADDRESS_ID
 ***
 
 **rbs.address.request.GET_ADDRESS :** returns an address of a user
 
-GET ?addressId=ADDRESS_ID
+addressId: ADDRESS_ID
 ***
 
 **rbs.address.request.REMOVE_ADDRESS :** removes an existing address from an existing user
 
-DELETE ?addressId=ADDRESS_ID
+addressId: ADDRESS_ID
