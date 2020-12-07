@@ -37,15 +37,15 @@ Actions are formatted like:
 
 **{COMPANY_ID}.{MODEL_NAME}.{ACTION_TYPE}.{ACTION_NAME}**
 
-COMPANY_ID: A company which created this action. Any company or any developer can handle any action as long as it is installed by project owner. For instance if a company wants to receive `rbs.order.event.ORDER_CREATED` then they list this permission in their manifest file. If installed by project owner these events will be sent to service api handler.
-MODEL_NAME: A model name for which the action is related to. For instance it could be: order, shipment, payment etc.
-ACTION_TYPE: request | event
-ACTION_NAME: Name of action. SEND_EMAIL, ORDER_CREATED etc.
+* COMPANY_ID: A company which created this action. Any company or any developer can handle any action as long as it is installed by project owner. For instance if a company wants to receive `rbs.order.event.ORDER_CREATED` then they list this permission in their manifest file. If installed by project owner these events will be sent to service api handler.
+* MODEL_NAME: A model name for which the action is related to. For instance it could be: order, shipment, payment etc.
+* ACTION_TYPE: request | event
+* ACTION_NAME: Name of action. SEND_EMAIL, ORDER_CREATED etc.
 
 
 Examples: 
-rbs.notification.request.SEND_EMAIL
-rbs.notification.event.EMAIL_SENT
+* rbs.notification.request.SEND_EMAIL
+* rbs.notification.event.EMAIL_SENT
 
 
 ### Action Headers
