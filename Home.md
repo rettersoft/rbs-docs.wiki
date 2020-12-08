@@ -16,6 +16,7 @@ RBS consists of services which can be reached by RBS-SDK. Some services are:
 * [Basic Auth Service](Basic-Auth-Service)
 * [Product Service](Product-Service) 
 * [Address Service](Address-Service) 
+* [Logistics Service](Logistics-Service) 
 * Order Service
 
 Each service declares RBS Actions it handles. Actions can be like:
