@@ -22,16 +22,17 @@ Point {
 
 Circle {
     center: Point
-    radius: number
+    radius: number // in meters
 }
 
 LocationRule {
-    polygon?: Point[]
-    circle?: Circle
+    // You should provide one of these
+    polygon?: Point[] // polygon: [{ lat: 41, lng: 29 }, { lat: 42, lng: 28 }, { lat: 43, lng: 27 }, { lat: 41, lng: 29 }]
+    circle?: Circle // circle: { center: { lat: 41, lng: 29 }, radius: 5000 }
 }
 
 ZoneRule {
-    // You should provide at least one of these
+    // You should provide one of these
     addr?: AddressRule // addr: { city: { IN: ['İSTANBUL'] }, district: { NIN: ['KADIKÖY'] } }
     loc?: LocationRule // loc: { circle: { center: { lat: 41, lng: 29 }, radius: 5000 } }
 }
