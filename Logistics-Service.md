@@ -4,7 +4,7 @@ This service provides queries and mutations for zones and stores.
 
 ## Models
 
-ZoneInput has following attributes.
+StoreInput has following attributes.
 
 ```typescript
 {
