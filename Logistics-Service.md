@@ -4,10 +4,39 @@ This service provides queries and mutations for zones and stores.
 
 ## Models
 
-ZoneInput has following attributes.
+Zone models have following attributes.
 
 ```typescript
-{
+Condition {
+    [operator: string]: string[] // operator might be IN or NIN (not in)
+}
+
+AddressRule {
+    [key: string]: Condition // key might be an attribute in Address model like city, district, etc.
+}
+
+Point {
+    lat: number
+    lng: number
+}
+
+Circle {
+    center: Point
+    radius: number
+}
+
+LocationRule {
+    polygon?: Point[]
+    circle?: Circle
+}
+
+ZoneRule {
+    // You should provide at least one of these
+    addr?: AddressRule // addr: { city: { IN: ['İSTANBUL'], NIN: ['İZMİR'] } }
+    loc?: LocationRule // loc: { circle: { center: { lat: 41, lng: 29 }, radius: 5000 } }
+}
+
+ZoneInput {
     zoneId?: string // If you prefer auto-generated ID, please do not send zoneId to create a new zone
     name: string
     rules?: ZoneRule[] = []
@@ -18,10 +47,10 @@ ZoneInput has following attributes.
 }
 ```
 
-StoreInput has following attributes.
+Store models have following attributes.
 
 ```typescript
-{
+StoreInput {
     storeId?: string // If you prefer auto-generated ID, please do not send storeId to create a new store
     merchantId: string
     name: string
