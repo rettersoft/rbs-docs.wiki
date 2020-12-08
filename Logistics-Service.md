@@ -62,7 +62,10 @@ StoreInput {
 }
 ```
 
-**Notes :** ZoneRule and StoreRule models are still in progress
+**Notes :**
+
+- ZoneRule and StoreRule models are still in progress
+- Rule validation are not completed yet. So, please make sure you have correct set of rules for each record.
 
 ## Working With Zones
 
