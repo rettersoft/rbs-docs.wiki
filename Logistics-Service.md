@@ -32,7 +32,7 @@ LocationRule {
 
 ZoneRule {
     // You should provide at least one of these
-    addr?: AddressRule // addr: { city: { IN: ['İSTANBUL'], NIN: ['İZMİR'] } }
+    addr?: AddressRule // addr: { city: { IN: ['İSTANBUL'] }, district: { NIN: ['KADIKÖY'] } }
     loc?: LocationRule // loc: { circle: { center: { lat: 41, lng: 29 }, radius: 5000 } }
 }
 
