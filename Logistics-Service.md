@@ -1,0 +1,77 @@
+# RBS Logistics Service
+
+This service provides queries and mutations for zones and stores.
+
+## Models
+
+ZoneInput has following attributes.
+
+```typescript
+{
+    zoneId?: string // If you prefer auto-generated ID, please do not send zoneId to create a new zone
+    name: string
+    rules?: ZoneRule[] = []
+    all?: boolean // set true if you want to test rules by AND instead of OR
+    fee?: ServiceFee // this amount might be overwritten by shipment company rules
+    order?: number = 0
+    deleted?: boolean // There is only soft delete
+}
+```
+
+ZoneInput has following attributes.
+
+```typescript
+{
+    storeId?: string // If you prefer auto-generated ID, please do not send storeId to create a new store
+    merchantId: string
+    name: string
+    zones: string[] = []
+    rules?: StoreRule[] = []
+    all?: boolean // set true if you want to test rules by AND instead of OR
+    deleted?: boolean // There is only soft delete
+}
+```
+
+**Notes :** ZoneRule and StoreRule models are still in progress
+
+## Working With Zones
+
+**rbs.logistics.request.UPSERT_ZONE :** inserts a new zone or updates an existing zone
+
+**Example Response :** { "zoneId": "ZONE_ID", "created": true }
+***
+
+**rbs.logistics.request.LIST_ZONES :** returns list of zones
+
+**Example Response :** [{"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}]
+***
+
+**rbs.logistics.request.GET_ZONE :** returns a zone
+
+zoneId: ZONE_ID
+
+**Example Response :** {"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}
+***
+
+## Working With Stores
+
+**rbs.logistics.request.UPSERT_STORE :** inserts a new store or updates an existing store
+
+**Example Response :** { "merchantId": "MERCHANT_ID", "storeId": "STORE_ID", "created": true }
+***
+
+**rbs.logistics.request.LIST_STORES :** returns list of stores
+
+merchantId: MERCHANT_ID
+
+**Example Response :** [{"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}]
+***
+
+**rbs.logistics.request.GET_STORE :** returns a store
+
+merchantId: MERCHANT_ID
+
+storeId: STORE_ID
+
+**Example Response :** {"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}
+***
