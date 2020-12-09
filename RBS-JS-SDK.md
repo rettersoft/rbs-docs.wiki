@@ -36,5 +36,14 @@ const rbs = new RBS({
 
 **Secret Key**: The secret key generated for this service in RBS developer console.
 
+### Rbs Url
 
+Base RBS url for the SDK to connect to. For apps which live in RBS Cloud, this parameter should not be given. 
+
+```
+const rbs = new RBS({
+    projectId: "{PROJECT_ID}",
+    rbsUrl: "https://core.rettermobile.com" // Default value
+})
+```
 
