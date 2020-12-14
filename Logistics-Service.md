@@ -43,6 +43,7 @@ ZoneInput {
     rules?: ZoneRule[] = []
     all?: boolean // set true if you want to test rules by AND instead of OR
     fee?: ServiceFee // this amount might be overwritten by shipment company rules
+    timezone?: number = 0
     order?: number = 0
     deleted?: boolean // There is only soft delete
 }
@@ -65,7 +66,7 @@ StoreInput {
 **Notes :**
 
 - ZoneRule and StoreRule models are still in progress
-- Rule validations are not completed yet. So, please make sure you have correct set of rules for each record.
+- Rule validation are not completed yet. So, please make sure you have correct set of rules for each record.
 
 ## Working With Zones
 
@@ -76,14 +77,25 @@ StoreInput {
 
 **rbs.logistics.request.LIST_ZONES :** returns list of zones
 
-**Example Response :** [{"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}]
+**Example Response :** [{"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test","timezone":3}]
 ***
 
 **rbs.logistics.request.GET_ZONE :** returns a zone
 
 zoneId: ZONE_ID
 
-**Example Response :** {"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}
+**Example Response :** {"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test","timezone":3}
+***
+
+**rbs.logistics.request.LOCATE_ZONE :** returns a zoneId by address or location
+
+{ address: ADDRESS, location: LOCATION }
+
+**Example Request :** { "address": { "city": "İstanbul", "district": "Ataşehir" } }
+
+**Example Request :** { "location": { "lat": 41, "lng": 29 } }
+
+**Example Response :** {"zoneId":"01ERVD8Z3A827Z1MGMSEQH0R6Z"}
 ***
 
 ## Working With Stores
