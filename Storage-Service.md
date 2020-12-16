@@ -20,8 +20,8 @@ response:
         "serviceId": "rbs.storage",
         "response": {
             "assets": [
-                "https://cdn-test.rettermobile.com/images/7b7ecec721d54629bed1d3b1aec210e8/laskdlaksdlaklsd/91283091283",
-                "https://cdn-test.rettermobile.com/images/7b7ecec721d54629bed1d3b1aec210e8/laskdlaksdlaklsd/lkalsdjlkad"
+                "https://cdn-test.rettermobile.com/images/{projectId}/{alias}/{resizeConfig.guid}",
+                "https://cdn-test.rettermobile.com/images/{projectId}/{alias}/{resizeConfig.guid}"
             ]
         }
     }
