@@ -52,6 +52,29 @@ ZoneInput {
 Store models have following attributes.
 
 ```typescript
+MultiSelectionRule {
+    values: string[]
+    all: boolean
+}
+
+StoreRule {
+    types: string[] // ? shipment types: CARGO, RESERVED, ON_DEMAND, SELF
+    providers: string[] // ? shipment providers: YURTICI_KARGO, 34ABC123, 34DEF321
+    days?: string[] // ? [ 1, 2, 3, 4, 5, 6, 7 ] days of week
+    slots?: Slot[] // ? available slots [ [ '10:00', '12:00' ], [ '12:00', '14:00' ] ]
+    zones?: string[]
+    capacity?: number
+    fee?: number
+
+    minOrderCount?: number
+    minCartTotal?: number
+    maxCartWeight?: number
+    maxCartVolume?: number
+    category?: MultiSelectionRule // ? category { values: [ 'cold-chain' ] }
+    tag?: MultiSelectionRule // ? tag { values: [ 'tag-1', 'tag-2' ] }
+    segment?: MultiSelectionRule // ? segment { values: [ 'elite' ] }
+}
+
 StoreInput {
     storeId?: string // If you prefer auto-generated ID, please do not send storeId to create a new store
     merchantId: string
@@ -59,6 +82,20 @@ StoreInput {
     zones: string[] = []
     rules?: StoreRule[] = []
     all?: boolean // set true if you want to test rules by AND instead of OR
+    deleted?: boolean // There is only soft delete
+}
+```
+
+Shipment provider models have following attributes.
+
+```typescript
+ShipmentProviderInput {
+    storeId: string
+    shipmentType: string
+    merchantId?: string
+    providerId?: string // If you prefer auto-generated ID, please do not send storeId to create a new store
+    data: any // this might include 3rd party integration details
+    name?: string
     deleted?: boolean // There is only soft delete
 }
 ```
@@ -120,3 +157,87 @@ storeId: STORE_ID
 
 **Example Response :** {"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}
 ***
+
+## Working With Shipment Providers
+
+**rbs.logistics.request.UPSERT_SHIPMENT_PROVIDER :** inserts a new shipment provider or updates an existing shipment provider
+
+**Example Response :** { "shipmentType": "SHIPMENT_TYPE", "providerId": "PROVIDER_ID", "created": true }
+***
+
+**rbs.logistics.request.LIST_SHIPMENT_PROVIDERS :** returns list of shipment providers
+
+merchantId: MERCHANT_ID
+
+storeId: STORE_ID
+
+**Example Response :** [{"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}]
+***
+
+**rbs.logistics.request.GET_SHIPMENT_PROVIDER :** returns a shipment provider
+
+merchantId: MERCHANT_ID
+
+storeId: STORE_ID
+
+shipmentType: SHIPMENT_TYPE
+
+providerId: PROVIDER_ID
+
+**Example Response :** {"merchantId": "MERCHANT_ID", "storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z", "shipmentType":"CARGO",
+"providerId": "PROVIDER_ID", "name": "Logistics Company", "data": {}}
+***
+
+### Example Store Rules
+
+```typescript
+StoreRule {
+    types: ['CARGO']
+    providers: ['YURTICI_KARGO', 'ARAS_KARGO']
+    days: ['1', '2', '3', '4', '5', '6', '7']
+    slots: [ [ '10:00', '12:00' ], [ '12:00', '14:00' ] ]
+    zones: ['ZONE1']
+    capacity: 100
+    fee: 6.99
+}
+
+StoreRule {
+    types: ['CARGO']
+    providers: ['YURTICI_KARGO', 'SURAT_KARGO']
+    days: ['1', '2', '3', '4', '5', '6']
+    slots: [ [ '10:00', '13:00' ], [ '14:00', '17:00' ] ]
+    zones: ['ZONE2']
+    capacity: 85
+    fee: 5.99
+}
+
+StoreRule {
+    types: ['RESERVED']
+    providers: []
+    days: ['1', '2', '3', '4', '5', '6', '7']
+    slots: [ [ '10:00', '12:00' ], [ '12:00', '14:00' ], [ '14:00', '16:00' ], [ '16:00', '18:00' ] ]
+    zones: ['ZONE1', 'ZONE2']
+    capacity: 150
+    fee: 8.99
+}
+
+StoreRule {
+    types: ['ON_DEMAND']
+    providers: ['MOTOR1', 'MOTOR2', 'MOTOR3']
+    days: ['1', '2', '3', '4', '5', '6', '7']
+    slots: []
+    zones: ['ZONE2']
+    capacity: 3
+    fee: 9.99
+}
+
+StoreRule {
+    types: ['SELF']
+    providers: []
+    days: ['1', '2', '3', '4', '5', '6', '7']
+    slots: [ [ '10:00', '18:00' ] ]
+    zones: ['ZONE1']
+    capacity: 50
+    fee: 0
+}
+```
