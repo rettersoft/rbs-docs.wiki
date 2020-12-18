@@ -252,11 +252,11 @@ To accomplish that, a pool configuration might be groups of separated pool combi
 
 ```json
 [
-    [set of options for all products in cart],
-    [
+    [/* set of options for all products in cart */],
+    [/*
         set of options for subset of products in cart,
         set of options for rest of products in cart
-    ],
+    */],
 ]
 ```
 
