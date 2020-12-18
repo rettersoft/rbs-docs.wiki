@@ -62,6 +62,7 @@ StoreRule {
     providers: string[] // ? shipment providers: YURTICI_KARGO, 34ABC123, 34DEF321
     days?: string[] // ? [ 1, 2, 3, 4, 5, 6, 7 ] days of week
     slots?: Slot[] // ? available slots [ [ '10:00', '12:00' ], [ '12:00', '14:00' ] ]
+    time?: { slot: Slot, in: number } // ? { slot: [ '10:00', '18:00' ], in: 90 }
     zones?: string[]
     capacity?: number
     fee?: number
@@ -270,12 +271,6 @@ To accomplish that, a pool configuration might be groups of separated pool combi
                     "type": "RESERVED",
                     "fee": 6,
                     "slots": {
-                        "2020-12-17": [
-                            ["10:00", "12:00"],
-                            ["12:00", "14:00"],
-                            ["14:00", "16:00"],
-                            ["16:00", "18:00"]
-                        ],
                         "2020-12-18": [
                             ["10:00", "12:00"],
                             ["12:00", "14:00"],
@@ -293,10 +288,20 @@ To accomplish that, a pool configuration might be groups of separated pool combi
                             ["12:00", "14:00"],
                             ["14:00", "16:00"],
                             ["16:00", "18:00"]
+                        ],
+                        "2020-12-21": [
+                            ["10:00", "12:00"],
+                            ["12:00", "14:00"],
+                            ["14:00", "16:00"],
+                            ["16:00", "18:00"]
                         ]
                     }
                 },
-                { "type": "ON_DEMAND", "provider": "MOTOR#34ABC123", "fee": 6 }
+                {
+                    "type": "ON_DEMAND",
+                    "fee": 6,
+                    "slots": { "2020-12-18": [["18:30", "20:00"]] }
+                }
             ]
         }
     ],
@@ -310,7 +315,13 @@ To accomplish that, a pool configuration might be groups of separated pool combi
         },
         {
             "products": ["p3"],
-            "options": [{ "type": "ON_DEMAND", "provider": "MOTOR#34ABC123", "fee": 6 }]
+            "options": [
+                {
+                    "type": "ON_DEMAND",
+                    "fee": 6,
+                    "slots": { "2020-12-18": [["18:30", "20:00"]] }
+                }
+            ]
         }
     ]
 ]
