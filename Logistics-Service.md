@@ -58,11 +58,12 @@ MultiSelectionRule {
 }
 
 StoreRule {
-    types: string[] // ? shipment types: CARGO, RESERVED, ON_DEMAND, SELF
-    providers: string[] // ? shipment providers: YURTICI_KARGO, 34ABC123, 34DEF321
-    days?: string[] // ? [ 1, 2, 3, 4, 5, 6, 7 ] days of week
-    slots?: Slot[] // ? available slots [ [ '10:00', '12:00' ], [ '12:00', '14:00' ] ]
-    time?: { slot: Slot, in: number } // ? { slot: [ '10:00', '18:00' ], in: 90 }
+    types: string[] // shipment types: CARGO, RESERVED, ON_DEMAND, SELF
+    providers: string[] // shipment providers: YURTICI_KARGO, 34ABC123, 34DEF321
+    days?: string[] // [ 1, 2, 3, 4, 5, 6, 7 ] days of week
+    slots?: Slot[] // available slots [ [ '10:00', '12:00' ], [ '12:00', '14:00' ] ]
+    cutoff?: number // in minutes
+    time?: { slot: Slot, in: number } // { slot: [ '10:00', '18:00' ], in: 90 }
     zones?: string[]
     capacity?: number
     fee?: number
@@ -71,9 +72,9 @@ StoreRule {
     minCartTotal?: number
     maxCartWeight?: number
     maxCartVolume?: number
-    category?: MultiSelectionRule // ? category { values: [ 'cold-chain' ] }
-    tag?: MultiSelectionRule // ? tag { values: [ 'tag-1', 'tag-2' ] }
-    segment?: MultiSelectionRule // ? segment { values: [ 'elite' ] }
+    category?: MultiSelectionRule // category { values: [ 'cold-chain' ] }
+    tag?: MultiSelectionRule // tag { values: [ 'tag-1', 'tag-2' ] }
+    segment?: MultiSelectionRule // segment { values: [ 'elite' ] }
 }
 
 StoreInput {
