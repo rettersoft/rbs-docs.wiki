@@ -250,13 +250,13 @@ A shipment pool is a set of various delivery options.
 Pool configurations must cover all products in the cart.
 To accomplish that, a pool configuration might be groups of separated pool combinations for subsets of products in the cart.
 
-```javascript
+```text
 [
-    [/* set of options for all products in cart */],
-    [/*
+    [ set of options for all products in cart ],
+    [
         set of options for subset of products in cart,
         set of options for rest of products in cart
-    */],
+    ],
 ]
 ```
 
