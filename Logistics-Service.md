@@ -158,37 +158,9 @@ storeId: STORE_ID
 **Example Response :** {"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}
 ***
 
-## Working With Shipment Providers
-
-**rbs.logistics.request.UPSERT_SHIPMENT_PROVIDER :** inserts a new shipment provider or updates an existing shipment provider
-
-**Example Response :** { "shipmentType": "SHIPMENT_TYPE", "providerId": "PROVIDER_ID", "created": true }
-***
-
-**rbs.logistics.request.LIST_SHIPMENT_PROVIDERS :** returns list of shipment providers
-
-merchantId: MERCHANT_ID
-
-storeId: STORE_ID
-
-**Example Response :** [{"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}]
-***
-
-**rbs.logistics.request.GET_SHIPMENT_PROVIDER :** returns a shipment provider
-
-merchantId: MERCHANT_ID
-
-storeId: STORE_ID
-
-shipmentType: SHIPMENT_TYPE
-
-providerId: PROVIDER_ID
-
-**Example Response :** {"merchantId": "MERCHANT_ID", "storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z", "shipmentType":"CARGO",
-"providerId": "PROVIDER_ID", "name": "Logistics Company", "data": {}}
-***
-
 ### Example Store Rules
+
+It's possible to create various combinations of store rules to manage pools.
 
 ```typescript
 StoreRule {
@@ -241,3 +213,105 @@ StoreRule {
     fee: 0
 }
 ```
+
+## Working With Shipment Providers
+
+**rbs.logistics.request.UPSERT_SHIPMENT_PROVIDER :** inserts a new shipment provider or updates an existing shipment provider
+
+**Example Response :** { "shipmentType": "SHIPMENT_TYPE", "providerId": "PROVIDER_ID", "created": true }
+***
+
+**rbs.logistics.request.LIST_SHIPMENT_PROVIDERS :** returns list of shipment providers
+
+merchantId: MERCHANT_ID
+
+storeId: STORE_ID
+
+**Example Response :** [{"merchantId": "MERCHANT_ID","storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z","name":"Test"}]
+***
+
+**rbs.logistics.request.GET_SHIPMENT_PROVIDER :** returns a shipment provider
+
+merchantId: MERCHANT_ID
+
+storeId: STORE_ID
+
+shipmentType: SHIPMENT_TYPE
+
+providerId: PROVIDER_ID
+
+**Example Response :** {"merchantId": "MERCHANT_ID", "storeId":"01ERVD8Z3A827Z1MGMSEQH0R6Z", "shipmentType":"CARGO",
+"providerId": "PROVIDER_ID", "name": "Logistics Company", "data": {}}
+***
+
+## Working With Shipment Pools
+
+A shipment pool is a set of various delivery options.
+Pool configurations must cover all products in the cart.
+To accomplish that, a pool configuration might be groups of separated pool combinations for subsets of products in the cart.
+
+```json
+[
+    [set of options for all products in cart],
+    [
+        set of options for subset of products in cart,
+        set of options for rest of products in cart
+    ],
+]
+```
+
+```json
+[
+    [
+        {
+            "products": ["p1", "p2", "p3"],
+            "options": [
+                {
+                    "type": "RESERVED",
+                    "fee": 6,
+                    "slots": {
+                        "2020-12-17": [
+                            ["10:00", "12:00"],
+                            ["12:00", "14:00"],
+                            ["14:00", "16:00"],
+                            ["16:00", "18:00"]
+                        ],
+                        "2020-12-18": [
+                            ["10:00", "12:00"],
+                            ["12:00", "14:00"],
+                            ["14:00", "16:00"],
+                            ["16:00", "18:00"]
+                        ],
+                        "2020-12-19": [
+                            ["10:00", "12:00"],
+                            ["12:00", "14:00"],
+                            ["14:00", "16:00"],
+                            ["16:00", "18:00"]
+                        ],
+                        "2020-12-20": [
+                            ["10:00", "12:00"],
+                            ["12:00", "14:00"],
+                            ["14:00", "16:00"],
+                            ["16:00", "18:00"]
+                        ]
+                    }
+                },
+                { "type": "ON_DEMAND", "provider": "MOTOR#34ABC123", "fee": 6 }
+            ]
+        }
+    ],
+    [
+        {
+            "products": ["p1", "p2"],
+            "options": [
+                { "type": "CARGO", "provider": "YURTICI_KARGO", "fee": 9 },
+                { "type": "CARGO", "provider": "ARAS_KARGO", "fee": 9 }
+            ]
+        },
+        {
+            "products": ["p3"],
+            "options": [{ "type": "ON_DEMAND", "provider": "MOTOR#34ABC123", "fee": 6 }]
+        }
+    ]
+]
+````
