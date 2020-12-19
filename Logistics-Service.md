@@ -252,6 +252,10 @@ A shipment pool is a set of various delivery options.
 Pool configurations must cover all products in the cart.
 To accomplish that, a pool configuration might be groups of separated pool combinations for subsets of products in the cart.
 
+**rbs.logistics.request.GET_POOLS :** returns available pool configurations
+
+{ cartId: CART_ID, zoneId: ZONE_ID }
+
 ```text
 [
     [ set of options for all products in cart ],
