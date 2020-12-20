@@ -334,7 +334,8 @@ To accomplish that, a pool configuration might be groups of separated pool combi
 
 ### Validating Selected Shipment Pool in OMS
 
-If you provide "selected pool" with rest of the original pooler input, algorithm checks if provided configuration is valid end responds with suitable stores. Thus, OMS would be able to call WMS to decrease stocks according to cart items.
+If you provide "selected pool" with rest of the original pooler input, algorithm checks if provided configuration is valid and responds with suitable stores. Thus, OMS would be able to call WMS to decrease stocks according to cart items.
+
 *Requests from end users with pool parameter will be rejected immediately.*
 
 ```typescript
