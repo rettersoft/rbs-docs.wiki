@@ -331,3 +331,42 @@ To accomplish that, a pool configuration might be groups of separated pool combi
     ]
 ]
 ````
+
+### Validating Selected Shipment Pool in OMS
+
+If you provide "selected pool" with rest of the original pooler input, algorithm checks if provided configuration is valid end responds with suitable stores. Thus, OMS would be able to call WMS to decrease stocks according to cart items.
+*Requests from end users with pool parameter will be rejected immediately.*
+
+```typescript
+SelectedPool {
+    type: string
+    provider?: string
+    day?: string
+    slot?: Slot
+}
+```
+
+**rbs.logistics.request.GET_POOLS :** returns available store(s) for selected pool configuration
+
+{ cartId: CART_ID, zoneId: ZONE_ID, pool: SELECTED_POOL }
+
+```json
+[
+    [
+        {
+            "products": ["p1", "p2", "p3"],
+            "storeId": "STORE_1",
+        }
+    ],
+    [
+        {
+            "products": ["p1", "p2"],
+            "storeId": "STORE_1",
+        },
+        {
+            "products": ["p3"],
+            "storeId": "STORE_2",
+        }
+    ]
+]
+````
