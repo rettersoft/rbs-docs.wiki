@@ -44,13 +44,10 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 Returns the category tree for the project.
 
 ## Attribute types
-`
-ID = "ID", 
+`ID = "ID", 
 IMAGE = "IMAGE",
 TEXT = "TEXT",
 LONG_TEXT = "LONG_TEXT",
 NUMBER = "NUMBER",
 BOOL = "BOOL",
-LIST = "LIST"
-
-`
+LIST = "LIST"`
