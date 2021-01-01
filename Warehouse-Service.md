@@ -250,7 +250,7 @@ StockFilter {
 
 ***
 
-**rbs.wms.request.COMMIT_STOCK :** commits reserved products as sold
+**rbs.wms.request.COMMIT_STOCK :** commits reserved products into "sold" pool
 
 **Example Request :**
 
@@ -280,3 +280,164 @@ StockFilter {
 ```
 
 ***
+
+**rbs.wms.request.MOVE_STOCK :** moves products between two different stock pools
+
+**Example Request :**
+
+```typescript
+{
+    "from": {
+        "type": "SOLD",
+        "merchantId": "DEFAULT",
+        "storeId": "STORE_A",
+        "variantGroupId": "NIKE_AIR",
+        "sku": "NIKE_AIR_38_WHITE",
+        "ownerId": "SAMPLE_ORDER_ID",
+        "qty": 5
+    },
+    "to": {
+        "type": "INVEST",
+        "merchantId": "DEFAULT",
+        "storeId": "STORE_A",
+        "variantGroupId": "NIKE_AIR",
+        "sku": "NIKE_AIR_38_WHITE",
+        "ownerId": "SAMPLE_ORDER_ID",
+        "qty": 5
+    }
+}
+```
+
+**Example Response :**
+
+```typescript
+{
+    "direction": [
+        "SOLD",
+        "INVEST"
+    ],
+    "qty": 5,
+    "ownerId": "SAMPLE_ORDER_ID"
+}
+```
+
+***
+
+**rbs.wms.request.INCREASE_STOCK :** increases base stocks of a product
+
+**Example Request :**
+
+```typescript
+{
+    "type": "SELLABLE",
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_38_WHITE",
+    "ownerId": "-",
+    "qty": 5
+}
+```
+
+**Example Response :**
+
+```typescript
+{
+    "type": "SELLABLE",
+    "ownerId": "-",
+    "qty": 5
+}
+```
+
+***
+
+**rbs.wms.request.LIST_STOCKS :** returns a list of available stocks by a product
+
+**Example Request :**
+
+```typescript
+{
+    "type": "SELLABLE",
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_38_WHITE"
+}
+```
+
+**Example Response :**
+
+```typescript
+[
+    {
+        "type": "SELLABLE",
+        "variantGroupId": "NIKE_AIR",
+        "sku": "NIKE_AIR_38_WHITE",
+        "ownerId": "B",
+        "merchantId": "DEFAULT",
+        "storeId": "STORE_A",
+        "qty": 3,
+        "sectionId": "A14",
+        "exp": "NONE"
+    },
+    {
+        "type": "SELLABLE",
+        "variantGroupId": "NIKE_AIR",
+        "sku": "NIKE_AIR_38_WHITE",
+        "ownerId": "A",
+        "merchantId": "DEFAULT",
+        "storeId": "STORE_A",
+        "qty": 3,
+        "sectionId": "A15",
+        "exp": "NONE"
+    },
+    {
+        "type": "SELLABLE",
+        "variantGroupId": "NIKE_AIR",
+        "sku": "NIKE_AIR_38_WHITE",
+        "ownerId": "D",
+        "merchantId": "DEFAULT",
+        "storeId": "STORE_A",
+        "qty": 3,
+        "sectionId": "A15",
+        "exp": "NONE"
+    }
+]
+```
+
+***
+
+**rbs.wms.request.GET_OPTION :** returns warehouse options in JSON format
+
+**Example Request :** { "optionId": "MAIN" }
+
+***
+
+**rbs.wms.request.DRAW_OPTION :** returns warehouse options in UML format
+
+**Example Request :** { "optionId": "MAIN" }
+
+**Example Response :**
+
+```uml
+[<frame>Project|
+    [SELLABLE | Sellable Products | active: true | ttl: DISCARD (exp) | first: true]
+    [RESERVED | Reserved Products | hold: true]
+    [SOLD | Sold Products | last: true]
+    [INVEST | Investigation | ttl: $back (864000)]
+    [DISCARD | Discarded Products]
+    [SELLABLE] -> [INVEST]
+    [SELLABLE] -> [RESERVED]
+    [RESERVED] -> [SOLD]
+    [RESERVED] -> [SELLABLE]
+    [SOLD] -> [INVEST]
+    [INVEST] -> [DISCARD]
+    [INVEST] -> [SELLABLE]
+]
+```
+
+***
+
+## TODO
+
+- Logs ?!
