@@ -438,7 +438,7 @@ StockFilter {
 ]
 ```
 
-Please go to [https://www.nomnoml.com/](nomnoml.com) and paste the template above to see the operation schema!
+Please go to [nomnoml.com/](https://www.nomnoml.com) and paste the template above to see the operation schema!
 
 ***
 
