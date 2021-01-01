@@ -438,6 +438,8 @@ StockFilter {
 ]
 ```
 
+Please go to [https://www.nomnoml.com/](nomnoml.com) and paste the template above to see the operation schema!
+
 ***
 
 ## TODO
