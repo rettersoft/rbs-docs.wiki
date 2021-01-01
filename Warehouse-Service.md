@@ -115,4 +115,168 @@ MoveStockInput {
     from: StockInput
     to: StockInput
 }
+
+StockFilter {
+    type: string,
+    merchantId: string,
+    storeId: string,
+    variantGroupId: string,
+    sku: string
+}
+
+StockFilter {
+    type: string,
+    merchantId: string,
+    storeId: string,
+    products: [
+        {
+            variantGroupId: string,
+            sku: string
+        }
+    ]
+}
 ```
+
+## Working With Stocks
+
+**rbs.wms.request.GET_STOCK :** returns current stock for a single product
+
+**Example Request :**
+
+```typescript
+{
+    "type": "SELLABLE",
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_WHITE_38"
+}
+```
+
+**Example Response :** { "qty": 10 }
+***
+
+**rbs.wms.request.GET_STOCKS :** returns current stocks for a group of products
+
+**Example Request :**
+
+```typescript
+{
+    "type": "SELLABLE",
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "products": [
+        {
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_WHITE_38"
+        }
+    ]
+}
+```
+
+**Example Response :**
+
+```typescript
+[
+    {
+        "variantGroupId": "NIKE_AIR",
+        "sku": "NIKE_AIR_WHITE_38",
+        "qty": 10
+    }
+]
+```
+
+***
+
+**rbs.wms.request.RESERVE_STOCK :** reserves a certain number of products to buy
+
+**Example Request :**
+
+```typescript
+{
+    "type": "?", // will be overwritten accordingly
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_38_WHITE",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "qty": 5
+}
+```
+
+**Example Response :**
+
+```typescript
+{
+    "direction": [
+        "SELLABLE",
+        "RESERVED"
+    ],
+    "qty": 5,
+    "ownerId": "SAMPLE_ORDER_ID"
+}
+```
+
+***
+
+**rbs.wms.request.RESTORE_STOCK :** restores reserved products
+
+**Example Request :**
+
+```typescript
+{
+    "type": "?",
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_38_WHITE",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "qty": 5
+}
+```
+
+**Example Response :**
+
+```typescript
+{
+    "direction": [
+        "RESERVED",
+        "SELLABLE"
+    ],
+    "qty": 5,
+    "ownerId": "SAMPLE_ORDER_ID"
+}
+```
+
+***
+
+**rbs.wms.request.COMMIT_STOCK :** commits reserved products as sold
+
+**Example Request :**
+
+```typescript
+{
+    "type": "?",
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_38_WHITE",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "qty": 5
+}
+```
+
+**Example Response :**
+
+```typescript
+{
+    "direction": [
+        "RESERVED",
+        "SOLD"
+    ],
+    "qty": 5,
+    "ownerId": "SAMPLE_ORDER_ID"
+}
+```
+
+***
