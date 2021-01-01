@@ -407,6 +407,8 @@ StockFilter {
 
 ***
 
+## Working With Options
+
 **rbs.wms.request.GET_OPTION :** returns warehouse options in JSON format
 
 **Example Request :** { "optionId": "MAIN" }
