@@ -391,7 +391,8 @@ SelectedPool {
 ## Working With Shipments
 
 Users don't create shipments directly.
-Instead of that, the service initiates creating a shipment when a new order created successfully.
+Instead of that, the service initiates creating a shipment when the conditions are met.
+(for example: a new order created successfully)
 
 **rbs.logistics.request.GET_SHIPMENT :** returns an existing shipment
 
