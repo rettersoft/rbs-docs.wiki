@@ -394,6 +394,9 @@ Users don't create shipments directly.
 Instead of that, the service initiates creating a shipment when the conditions are met.
 (for example: a new order created successfully)
 
+All methods return ShipmentInput objects.
+*Make sure you have completed shipment status options before managing shipments in production!*
+
 **rbs.logistics.request.GET_SHIPMENT :** returns an existing shipment
 
 orderId: ORDER_ID
@@ -412,5 +415,8 @@ orderId: ORDER_ID
 
 shipmentId: SHIPMENT_ID
 
-status: STATUS
-***
+status?: STATUS
+
+prev?: true
+
+next?: true
