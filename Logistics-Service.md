@@ -4,7 +4,7 @@ This service provides queries and mutations for zones and stores.
 
 ## Models
 
-Zone models have following attributes.
+### Zones
 
 ```typescript
 Condition {
@@ -49,7 +49,7 @@ ZoneInput {
 }
 ```
 
-Store models have following attributes.
+### Stores
 
 ```typescript
 MultiSelectionRule {
@@ -88,24 +88,41 @@ StoreInput {
 }
 ```
 
-Shipment provider models have following attributes.
+### Shipment Providers
 
 ```typescript
 ShipmentProviderInput {
     storeId: string
     shipmentType: string
     merchantId?: string
-    providerId?: string // If you prefer auto-generated ID, please do not send storeId to create a new store
+    providerId?: string // If you prefer auto-generated ID, please do not send providerId to create a new shipment provider
     data: any // this might include 3rd party integration details
     name?: string
     deleted?: boolean // There is only soft delete
 }
 ```
 
-**Notes :**
+### Shipments
 
-- ZoneRule and StoreRule models are still in progress
-- Rule validation are not completed yet. So, please make sure you have correct set of rules for each record.
+Managing products in a shipment object is in progress. It will be added to the schema below ASAP.
+
+```typescript
+ShipmentInput {
+    orderId: string
+    shipmentId?: string // If you prefer auto-generated ID, please do not send shipmentId to create a new shipment
+    address: Address
+    storeId?: string
+    merchantId?: string
+}
+
+ShipmentStatusInput {
+    orderId: string
+    shipmentId: string // If you prefer auto-generated ID, please do not send shipmentId to create a new shipment
+    status?: string // switch to provided status (if "linearStatuses" is true, only single step changes are allowed)
+    next?: boolean // switch to next status (applicable if "linearStatuses" is true)
+    prev?: boolean // switch to previous status (applicable if "linearStatuses" is true)
+}
+```
 
 ## Working With Zones
 
@@ -335,7 +352,6 @@ To accomplish that, a pool configuration might be groups of separated pool combi
 ### Validating Selected Shipment Pool in OMS
 
 If you provide "selected pool" with rest of the original pooler input, algorithm checks if provided configuration is valid and responds with suitable stores. Thus, OMS would be able to call WMS to decrease stocks according to cart items.
-
 *Requests from end users with pool parameter will be rejected immediately.*
 
 ```typescript
@@ -371,3 +387,29 @@ SelectedPool {
     ]
 ]
 ````
+
+## Working With Shipments
+
+Users don't create shipments directly.
+Instead of that, the service initiates creating a shipment when a new order created successfully.
+
+**rbs.logistics.request.GET_SHIPMENT :** returns an existing shipment
+
+orderId: ORDER_ID
+
+shipmentId: SHIPMENT_ID
+***
+
+**rbs.logistics.request.LIST_SHIPMENTS :** returns existing shipments by order id
+
+orderId: ORDER_ID
+***
+
+**rbs.logistics.request.CHANGE_SHIPMENT_STATUS :** changes status of an existing shipment
+
+orderId: ORDER_ID
+
+shipmentId: SHIPMENT_ID
+
+status: STATUS
+***
