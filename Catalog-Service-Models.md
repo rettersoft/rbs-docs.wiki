@@ -294,5 +294,24 @@ ProjectSearchConfiguration {
     defaultMerchantDiscountedPriceFieldName?: string
     layouts?: Array<CategoryLayout>
     updateToken?: string
+    badgeImages?: Array<BadgeImage>
+}
+export interface BadgeImage {
+    keyword: string
+    image: CatalogItemImage
+}
+export interface CatalogItemImage {
+
+    contentType: string
+    contentEncoding: string
+    alias: string
+    resizeConfigs: ResizeConfigItem[]
+}
+export interface ResizeConfigItem {
+    url?: string
+    guid: string
+    width: number
+    height: number
+    quality: number
 }
 ```
