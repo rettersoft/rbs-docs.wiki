@@ -1,12 +1,12 @@
-# RBS Product Service
+# RBS Catalog Service
 
 ## Models
 
-[All Product Service Models](Product-Service-Models)
+[All Catalog Service Models](Catalog-Service-Models)
 
 ## Actions
 
-**rbs.product.request.GET_PRODUCTS**
+**rbs.catalog.request.GET_PRODUCTS**
 
 `(productIds:String) -> [Product]`
 
