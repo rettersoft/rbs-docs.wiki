@@ -139,23 +139,6 @@ StockFilter {
 
 ## Working With Stocks
 
-**rbs.wms.request.GET_STOCK :** returns current stock for a single product
-
-**Example Request :**
-
-```typescript
-{
-    "type": "SELLABLE",
-    "merchantId": "DEFAULT",
-    "storeId": "STORE_A",
-    "variantGroupId": "NIKE_AIR",
-    "sku": "NIKE_AIR_WHITE_38"
-}
-```
-
-**Example Response :** { "qty": 10 }
-***
-
 **rbs.wms.request.GET_STOCKS :** returns current stocks for a group of products
 
 **Example Request :**
