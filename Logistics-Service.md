@@ -348,6 +348,21 @@ To accomplish that, a pool configuration might be groups of separated pool combi
     ]
 ]
 ````
+***
+
+**rbs.logistics.request.GET_REQUIREMENTS :** returns requirements such as minimum cart total, service fee, etc.
+
+{ zoneId: ZONE_ID }
+
+```json
+[
+    {
+        "type": "CARGO",
+        "minTotal": 60,
+        "fee": 8.90
+    }
+]
+```
 
 ### Validating Selected Shipment Pool in OMS
 
