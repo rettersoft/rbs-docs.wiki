@@ -17,6 +17,8 @@ CancelAlarmInput {
 }
 ```
 
+When an alarm triggered, "rbs.alarm.event.UP" event will be fired with given data
+
 ## Working With Alarms
 
 **rbs.alarm.request.SET :** creates a new alarm
