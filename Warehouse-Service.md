@@ -146,10 +146,10 @@ StockFilter {
 ```typescript
 {
     "type": "SELLABLE",
-    "merchantId": "DEFAULT",
-    "storeId": "STORE_A",
     "products": [
         {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
             "variantGroupId": "NIKE_AIR",
             "sku": "NIKE_AIR_WHITE_38"
         }
@@ -162,6 +162,8 @@ StockFilter {
 ```typescript
 [
     {
+        "merchantId": "DEFAULT",
+        "storeId": "STORE_A",
         "variantGroupId": "NIKE_AIR",
         "sku": "NIKE_AIR_WHITE_38",
         "qty": 10
@@ -177,13 +179,17 @@ StockFilter {
 
 ```typescript
 {
-    "type": "?", // will be overwritten accordingly
-    "merchantId": "DEFAULT",
-    "storeId": "STORE_A",
-    "variantGroupId": "NIKE_AIR",
-    "sku": "NIKE_AIR_38_WHITE",
+    "type": "?",
     "ownerId": "SAMPLE_ORDER_ID",
-    "qty": 5
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 2
+        }
+    ]
 }
 ```
 
@@ -191,12 +197,18 @@ StockFilter {
 
 ```typescript
 {
-    "direction": [
-        "SELLABLE",
-        "RESERVED"
+    "type": "RESERVED",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 2
+        }
     ],
-    "qty": 5,
-    "ownerId": "SAMPLE_ORDER_ID"
+    "from": "SELLABLE"
 }
 ```
 
@@ -209,12 +221,16 @@ StockFilter {
 ```typescript
 {
     "type": "?",
-    "merchantId": "DEFAULT",
-    "storeId": "STORE_A",
-    "variantGroupId": "NIKE_AIR",
-    "sku": "NIKE_AIR_38_WHITE",
     "ownerId": "SAMPLE_ORDER_ID",
-    "qty": 5
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 2
+        }
+    ]
 }
 ```
 
@@ -222,12 +238,18 @@ StockFilter {
 
 ```typescript
 {
-    "direction": [
-        "RESERVED",
-        "SELLABLE"
+    "type": "SELLABLE",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 2
+        }
     ],
-    "qty": 5,
-    "ownerId": "SAMPLE_ORDER_ID"
+    "from": "RESERVED"
 }
 ```
 
@@ -240,12 +262,16 @@ StockFilter {
 ```typescript
 {
     "type": "?",
-    "merchantId": "DEFAULT",
-    "storeId": "STORE_A",
-    "variantGroupId": "NIKE_AIR",
-    "sku": "NIKE_AIR_38_WHITE",
     "ownerId": "SAMPLE_ORDER_ID",
-    "qty": 5
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 2
+        }
+    ]
 }
 ```
 
@@ -253,12 +279,18 @@ StockFilter {
 
 ```typescript
 {
-    "direction": [
-        "RESERVED",
-        "SOLD"
+    "type": "SOLD",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 2
+        }
     ],
-    "qty": 5,
-    "ownerId": "SAMPLE_ORDER_ID"
+    "from": "RESERVED"
 }
 ```
 
@@ -270,24 +302,18 @@ StockFilter {
 
 ```typescript
 {
-    "from": {
-        "type": "SOLD",
-        "merchantId": "DEFAULT",
-        "storeId": "STORE_A",
-        "variantGroupId": "NIKE_AIR",
-        "sku": "NIKE_AIR_38_WHITE",
-        "ownerId": "SAMPLE_ORDER_ID",
-        "qty": 5
-    },
-    "to": {
-        "type": "INVEST",
-        "merchantId": "DEFAULT",
-        "storeId": "STORE_A",
-        "variantGroupId": "NIKE_AIR",
-        "sku": "NIKE_AIR_38_WHITE",
-        "ownerId": "SAMPLE_ORDER_ID",
-        "qty": 5
-    }
+    "from": "SOLD",
+    "type": "INVEST",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 1
+        }
+    ]
 }
 ```
 
@@ -295,12 +321,18 @@ StockFilter {
 
 ```typescript
 {
-    "direction": [
-        "SOLD",
-        "INVEST"
+    "type": "INVEST",
+    "ownerId": "SAMPLE_ORDER_ID",
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE",
+            "qty": 1
+        }
     ],
-    "qty": 5,
-    "ownerId": "SAMPLE_ORDER_ID"
+    "from": "SOLD"
 }
 ```
 
@@ -316,9 +348,7 @@ StockFilter {
     "merchantId": "DEFAULT",
     "storeId": "STORE_A",
     "variantGroupId": "NIKE_AIR",
-    "sku": "NIKE_AIR_38_WHITE",
-    "ownerId": "-",
-    "qty": 5
+    "sku": "NIKE_AIR_38_WHITE"
 }
 ```
 
@@ -327,8 +357,12 @@ StockFilter {
 ```typescript
 {
     "type": "SELLABLE",
-    "ownerId": "-",
-    "qty": 5
+    "merchantId": "DEFAULT",
+    "storeId": "STORE_A",
+    "variantGroupId": "NIKE_AIR",
+    "sku": "NIKE_AIR_38_WHITE",
+    "qty": 1,
+    "ownerId": "-"
 }
 ```
 
@@ -341,10 +375,14 @@ StockFilter {
 ```typescript
 {
     "type": "SELLABLE",
-    "merchantId": "DEFAULT",
-    "storeId": "STORE_A",
-    "variantGroupId": "NIKE_AIR",
-    "sku": "NIKE_AIR_38_WHITE"
+    "products": [
+        {
+            "merchantId": "DEFAULT",
+            "storeId": "STORE_A",
+            "variantGroupId": "NIKE_AIR",
+            "sku": "NIKE_AIR_38_WHITE"
+        }
+    ]
 }
 ```
 
