@@ -24,9 +24,10 @@ const rbs = new RBS({
 ```
 const rbs = new RBS({
     projectId: "{PROJECT_ID}",
-    developerId: "{COMPANY_ID}",
-    serviceId: "{SERVICE_ID}",
-    secretKey: "{SECRET_KEY}"
+    developerId: "{COMPANY_ID}", // Optional
+    serviceId: "{SERVICE_ID}", // Optional
+    secretKey: "{SECRET_KEY}" // Optional
+    rbsUrl: 'https://core-test.rettermobile.com' // Optional. 
 })
 ```
 
