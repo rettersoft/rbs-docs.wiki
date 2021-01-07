@@ -47,3 +47,14 @@ const rbs = new RBS({
 })
 ```
 
+### Example Action Call
+
+```
+let result = await rbs.send({
+    action: 'rbs.basicauth.request.START_AUTH',
+    data: {
+        "msisdn": "+905301232323"
+    }
+})
+```
+
