@@ -1,6 +1,6 @@
 # RBS Asset Diagram Service
 
-This service provides queries and mutations for time-based operations.
+This service provides queries and mutations for diagram-based operations.
 
 ## Models
 
