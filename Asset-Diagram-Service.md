@@ -108,13 +108,13 @@ CountFilter {
 
 ## Working With Options
 
-**rbs.wms.request.GET_OPTION :** returns diagrams in JSON format
+**rbs.ads.request.GET_OPTION :** returns diagrams in JSON format
 
 **Example Request :** { "optionId": "WMS_COUNT" }
 
 ***
 
-**rbs.wms.request.DRAW_OPTION :** returns diagrams in UML format
+**rbs.ads.request.DRAW_OPTION :** returns diagrams in UML format
 
 **Example Request :** { "optionId": "WMS_COUNT" }
 
@@ -141,7 +141,7 @@ Please go to [nomnoml.com](https://www.nomnoml.com) and paste the template above
 
 ## Working With Counts
 
-**rbs.wms.request.GET_COUNTS :** returns count of current items in a pool
+**rbs.ads.request.GET_COUNTS :** returns count of current items in a pool
 
 **Example Request :**
 
@@ -170,7 +170,7 @@ Please go to [nomnoml.com](https://www.nomnoml.com) and paste the template above
 
 ***
 
-**rbs.wms.request.MOVE_COUNT :** moves items between two different pools
+**rbs.ads.request.MOVE_COUNT :** moves items between two different pools
 
 **Example Request :**
 
@@ -210,7 +210,7 @@ Please go to [nomnoml.com](https://www.nomnoml.com) and paste the template above
 
 ***
 
-**rbs.wms.request.INCREASE_COUNT :** increases items in a pool
+**rbs.ads.request.INCREASE_COUNT :** increases items in a pool
 
 **Example Request :**
 
