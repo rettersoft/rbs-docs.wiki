@@ -18,7 +18,6 @@ RBS consists of services which can be reached by RBS-SDK. Some services are:
 * [Alarm Service](Alarm-Service) 
 * [Address Service](Address-Service) 
 * [Logistics Service](Logistics-Service) 
-* [Warehouse Service](Warehouse-Service) 
 * Order Service
 
 Each service declares RBS Actions it handles. Actions can be like:
