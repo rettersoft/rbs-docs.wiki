@@ -9,7 +9,11 @@ rbs.sms.request.SEND_SMS = return sending sms
 OTP , 1-1 , 1-N , N-N sending sms 
 
 ### OTP
- 
-Example Request = { "type": "otp", "phoneNumber": "905321672477","message": "otp test "}
+
+Phone number must start with country code
+
+Message can not be null
+
+Example Request = { "type": "otp", "phoneNumber": "905321672477", "message": "otp test "}
 
 
