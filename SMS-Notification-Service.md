@@ -16,6 +16,6 @@ Phone number must start with country code
 
 Message can not be null
 
-Example Request = { "type": "otp", "phoneNumber": "905321672477", "message": "otp test "}
+Example Request = { "type": "otp", "phoneNumber": "905321111111", "message": "otp test "}
 
 
