@@ -6,7 +6,7 @@ This service provides sending sms to users phone numbers.
 
 ## ACTIONS
 
-rbs.sms.request.SEND_SMS
+rbs.sms.request.SEND
 
 ## SERVICE ID
 
