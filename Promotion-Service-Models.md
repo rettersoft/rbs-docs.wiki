@@ -1,58 +1,43 @@
 
 
 ```
+CreatePromotionInput {
+    promotion: Promotion
+    metadata: PromotionMetadata
+}
+
+```
+
+```
+PromotionMetadata{
+    title: Content
+    shortTitle: Content
+    imageUrl: Content
+    detailImageUrl: Content
+    description: Content
+}
+```
+
+```
+Content{
+    en: string
+    tr: string
+}
+```
+
+```
 Promotion {
-    promotionId: string
+    promotionId?: string
     categoryId: string
     applyOnce: boolean
     discardMinCartTotal: boolean
     dontCombineOtherPromotions: boolean
     maxAmount?: number
     totalCount?: number
-    usedCount: number
+    usedCount?: number
     perUserCount?: number
     condition: Condition
     gifts: Gift[]
-
-    appliedDiscount?: number
-    appliedServiceFeeDiscount?: number
-    itemsDiscounts?: DiscountMap[]
-    totalItemsDiscountMap?: { [key: string]: TotalDiscountMap }
-    multiplier?: number
-
-    createdAt?: number
-    undeletedPK?: string
-}
-```
-
-```
-CartItem {
-    productId: string
-    price: number
-    taxRate: number
-    qty: number
-    categories: {
-        categoryId: string
-    }[]
-    brands: {
-        brandId: string
-    }[]
-    groups: string[]
-    noDiscount: boolean
-    priceToPay?: number
-    taxToPay?: number
-    priceToPayBeforeTax?: number
-    tempId?: number
-    appliedDiscount?: number
-}
-```
-
-```
-TotalDiscountMap {
-    id: string,
-    qty: number,
-    price: number,
-    discount: number,
 }
 ```
 
@@ -94,7 +79,7 @@ Condition {
     zones?: string[]
     segments?: string[]
     targets?: string[]
-
+}
 ```
 
 ```
@@ -127,3 +112,21 @@ enum GiftType {
     nextOrder = 'nextOrder',
 }
 ```
+
+```
+CartItem {
+    productId: string
+    price: number
+    taxRate: number
+    qty: number
+    categories: {
+        categoryId: string
+    }[]
+    brands: {
+        brandId: string
+    }[]
+    groups: string[]
+    noDiscount: boolean
+}
+```
+
