@@ -1,209 +1,173 @@
 ### Actions
 
 ```
-LIST_CONTENTS = 'rbs.cms.request.LIST_CONTENTS',
-UPSERT_CONTENT = 'rbs.cms.request.UPSERT_CONTENT',
-GET_CONTENT = 'rbs.cms.request.GET_CONTENT',
+    LIST_CONTENTS = 'rbs.cms.request.LIST_CONTENTS',
+    UPSERT_CONTENT = 'rbs.cms.request.UPSERT_CONTENT',
+    GET_CONTENT = 'rbs.cms.request.GET_CONTENT',
+    DELETE_CONTENT = 'rbs.cms.request.DELETE_CONTENT',
+
+    LIST_TEMPLATES = 'rbs.cms.request.LIST_TEMPLATES',
+    UPSERT_TEMPLATE = 'rbs.cms.request.UPSERT_TEMPLATE',
+    GET_TEMPLATE = 'rbs.cms.request.GET_TEMPLATE',
+    DELETE_TEMPLATE = 'rbs.cms.request.DELETE_TEMPLATE',
+
+    SET_CONFIG = 'rbs.cms.request.SET_CONFIG',
+    GET_CONFIG = 'rbs.cms.request.GET_CONFIG',
 ```
 
 ### Models
 
 ```
-export class Content {
 
+export class Template {
     @IsDefined()
-    @IsString()
+    @IsUUID()
     id: string
 
     @IsDefined()
-    @ValidateNested({ each: true })
-    @Type(() => Widget)
-    widgets: Widget[]
-}
-
-export class Widget {
+    @IsString()
+    name: string
 
     @IsDefined()
-    @IsString()
+    @ValidateNested()
+    // @Type(() => ContentItem)
+    templateItem: ContentItem
+
+    @IsArray()
+    parentTemplates: Array<string>
+}
+
+export class ContentItem {
+
+    @IsDefined()
+    @IsUUID()
     id: string
 
     @IsDefined()
-    @ArrayNotEmpty()
-    @ValidateNested({ each: true })
-    @Type(() => LocalizedValue)
-    title: LocalizedValue[]
-
-    @IsDefined()
-    @ArrayNotEmpty()
-    @ValidateNested({ each: true })
-    @Type(() => Line)
-    lines: Line[]
-}
-
-export class Line {
-
-    @IsDefined()
     @IsString()
-    id: string
+    @MinLength(2)
+    @MaxLength(50)
+    name: string
 
-    @IsDefined()
-    @ValidateNested({ each: true })
-    @Type(() => RelatedItem)
-    relatedItems: RelatedItem[]
-}
-
-export class RelatedItem {
     @IsDefined()
     @IsString()
     itemType: string
 
     @IsDefined()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => ContentItemAttribute)
+    attributes: Array<ContentItemAttribute>
+
+    @IsDefined()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => ContentItem)
+    children: Array<ContentItem>
+
+    @IsOptional()
     @IsString()
-    itemId: string
+    @IsUUID()
+    parentId?: string
+}
+
+export class ContentItemAttribute {
+    
+    @IsDefined()
+    @IsString()
+    @MinLength(2)
+    groupId: string // style
+
+    @IsDefined()
+    @IsString()
+    @MinLength(2)
+    type: string // alignment
+
+    @IsDefined()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => LocalizedValue)
+    value: Array<LocalizedValue> // left
 }
 
 export class LocalizedValue {
 
-    @IsDefined()
-    @IsString()
-    locale: string
 
     @IsDefined()
     @IsString()
-    value: string
+    @IsLocale()
+    locale: string // tr_TR
+
+    @IsOptional()
+    @IsString()
+    value: string // left
+
+    @IsOptional()
+    @ValidateNested()
+    @Type(() => Image)
+    image: Image
 }
-```
 
-### Example Single Content
+export class Image {
 
-```
-{
-    "id": "icerik1",
-    "title": "Pınar Beyaz’lı San Sebastian Cheesecake",
-    "widgets": [
-        {
-            "id": "ingredients",
-            "title": "Malzemeler",    
-            "lines": [
-                {
-                    "id": "line1",
-                    "relatedItems": [
-                        {
-                            "itemType": "rbs.product",
-                            "itemId": "skuPınarSüt"
-                        },
-                        {
-                            "itemType": "rbs.promotion",
-                            "itemId": "promotionPınarSütTarifPaketi"
-                        }
-                    ],
-                    "content": "2 bardak süt"                    
-                },
-                {
-                    "id": "line2",
-                    "relatedItems": [
-                        {
-                            "itemType": "rbs.promotion",
-                            "itemId": "promotionPınarlaSaglikliYasam"
-                        }
-                    ],
-                    "content": "2 yumurta"
-                },
-                {
-                    "id": "line3",
-                    "relatedItems": [
-                        {
-                            "itemType": "rbs.product",
-                            "itemId": "skuPınarBeyaz"
-                        },
-                        {
-                            "itemType": "rbs.promotion",
-                            "itemId": "promotionPınarBeyazKampanyasi"
-                        }
-                    ],
-                    "content": "1 paket Pınar Beyaz"
-                },
-                {
-                    "id": "line4",
-                    "relatedItems": [
-                        {
-                            "itemType": "rbs.product",
-                            "itemId": "skuPınarEksiKrema"
-                        },
-                        {
-                            "itemType": "rbs.promotion",
-                            "itemId": "promotionPinarliTarifYarismasi"
-                        }
-                    ],
-                    "content": "1 paket Pınar Ekşi Krema"
-                }
-            ]
-        },
-        {
-            "id": "howTo",
-            "title": "Nasil yapilir?",
-            "lines": [
-                
-                {
-                    "id": "line1",
-                    "relatedItems": [
-                        {
-                            "itemType": "rbs.product",
-                            "itemId": "skuPınarBeyaz"
-                        }
-                    ],
-                    "content": "Mikser makinesinde, Pınar Beyaz ile pudra şekerini pürüzsüz bir kıvam alana kadar çırpın."
-                },
-                {
-                    "id": "line2",
-                    "content": "Yumurtaları ve unu da ilave ederek karışımı birbirine yedirin."
-                },
-                {
-                    "id": "line3",
-                    "relatedItems": [
-                        {
-                            "itemType": "rbs.product",
-                            "itemId": "skuPınarSüt"
-                        },
-                        {
-                            "itemType": "rbs.product",
-                            "itemId": "skuPınarEksiKrema"
-                        }
-                    ],
-                    "content": "Üzerine krema, süt ve ekşi kremayı ilave edin."
-                }
-            ]
-        }
-    ],
-    "relatedItems": [
-        {
-            "itemType": "rbs.product",
-            "itemId": "skuPınarSüt"  
-        },
-        {
-            "itemType": "rbs.product",
-            "itemId": "skuPınarBeyaz"  
-        },
-        {
-            "itemType": "rbs.product",
-            "itemId": "skuPınarEksiKrema"  
-        },
-        {
-            "itemType": "rbs.promotion",
-            "itemId": "promotionPınarSütTarifPaketi"
-        },
-        {
-            "itemType": "rbs.promotion",
-            "itemId": "promotionPinarliTarifYarismasi"
-        },
-        {
-            "itemType": "rbs.promotion",
-            "itemId": "promotionPınarlaSaglikliYasam"
-        },
-        {
-            "itemType": "rbs.promotion",
-            "itemId": "promotionPınarBeyazKampanyasi"
-        }
-    ]
+    @IsDefined()
+    @IsString()
+    contentType: string
+
+    @IsDefined()
+    @IsString()
+    contentEncoding: string
+
+    @IsDefined()
+    @IsString()
+    alias: string
+
+    @IsDefined()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => ResizeConfig)
+    @ArrayNotEmpty()
+    resizeConfigs: ResizeConfig[]
+}
+
+export class ResizeConfig {
+    
+    url?: string
+
+    @IsDefined()
+    @IsString()
+    guid: string
+
+    @IsDefined()
+    @IsNumber()
+    width: number
+
+    @IsDefined()
+    @IsNumber()
+    height: number
+
+    @IsDefined()
+    @IsNumber({maxDecimalPlaces: 0})
+    @Min(0)
+    @Max(100)
+    quality: number
+}
+
+export class CMSConfigAttributeType {
+    @IsDefined()
+    name: string
+
+    @IsDefined()
+    @IsArray()
+    possibleValues: Array<string>
+}
+
+export class CMSConfig {
+    @IsDefined()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => CMSConfigAttributeType)
+    @ArrayNotEmpty()
+    attributeTypes: Array<CMSConfigAttributeType>
 }
 ```
