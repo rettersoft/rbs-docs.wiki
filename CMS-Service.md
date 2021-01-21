@@ -37,6 +37,17 @@ export class Template {
     parentTemplates: Array<string>
 }
 
+export class RelatedItem {
+    
+    @IsDefined()
+    @IsString()
+    modelName: string
+
+    @IsDefined()
+    @IsString()
+    id: string
+}
+
 export class ContentItem {
 
     @IsDefined()
@@ -69,7 +80,15 @@ export class ContentItem {
     @IsString()
     @IsUUID()
     parentId?: string
+
+    @IsDefined()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => RelatedItem)
+    relatedItems: Array<RelatedItem>
 }
+
+
 
 export class ContentItemAttribute {
     
