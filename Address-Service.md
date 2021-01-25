@@ -63,6 +63,62 @@ district: DistrictId
 **Example:** { "district": "TR_ISTANBUL_ATASEHIR" }
 
 **Example Response :** [{"areaId":"TR_ISTANBUL_ATASEHIR_ASIKVEYSEL-MAH","name":"AŞIKVEYSEL MAH","parentId":"TR_ISTANBUL_ATASEHIR","country":"TÜRKİYE","city":"İSTANBUL","district":"ATAŞEHİR"}]
+***
+
+**rbs.address.request.RESOLVE :** returns reverse geocoding results from Google API
+
+{ "lat": LATITUDE, "lng": LONGITUDE }
+
+**Example:** { "lat": 41, "lng": 29 }
+
+**Example Response :**
+
+```json
+[
+    {
+        "address_components": [
+            { "long_name": "277", "short_name": "277", "types": ["street_number"] },
+            { "long_name": "Bedford Avenue", "short_name": "Bedford Ave", "types": ["route"] },
+            {
+                "long_name": "Williamsburg",
+                "short_name": "Williamsburg",
+                "types": ["neighborhood", "political"]
+            },
+            {
+                "long_name": "Brooklyn",
+                "short_name": "Brooklyn",
+                "types": ["political", "sublocality", "sublocality_level_1"]
+            },
+            {
+                "long_name": "Kings County",
+                "short_name": "Kings County",
+                "types": ["administrative_area_level_2", "political"]
+            },
+            {
+                "long_name": "New York",
+                "short_name": "NY",
+                "types": ["administrative_area_level_1", "political"]
+            },
+            { "long_name": "United States", "short_name": "US", "types": ["country", "political"] },
+            { "long_name": "11211", "short_name": "11211", "types": ["postal_code"] }
+        ],
+        "formatted_address": "277 Bedford Ave, Brooklyn, NY 11211, USA",
+        "geometry": {
+            "location": { "lat": 40.7142205, "lng": -73.9612903 },
+            "location_type": "ROOFTOP",
+            "viewport": {
+                "south": 40.7128715197085,
+                "west": -73.9626392802915,
+                "north": 40.71556948029149,
+                "east": -73.95994131970849
+            }
+        },
+        "place_id": "ChIJd8BlQ2BZwokRAFUEcm_qrcA",
+        "plus_code": { "compound_code": "P27Q+MF Brooklyn, NY, USA", "global_code": "87G8P27Q+MF" },
+        "types": ["street_address"]
+    }
+]
+```
 
 ## Working With Users' Addresses
 
