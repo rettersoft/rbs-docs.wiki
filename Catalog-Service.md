@@ -45,12 +45,21 @@ Returns the category tree for the project.
 
 ***
 
-**rbs.catalog.request.UPDATE_ITEM**
+[**rbs.catalog.request.UPDATE_ITEM**](#catalog-update-item)
 
 ```
 (id: string, variantGroupId: string, modelName: string, attributes: any, images: any[], itemType: string)
 ```
 Updates catalog item
+
+***
+
+**rbs.catalog.request.DELETE_ITEM**
+
+```
+(id: string, variantGroupId: string, modelName: string)
+```
+Removes catalog item
 
 ---
 
