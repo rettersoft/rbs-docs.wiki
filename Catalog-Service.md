@@ -43,6 +43,17 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 
 Returns the category tree for the project.
 
+***
+
+**rbs.catalog.request.UPDATE_ITEM**
+
+```
+(id: string, variantGroupId: string, modelName: string, attributes: any, images: any[], itemType: string)
+```
+Updates catalog item
+
+---
+
 ## Attribute types
 
 `ID = "ID"`
