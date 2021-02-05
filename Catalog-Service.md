@@ -37,9 +37,9 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 
 ***
 
-**rbs.product.request.GET_CATEGORIES**
+[**rbs.product.request.GET_CATEGORIES**](#catalog-get-categories)
 
-`(culture:string) -> CategoryTree`
+`(locale: string? = 'en_US') -> CategoryTree`
 
 Returns the category tree for the project.
 
@@ -54,7 +54,7 @@ Updates catalog item
 
 ***
 
-**rbs.catalog.request.DELETE_ITEM**
+[**rbs.catalog.request.DELETE_ITEM**](#catalog-remove-item)
 
 ```
 (id: string, variantGroupId: string, modelName: string)
