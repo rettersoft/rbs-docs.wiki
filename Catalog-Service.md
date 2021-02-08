@@ -17,10 +17,10 @@ Example productIds:
 
 ***
 
-**rbs.product.request.SEARCH**
+[**rbs.product.request.SEARCH**](catalog-search)
 
 
-`(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, int, size:int, inStock:bool, sortBy:string = 'price', sortOrder:string = 'desc') -> [Product]`
+`(modelName:string, culture:string? = 'en_US', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
 
 Search action searches products in projects product catalog.
 
