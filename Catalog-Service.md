@@ -17,7 +17,7 @@ Example productIds:
 
 ***
 
-[**rbs.product.request.SEARCH**](catalog-search)
+[**rbs.product.request.SEARCH**](#catalog-search)
 
 
 `(modelName:string, culture:string? = 'en_US', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
