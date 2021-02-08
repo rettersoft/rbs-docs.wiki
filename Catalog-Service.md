@@ -17,7 +17,7 @@ Example productIds:
 
 ***
 
-[**rbs.product.request.SEARCH**](#catalog-search)
+[**rbs.catalog.request.SEARCH**](#catalog-search)
 
 
 `(modelName:string, culture:string? = 'en_US', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
@@ -28,7 +28,7 @@ Search action searches products in projects product catalog.
 
 
 
-**rbs.product.request.AGGREGATE**
+**rbs.catalog.request.AGGREGATE**
 
 
 `(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, inStock:bool) -> [Product]`
@@ -37,7 +37,7 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 
 ***
 
-[**rbs.product.request.GET_CATEGORIES**](#catalog-get-categories)
+[**rbs.catalog.request.GET_CATEGORIES**](#catalog-get-categories)
 
 `(locale: string? = 'en_US') -> CategoryTree`
 
