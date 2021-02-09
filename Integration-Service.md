@@ -22,7 +22,7 @@ Secret Key = RBS Project Secret Key
 
 rbs.profile.event.*
 
-### Response Type
+### Response Action Payload
 
 ```typescript
 {
