@@ -20,7 +20,7 @@ Secret Key = RBS Project Secret Key
 
 ## Events
 
-rbs.profile.event.*
+rbs.profile.event.UPDATED
 
 ### Response Action Payload
 
