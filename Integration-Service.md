@@ -18,7 +18,7 @@ Project Id = RBS Project Id
 
 Secret Key = RBS Project Secret Key
 
-## Models
+## Events
 
 rbs.profile.event.*
 
