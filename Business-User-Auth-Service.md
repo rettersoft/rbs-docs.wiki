@@ -70,9 +70,9 @@ Response:
 {
 "userList":[
 {
-"name": "nuri", 
-"email": "nuriefeoglu09@gmail.com",
-"userRoleId": "user",
+"name": "test", 
+"email": "test@test.com",
+"userRoleId": "admin",
 "createDate": 1612202330689}
 ]
 }
