@@ -36,11 +36,15 @@ CreatePromotionInput {
     tags?: string[]
     isVisible: boolean
 }
-``` 
+```
+
+```
 Promotion extends CreatePromotionInput {
     promotionId: string
     createdAt: number
 }
+```
+
 ```
 Condition {
     minAmount?: number
