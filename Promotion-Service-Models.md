@@ -1,10 +1,5 @@
 
 
-```
-CreatePromotionInput {
-    promotion: Promotion
-    metadata: PromotionMetadata
-}
 
 ```
 
@@ -15,19 +10,20 @@ PromotionMetadata{
     imageUrl: Content
     detailImageUrl: Content
     description: Content
+    url: string
 }
 ```
 
 ```
 Content{
-    en: string
-    tr: string
+    en_EN: string
+    tr_TR: string
 }
 ```
 
 ```
-Promotion {
-    promotionId?: string
+CreatePromotionInput {
+    metadata: PromotionMetadata
     categoryId: string
     applyOnce: boolean
     discardMinCartTotal: boolean
@@ -38,9 +34,14 @@ Promotion {
     perUserCount?: number
     condition: Condition
     gifts: Gift[]
+    tags?: string[]
+    isVisible: boolean
 }
-```
-
+``` 
+Promotion extends CreatePromotionInput {
+    promotionId: string
+    createdAt: number
+}
 ```
 Condition {
     minAmount?: number
