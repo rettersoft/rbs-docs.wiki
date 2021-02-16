@@ -1,16 +1,12 @@
 # RBS Integration Service
 
-Integration service is handling some specific events. The events that are handled help transfer the necessary information flow with kinesis upon the customer's request.
+Integration service is responsible of delivering RBS events to outside endpoints and receive actions from outside parties.
 
-### Requirements for service usage
+An endpoint should be created and given as a parameter to integration service. Integration service will call this endpoint with events in RBS project.
 
-* Endpoint must be created to use this service. Data stream will be sent to this endpoint.
+# Authorization
 
-* This endpoint request requires verification with a JWT token. JWT token encrypt with `sha256` algorithm and secret key `ProjectSecretKey`.
-
-* Request header authorization token must verify.
-
-### JWT token payload :
+Authorization is made with http header 'authorization'. Integration service sends a JWT token formatted like below:
 
 ```typescript
 {
@@ -19,19 +15,17 @@ Integration service is handling some specific events. The events that are handle
 
 ```
 
-### JWT secret key: 
+This JWT token is signed with project secret key. This key is unique to each project and created when integration service is first installed to the project.
 
-* `ProjectSecretKey` is determined when install service the project.
+# Events
 
-## Events
+## rbs.profile.event.UPDATED
 
-**rbs.profile.event.UPDATED:** This event is triggered on the change of profile information
+This event is triggered when profile information changes.
 
-### Response Body
+### Post Body
 
-* Data structure sent to endpoint
-
-* Streamed data sample request body
+Sample request body: 
 
 ```typescript
 {
@@ -51,3 +45,5 @@ Integration service is handling some specific events. The events that are handle
     }
 }
 ```
+
+## rbs.order.event.UPDATED | CREATED
