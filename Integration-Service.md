@@ -49,3 +49,39 @@ Sample request body:
 ## rbs.order.event.UPDATED | CREATED
 
 Not yet added.
+
+## rbs.address.event.CREATED | UPDATED | REMOVED
+
+This event triggered when address information changes.
+
+### Post Body
+
+Sample Request Body: 
+
+```typescript
+{
+    "action": "rbs.address.event.CREATED|UPDATED|REMOVED",
+    "actionPayload": {
+        "addressId": string
+        "name": string
+        "userId": string 
+        "recipient"?: string
+        "note"?: string
+        "country"?: string
+        "city"?: string
+        "district"?: string
+        "neighborhood"?: string
+        "street"?: string
+        "building"?: string
+        "floor"?: string
+        "door"?: string
+        "postalCode"?: string
+        "lat"?: number
+        "lng"?: number
+        "acc"?: number
+        "companyName"?: string
+        "taxNo"?: string
+        "taxOffice"?: string
+    }
+}
+```
