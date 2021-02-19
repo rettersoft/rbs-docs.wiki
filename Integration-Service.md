@@ -48,7 +48,49 @@ Sample request body:
 
 ## rbs.order.event.UPDATED | CREATED
 
-Not yet added.
+This event triggered when new order created or updated
+
+```typescript
+{
+    "action": "rbs.order.event.CREATED | UPDATED",
+    "actionPayload": {
+        "orderId": string
+        "zoneId": string
+        "ip": string
+        "status": string
+        "profile": {
+            "acceptedKvkk": boolean
+            "acceptedTerms": boolean
+            "birthDate": string
+            "channel": string
+            "email": string
+            "firstName": string
+            "lastName": string
+            "phoneNumber": string
+            "segments": [],
+            "userId": string
+            "identity": string
+            "type": string
+        },
+        "items": [
+            {
+                "merchantId": string
+                "variantGroupId": string
+                "itemId": string
+                "price": double
+                "name": string
+                "id": string
+                "storeId": string
+                "status": string
+            },
+            {...
+
+            }
+        ],
+        "totalPrice": double
+    }
+}
+```
 
 ## rbs.address.event.CREATED | UPDATED | REMOVED
 
@@ -60,7 +102,7 @@ Sample Request Body:
 
 ```typescript
 {
-    "action": "rbs.address.event.CREATED|UPDATED|REMOVED",
+    "action": "rbs.address.event.CREATED | UPDATED | REMOVED",
     "actionPayload": {
         "addressId": string
         "name": string
