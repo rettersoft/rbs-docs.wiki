@@ -1,28 +1,14 @@
 
-
-
-
 ```
-PromotionMetadata{
-    title: Content
-    shortTitle: Content
-    imageUrl: Content
-    detailImageUrl: Content
-    description: Content
-    url: string
-}
-```
-
-```
-Content{
-    en_EN: string
-    tr_TR: string
+SetContentInput {
+    contentId: string
+    promotionId: string
 }
 ```
 
 ```
 CreatePromotionInput {
-    metadata: PromotionMetadata
+    contentId?: string
     categoryId: string
     applyOnce: boolean
     discardMinCartTotal: boolean
