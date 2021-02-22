@@ -15,7 +15,16 @@
 
 **rbs.promotion.request.CREATE:** creates new promotion
 
-`(promotion: [CreatePromotionInput]) -> (promotionId: string)`
+`(createPromotionInput: [CreatePromotionInput]) -> (promotionId: string)`
+
+***
+
+
+***
+
+**rbs.promotion.request.SET_CONTENT:** sets content to promotion
+
+`(setContentInput: [SetContentInput]) -> ()`
 
 ***
 
