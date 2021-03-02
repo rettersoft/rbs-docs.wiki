@@ -34,7 +34,7 @@ export enum PartnerVerificationTypes {
 
 ## Examples
 
-**rbs.partnerauth.request. :** creates a new user
+**rbs.partnerauth.request.REGISTER :** creates a new user
 
 **Example Request :** {"phoneNumber": "905_________"}
 
