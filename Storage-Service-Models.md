@@ -15,3 +15,13 @@ ResizeConfigItem {
     quality: number // @Min(1) @Max(100) @IsNotEmpty() 
 }
 ```
+
+***rbs.storage.request.PUT_FILE***
+```
+FileConfig {
+    data: string, // base64 encoded string @IsNotEmpty()
+    contentType: string // sample: image/png @IsNotEmpty()
+    alias: string // @MinLength(1) @MaxLength(128) @IsNotEmpty()
+    guid: string // @MinLength(1) @MaxLength(128) @IsNotEmpty() 
+}
+```
