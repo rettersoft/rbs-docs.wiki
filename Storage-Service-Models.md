@@ -12,6 +12,6 @@ ResizeConfigItem {
     guid: string // @MinLength(1) @MaxLength(128) @IsNotEmpty() 
     width: number // @Min(1) @Max(6144) @IsNotEmpty() 
     height: number // @Min(1) @Max(6144) @IsNotEmpty() 
-    quality: number @Min(1) @Max(100) @IsNotEmpty() 
+    quality: number // @Min(1) @Max(100) @IsNotEmpty() 
 }
 ```
