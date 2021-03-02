@@ -29,4 +29,23 @@ response:
 ```
 ***
 
+**rbs.storage.request.PUT_FILE**
+
+Put a file. 
+Action payload is **FileConfig** model.
+Your asset access link will be set to https://{rettermobilecdndomain}/{projectId}/{alias}/{guid}
+
+response:
+```json
+[
+    {
+        "status": 201,
+        "serviceId": "rbs.storage",
+        "response": {
+            "asset": "https://{rettermobilecdndomain}/{projectId}/{alias}/{guid}"
+        }
+    }
+]
+```
+***
 
