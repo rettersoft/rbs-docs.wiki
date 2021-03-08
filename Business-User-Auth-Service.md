@@ -78,5 +78,19 @@ Response:
 }
 `
 
+### rbs.businessuser.request.SIGNUP 
+
+Action payload:
+`
+{
+"email": "test@test.com",
+"password": "12345678Test",
+"name": "test",
+"phoneNumber": "905553210000",
+"role": ["call_center","merchant"]
+}
+`
+
+
 
 
