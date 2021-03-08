@@ -159,7 +159,7 @@ Example Request:
 { 
     "email": "istegelsin@test.com", 
     "password": "Istegelsin34", 
-    "userRoleId": "user",
+    "role": ["user"],
     "phoneNumber": "08505001122",
     "name": "ISTEGELSIN" 
 }
