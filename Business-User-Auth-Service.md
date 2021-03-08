@@ -12,94 +12,140 @@ Business User Auth Service can be used to authenticate users with email addresse
 
 ### rbs.businessuserauth.request.LOGIN
 
-Action payload:
-`
+Example Request:
+```typescript
 {
-"email": "email@mail.com",
-"password": "YourComplicatedPassword"
+    "email": "email@mail.com",
+    "password": "YourComplicatedPassword"
 }
-`
+```
 
 Response:
-`
+```typescript
 {
-"success": true,
-"customToken": "Some token"
+    "success": true,
+    "customToken": "Some token"
 }
-`
+```
 
 ### rbs.businessuserauth.request.ADMIN_UPSERT_USER
 
-Action payload:
-`
+Example Request:
+```typescript
 {
-"email": "email@mail.com",
-"password": "password",
-"userRoleId": "admin, user e.g",
-"name": "username"
+    "email": "email@mail.com",
+    "password": "password",
+    "userRoleId": "admin, user e.g",
+    "name": "username"
 }
-`
+```
 
 Response:
-`
+```typescript
 {
-"message": "Success or smth."
+    "message": "Success or smth."
 }
-`
+```
 
 ### rbs.businessuserauth.request.ADMIN_DELETE_USER
 
-Action payload:
-`
+Example Request:
+```typescript
 {
-"email": "email@mail.com"
+    "email": "email@mail.com"
 }
-`
+```
 
 Response:
-`
+```typescript
 {
-"message": "DELETED_ITEM"
+    "message": "DELETED_ITEM"
 }
-`
+```
+
 
 ### rbs.businessuserauth.request.ADMIN_LIST_USERS
 
 Response:
-`
+```typescript
 {
-"userList":[
-{
-"name": "test", 
-"email": "test@test.com",
-"userRoleId": "admin",
-"createDate": 1612202330689}
-]
+    "userList":[
+        {
+            "name": "test", 
+            "email": "test@test.com",
+            "userRoleId": "admin",
+            "createDate": 1612202330689
+        }
+    ]
 }
-`
+```
 
 ### rbs.businessuser.request.SIGNUP 
 
-Action payload:
-`
+Example Request:
+```typescript
 {
-"email": "test@test.com",
-"password": "12345678Test",
-"name": "test",
-"phoneNumber": "905553210000",
-"role": ["call_center","merchant"]
+    "email": "test@test.com",
+    "password": "12345678Test",
+    "name": "test",
+    "phoneNumber": "905553210000",
+    "role": [
+        "call_center",
+        "merchant"
+    ]
 }
-`
+```
 
 ### rbs.businessuser.request.UPDATE_ROLES
 
-Action payload:
-`
+Example Request:
+```typescript
 {
-"email": "test@test.com",
-"role": ["call_center","merchant"]
+    "email": "test@test.com",
+    "role": [
+        "call_center",
+        "merchant"
+    ]
 }
-`
+```
 
+### rbs.businessuserroles.request.GET
 
+Example Response: 
 
+```typescript
+"response": [
+            {
+                "signupEnabled": true,
+                "id": "merchant"
+            },
+            {
+                "signupEnabled": false,
+                "id": "call_center"
+            },
+            {
+                "signupEnabled": true,
+                "id": "user"
+            }
+        ]
+```
+
+### rbs.businessuserroles.request.SET
+
+Example Request:
+
+```typescript
+{
+    "roles": [ 
+        {
+            "id": "merchant",
+            "signupEnabled": false    
+        },
+        {
+            "id": "call_center",
+            "signupEnabled": false
+        }
+
+    ]
+}
+```
