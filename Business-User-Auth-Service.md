@@ -91,6 +91,15 @@ Action payload:
 }
 `
 
+### rbs.businessuser.request.UPDATE_ROLES
+
+Action payload:
+`
+{
+"email": "test@test.com",
+"role": ["call_center","merchant"]
+}
+`
 
 
 
