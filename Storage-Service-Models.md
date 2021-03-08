@@ -16,12 +16,11 @@ ResizeConfigItem {
 }
 ```
 
-***rbs.storage.request.PUT_FILE***
+***rbs.storage.request.SAVE_FILE***
 ```
 FileConfig {
     data: string, // base64 encoded string @IsNotEmpty()
-    contentType: string // sample: image/png @IsNotEmpty()
-    alias: string // @MinLength(1) @MaxLength(128) @IsNotEmpty()
-    guid: string // @MinLength(1) @MaxLength(128) @IsNotEmpty() 
+    contentType: string // sample: application/pdf @IsNotEmpty()
+    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional()
 }
 ```
