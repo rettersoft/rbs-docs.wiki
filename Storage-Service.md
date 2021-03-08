@@ -29,11 +29,10 @@ response:
 ```
 ***
 
-**rbs.storage.request.PUT_FILE**
+**rbs.storage.request.SAVE_FILE**
 
 Put a file. 
 Action payload is **FileConfig** model.
-Your asset access link will be set to https://{rettermobilecdndomain}/{projectId}/{alias}/{guid}
 
 response:
 ```json
@@ -42,10 +41,68 @@ response:
         "status": 201,
         "serviceId": "rbs.storage",
         "response": {
-            "asset": "https://{rettermobilecdndomain}/{projectId}/{alias}/{guid}"
+            "fileId": "{guid}"
         }
     }
 ]
 ```
 ***
 
+
+**rbs.storage.request.SAVE_IMAGE**
+
+Put a image. 
+Action payload is **SaveImageConfig** model.
+
+response:
+```json
+[
+    {
+        "status": 201,
+        "serviceId": "rbs.storage",
+        "response": {
+            "imageId": "{guid}"
+        }
+    }
+]
+```
+***
+
+
+**rbs.storage.request.PERSIST_IMAGE**
+
+Remove expire from specific image.
+Action payload is **PersistImage** model.
+
+response:
+```json
+[
+    {
+        "status": 201,
+        "serviceId": "rbs.storage",
+        "response": {
+            "imageId": "{guid}"
+        }
+    }
+]
+```
+***
+
+**rbs.storage.request.PERSIST_FILE**
+
+Remove expire from specific image.
+Action payload is **PersistFile** model.
+
+response:
+```json
+[
+    {
+        "status": 201,
+        "serviceId": "rbs.storage",
+        "response": {
+            "fileId": "{guid}"
+        }
+    }
+]
+```
+***
