@@ -47,3 +47,31 @@ PersistImage {
     imageId: string
 }
 ```
+
+***rbs.storage.get.GET_IMAGE***
+```
+GetImageInputModel {
+    imageId: string;
+    height?: number;
+    width?: number;
+    quality?: number; // 0-100
+    contentType?: string;
+    compressionLevel?: number; // 0-9
+    fit?: GetImageFitEnum
+}
+
+GetImageFitEnum {
+    contain = 'contain',
+    cover = 'cover',
+    fill = 'fill',
+    inside = 'inside',
+    outside = 'outside',
+}
+```
+
+***rbs.storage.get.GET_FILE***
+```
+GetFileInputModel {
+    fileId: string;
+}
+```
