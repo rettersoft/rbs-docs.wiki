@@ -24,3 +24,26 @@ FileConfig {
     ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional()
 }
 ```
+
+***rbs.storage.request.SAVE_IMAGE***
+```
+SaveImageConfig {
+    data: string, // base64 encoded string @IsNotEmpty()
+    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional()
+}
+```
+
+***rbs.storage.request.PERSIST_FILE***
+```
+PersistFile {
+    fileId: string
+}
+```
+
+
+***rbs.storage.request.PERSIST_IMAGE***
+```
+PersistImage {
+    imageId: string
+}
+```
