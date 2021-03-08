@@ -90,7 +90,7 @@ response:
 
 **rbs.storage.request.PERSIST_FILE**
 
-Remove expire from specific image.
+Remove expire from specific file.
 Action payload is **PersistFile** model.
 
 response:
@@ -105,4 +105,18 @@ response:
     }
 ]
 ```
+***
+
+**rbs.storage.get.GET_IMAGE**
+
+Get specific image.
+
+response: Image content
+***
+
+**rbs.storage.get.GET_FILE**
+
+Get specific image.
+
+response: File content
 ***
