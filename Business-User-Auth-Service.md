@@ -149,3 +149,36 @@ Example Request:
     ]
 }
 ```
+
+### rbs.businessuserauth.request.CREATE_USER
+
+Description: Anonymous user signup to the project
+
+Example Request:
+```typescript
+{ 
+    "email": "istegelsin@test.com", 
+    "password": "Istegelsin34", 
+    "userRoleId": "user",
+    "phoneNumber": "08505001122",
+    "name": "ISTEGELSIN" 
+}
+```
+
+### rbs.businessuser.request.ENABLE
+
+Example Request: 
+```typescript
+{
+    "userId": "eaa69f71639f8b1cabb9196004b36db2" // or should be email
+}
+```
+
+### rbs.businessuser.request.DISABLE
+
+Example Request: 
+```typescript
+{
+    "userId": "eaa69f71639f8b1cabb9196004b36db2" // or should be email
+}
+```
