@@ -8,14 +8,14 @@
 
 **rbs.promotion.request.GET:** returns specific promotion
 
-`(promotionId: string) -> [Promotion]`
+`(promotionId: string) -> Promotion`
 
 
 ***
 
 **rbs.promotion.request.CREATE:** creates new promotion
 
-`(createPromotionInput: [CreatePromotionInput]) -> (promotionId: string)`
+`(createPromotionInput: CreatePromotionInput) -> (promotionId: string)`
 
 ***
 
@@ -24,7 +24,7 @@
 
 **rbs.promotion.request.SET_CONTENT:** sets content to promotion
 
-`(setContentInput: [SetContentInput]) -> ()`
+`(setContentInput: SetContentInput) -> ()`
 
 ***
 
