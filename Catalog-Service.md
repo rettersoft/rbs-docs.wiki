@@ -37,7 +37,7 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 
 ***
 
-[**rbs.catalog.request.GET_CATEGORIES**](#catalog-get-categories)
+[**rbs.categories.get.DATA**](#catalog-get-categories)
 
 `(locale: string? = 'en_US') -> CategoryTree`
 
