@@ -4,6 +4,8 @@ RBS Business User Auth Service
 
 Business User Auth Service can be used to authenticate users with email addresses.
 
+Important: `Password must be have 1 lowercase 1 uppercase and at least 2 digit numbers`
+
 ## Service Id
 
 **rbs.businessuserauth**
