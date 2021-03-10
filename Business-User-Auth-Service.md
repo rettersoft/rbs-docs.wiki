@@ -35,15 +35,9 @@ Example Request:
 {
     "email": "email@mail.com",
     "password": "password",
-    "userRoleId": "admin, user e.g",
-    "name": "username"
-}
-```
-
-Response:
-```typescript
-{
-    "message": "Success or smth."
+    "role": ["admin","call_center"],
+    "name": "username",
+    "phoneNumber": "905321112233"
 }
 ```
 
@@ -56,14 +50,6 @@ Example Request:
 }
 ```
 
-Response:
-```typescript
-{
-    "message": "DELETED_ITEM"
-}
-```
-
-
 ### rbs.businessuserauth.request.ADMIN_LIST_USERS
 
 Response:
@@ -73,8 +59,11 @@ Response:
         {
             "name": "test", 
             "email": "test@test.com",
-            "userRoleId": "admin",
+            "userRoleId": ["admin"],
             "createDate": 1612202330689
+        },
+        {
+         ...
         }
     ]
 }
@@ -98,6 +87,8 @@ Example Request:
 
 ### rbs.businessuser.request.UPDATE_ROLES
 
+Description: Set the user roles
+
 Example Request:
 ```typescript
 {
@@ -110,6 +101,8 @@ Example Request:
 ```
 
 ### rbs.businessuserroles.request.GET
+
+Description: Shows the roles allowed for anonymous user registration
 
 Example Response: 
 
@@ -132,6 +125,8 @@ Example Response:
 
 ### rbs.businessuserroles.request.SET
 
+Description: Set allowed roles for anonymous user registration
+
 Example Request:
 
 ```typescript
@@ -152,7 +147,7 @@ Example Request:
 
 ### rbs.businessuserauth.request.CREATE_USER
 
-Description: Anonymous user signup to the project
+Description: The anonymous user can be included in the project with permitted roles.
 
 Example Request:
 ```typescript
@@ -167,18 +162,22 @@ Example Request:
 
 ### rbs.businessuser.request.ENABLE
 
+Description: User can be login
+
 Example Request: 
 ```typescript
 {
-    "userId": "eaa69f71639f8b1cabb9196004b36db2" // or should be email
+    "email": "test@test.com"
 }
 ```
 
 ### rbs.businessuser.request.DISABLE
 
+Description: User can not be login
+
 Example Request: 
 ```typescript
 {
-    "userId": "eaa69f71639f8b1cabb9196004b36db2" // or should be email
+    "email": "test@test.com"
 }
 ```
