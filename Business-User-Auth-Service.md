@@ -39,7 +39,10 @@ Example Request:
     "password": "password",
     "role": ["admin","call_center"],
     "name": "username",
-    "phoneNumber": "905321112233"
+    "phoneNumber": "905321112233",
+    "claims": {
+        "merchantId": "12345" 
+    }
 }
 ```
 
@@ -83,7 +86,10 @@ Example Request:
     "role": [
         "call_center",
         "merchant"
-    ]
+    ],
+    "claims": {
+        "merchantId": "12345" 
+    }
 }
 ```
 
@@ -158,7 +164,10 @@ Example Request:
     "password": "Istegelsin34", 
     "role": ["user"],
     "phoneNumber": "08505001122",
-    "name": "ISTEGELSIN" 
+    "name": "ISTEGELSIN",
+    "claims": {
+        "merchantId": "12345" 
+    } 
 }
 ```
 
