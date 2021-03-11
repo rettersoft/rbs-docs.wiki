@@ -98,7 +98,7 @@ This event triggered when address information changes.
 
 ### Post Body
 
-Sample Request Body: 
+Sample Response Body: 
 
 ```typescript
 {
@@ -107,23 +107,94 @@ Sample Request Body:
         "addressId": string
         "name": string
         "userId": string 
-        "recipient"?: string
-        "note"?: string
-        "country"?: string
-        "city"?: string
-        "district"?: string
-        "neighborhood"?: string
-        "street"?: string
-        "building"?: string
-        "floor"?: string
-        "door"?: string
-        "postalCode"?: string
-        "lat"?: number
-        "lng"?: number
-        "acc"?: number
-        "companyName"?: string
-        "taxNo"?: string
-        "taxOffice"?: string
+        "recipient": string
+        "note": string
+        "country": string
+        "city": string
+        "district": string
+        "neighborhood": string
+        "street": string
+        "building": string
+        "floor": string
+        "door": string
+        "postalCode": string
+        "lat": number
+        "lng": number
+        "acc": number
+        "companyName": string
+        "taxNo": string
+        "taxOffice": string
     }
 }
+```
+
+## rbs.shipment.event.CREATED | UPDATED
+
+This event triggered when shipment information changes.
+
+### Post Body
+
+Sample Response Body: 
+
+```typescript
+
+{
+        "userId": string,
+        "orderId": string,
+        "storeId": string,
+        "zoneId": string,
+        "merchantId": string,
+        "address": {
+            "city": string,
+            "flatNumber": string,
+            "addressText": string,
+            "lon": float,
+            "addressId": string,
+            "directions": string,
+            "street": string,
+            "nameAndSurname": string,
+            "district": string,
+            "floorNumber": string,
+            "buildingNumber": string,
+            "neighborhood": string,
+            "lat": float,
+            "name": string
+        },
+        "profile": {
+            "acceptedKvkk": boolean,
+            "acceptedTerms": boolean,
+            "birthDate": string,
+            "channel": string,
+            "email": string,
+            "firstName": string,
+            "lastName": string,
+            "phoneNumber": string,
+            "segments": [
+                string
+            ],
+            "userId": string,
+            "identity": string,
+            "type": string
+        },
+        "pool": {
+            "type": string,
+            "provider": string,
+            "day": string
+        },
+        "shipmentId": string,
+        "items": [
+            {
+                "id": string,
+                "variantGroupId": string,
+                "itemId": string,
+                "price": float,
+                "name": string,
+                "status": string
+            },
+            {
+               ...
+            }
+        ]
+    }
+
 ```
