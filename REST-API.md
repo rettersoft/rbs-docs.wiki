@@ -35,8 +35,7 @@ Project id is the id of project you are sending the action to.
 
 ## API
 
-RBS rest url is:
-
+RBS api url is:
 `https://core.rtbs.io`
 
 RBS actions can have 3 different types:
@@ -45,8 +44,9 @@ RBS actions can have 3 different types:
 * event
 * get
 
-request and event types should be sent with HTTP POST method to API. 
-get actions should be sent with GET http method.
+### Request and Event actions
+
+**request** and **event** types should be sent with HTTP POST method to API. 
 
 Example request action:
 
@@ -56,11 +56,15 @@ https://core.rtbs.io/service/action/{{projectId}}/rbs.pimproduct.request.UPDATE?
 
 Body should be sent in post body. Body can be found in action documentation for each action.
 
+### Get actions
+
+**get** actions should be sent with GET http method.
+
 Example get action:
 
 rbs.storage.get.IMAGE
 
-https://core.rtbs.io/service/action/{{projectId}}/rbs.pimproduct.request.UPDATE?auth={JWT}&data={{base64_encoded_body}}
+https://core.rtbs.io/service/action/{{projectId}}/rbs.storage.get.IMAGE?auth={JWT}&data={{base64_encoded_body}}
 
 Input body of a get action should be base64 encoded and put as a query string parameter called data.
 
