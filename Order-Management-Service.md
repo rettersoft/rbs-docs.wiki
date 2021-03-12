@@ -478,7 +478,7 @@ Output {
 import RBS from '@rettersoft/rbs-sdk'
 
 const result = await rbs.send({
-    processId: string,
+    processId: 'IMPORT_EXISTING_ORDER_AND_SHIPMENT',
     payload: ImportOrder,
     // if you don't send a unique executionId, a sequential identifier will be generated automatically
 })
