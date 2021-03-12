@@ -471,3 +471,116 @@ Output {
     }
 ]
 ```
+
+## How To Import
+
+```typescript
+import RBS from '@rettersoft/rbs-sdk'
+
+const result = await rbs.send({
+    processId: string,
+    payload: ImportOrder,
+    // if you don't send a unique executionId, a sequential identifier will be generated automatically
+})
+```
+
+```json
+ImportOrder {
+    "setup": [
+        {
+            "serviceId": "rbs.crm",
+            "config": {
+                "acceptedKvkk": boolean,
+                "acceptedTerms": boolean,
+                "birthDate": "DD/MM/YYYY",
+                "channel": string,
+                "email": string,
+                "firstName": string,
+                "lastName": string,
+                "phoneNumber": string, // 90...
+                "segments": string[],
+                "userId": string
+            }
+        },
+        {
+            "serviceId": "rbs.cart",
+            "config": {
+                "cartId": string, // if there is no cart information, feel free to put orderId
+                "totalPrice": number
+            }
+        },
+        {
+            "serviceId": "rbs.address",
+            "config": {
+                "shipmentAddress": {
+                    "city": string,
+                    "addressText": string,
+                    "lon": number,
+                    "addressId": string,
+                    "directions": string,
+                    "street": string,
+                    "district": string,
+                    "floor": string,
+                    "building": string,
+                    "neighborhood": string,
+                    "lat": number,
+                    "recipient": string,
+                    "note": string,
+                    "name": string // an easy to remember name
+                },
+                "invoiceAddress": {
+                    "city": string,
+                    "addressText": string,
+                    "lon": number,
+                    "addressId": string,
+                    "directions": string,
+                    "street": string,
+                    "district": string,
+                    "floor": string,
+                    "building": string,
+                    "neighborhood": string,
+                    "lat": number,
+                    "name": string, // an easy to remember name
+                    "companyName": string,
+                    "taxNo": string,
+                    "taxOffice": string
+                }
+            }
+        },
+        {
+            "serviceId": "rbs.logistics",
+            "config": {
+                "zoneId": string,
+                "shipmentId": string,
+                "pools": {
+                    "type": "CARGO",
+                    "provider": "CARGO_COMPANY", // UPS, YURTICI, ARAS, etc.
+                    "day": "YYYY-MM-DD" // day the shipment given to the cargo company
+                }
+            }
+        },
+        {
+            "serviceId": "rbs.oms",
+            "config": {
+                "orderId": string,
+                "items": [
+                    {
+                        "merchantId": string,
+                        "id": string, // suborder id (unique in this order)
+                        "variantGroupId": string,
+                        "itemId": string, // product id
+                        "price": number,
+                        "name": string,
+                        "storeId": string,
+                        "status": "10"
+                        // NONE = '10', RETURN = '20', RETURN_ACCEPTED = '25', RETURN_REJECTED = '30', REPLACE = '35', REPLACE_ACCEPTED = '40', REPLACE_REJECTED = '45', CANCEL = '50'
+                    }
+                ],
+                "ip": string,
+                "createdAt": number
+            }
+        }
+    ]
+}
+```
+
