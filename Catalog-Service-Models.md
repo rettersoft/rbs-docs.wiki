@@ -18,7 +18,7 @@ Filter {
     fieldName: string
     label?: string
     visibility?: boolean
-    values?: Array<FilterValue>
+    filterValues?: Array<FilterValue>
     order?: number
     totalCount?: number
     prefix?: string
