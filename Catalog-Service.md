@@ -6,7 +6,7 @@
 
 ## Actions
 
-**rbs.catalog.request.GET_PRODUCTS**
+**rbs.product.get.SOME**
 
 `(productIds:String) -> [Product]`
 
@@ -20,7 +20,7 @@ Example productIds:
 [**rbs.catalog.request.SEARCH**](#catalog-search)
 
 
-`(modelName:string, culture:string? = 'en_US', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
+`(modelName:string, locale:string? = 'tr_TR', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
 
 Search action searches products in projects product catalog.
 
@@ -31,7 +31,7 @@ Search action searches products in projects product catalog.
 **rbs.catalog.request.AGGREGATE**
 
 
-`(categoryId:string, culture:string, filters:[SearchFilterValue], searchTerm:string, inStock:bool) -> [Product]`
+`(categoryId:string, locale: string, filters: [SearchFilterValue], searchTerm:string, inStock:bool) -> [Product]`
 
 Aggregate action fetches the filter aggregations for a search. It is mostly be called together with search action.
 
@@ -63,18 +63,14 @@ Removes catalog item
 
 ---
 
-## Attribute types
+## Attribute Types
 
-`ID = "ID"`
-
-`IMAGE = "IMAGE"`
-
-`TEXT = "TEXT"`
-
-`LONG_TEXT = "LONG_TEXT"`
-
-`NUMBER = "NUMBER"`
-
-`BOOL = "BOOL"`
-
-`LIST = "LIST"`
+##### `ID = "ID"`
+##### `IMAGE = "IMAGE"`
+##### `TEXT = "TEXT"`
+##### `LONG_TEXT = "LONG_TEXT"`
+##### `NUMBER = "NUMBER"`
+##### `BOOL = "BOOL"`
+##### `LIST = "LIST"`
+##### `VARIANT = "VARIANT"`
+##### `BLOB = "BLOB"`
