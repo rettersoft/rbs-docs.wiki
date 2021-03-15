@@ -65,7 +65,7 @@ SearchRequest {
     searchConfiguration: ProjectSearchConfiguration
     from?: number = 0
     size?: number = 20
-    culture?: string = 'en_US'
+    locale?: string = 'en_US'
     inStock?: boolean = false
     sortAttribute?: string = 'price'
     sortOrder?: string = 'asc'
