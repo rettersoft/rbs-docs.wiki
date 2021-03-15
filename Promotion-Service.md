@@ -24,7 +24,7 @@
 
 **rbs.promotion.request.SET_CONTENT:** sets content to promotion
 
-`(setContentInput: SetContentInput) -> ()`
+`(setContentInput: SetContentInput) -> (ListPromotionItem[])`
 
 ***
 
@@ -32,6 +32,14 @@
 **rbs.promotion.request.DELETE:** deletes existing promotion
 
 `(promotionId: string) -> ()`
+
+
+***
+
+
+**rbs.promotion.request.LIST:** lists promotions
+
+`() -> ()`
 
 
 ***
