@@ -39,7 +39,7 @@
 
 **rbs.promotion.request.LIST:** lists promotions
 
-`() -> ()`
+`() -> (ListPromotionItem[])`
 
 
 ***
