@@ -10,11 +10,10 @@ Stock service uses *Asset Diagram Service* in background to manage stocks.
 
 ```typescript
 {
-    "type": string, // SELLABLE
     "merchantId": string, // default
     "storeId": string,
     "variantGroupId": string,
-    "sku": string,
+    "itemId": string,
     "qty": number // negative (decrease) or positive (increase) integer
 }
 ```
