@@ -120,3 +120,11 @@ CartItem {
 }
 ```
 
+```
+class ListPromotionItem {
+    promotionId: string
+    createdAt: number
+    contentId: string
+    title: string
+}
+```
