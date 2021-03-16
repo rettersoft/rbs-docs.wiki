@@ -67,8 +67,10 @@ SearchRequest {
     size?: number = 20
     locale?: string = 'en_US'
     inStock?: boolean = false
-    sortAttribute?: string = 'price'
-    sortOrder?: string = 'asc'
+    sortAttribute?: string = 'priceTag.discountedPrice'
+    sortOrder?: string = 'asc' // 'asc' | 'desc'
+    zoneId?: string = 'default'
+    segment?: string = 'default'
 }
 ```
 
