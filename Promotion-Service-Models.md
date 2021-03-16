@@ -20,6 +20,7 @@ CreatePromotionInput {
     condition: Condition
     gifts: Gift[]
     tags?: string[]
+    erpTags?: string[]
     isVisible: boolean
 }
 ```
