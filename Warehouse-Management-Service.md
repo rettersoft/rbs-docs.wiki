@@ -17,3 +17,16 @@ Stock service uses *Asset Diagram Service* in background to manage stocks.
     "qty": number // negative (decrease) or positive (increase) integer
 }
 ```
+
+### rbs.wms.request.LIST_STOCKS
+
+```typescript
+[
+    {
+        "type": "$active",
+        "variantGroupId": string,
+        "itemId": string,
+        "merchantId": string
+    }
+]
+```
