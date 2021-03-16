@@ -120,3 +120,18 @@ Get specific image.
 
 response: File content
 ***
+
+
+**rbs.storage.request.DELETE_FILE**
+
+Delete specific file.
+
+response: No content
+***
+
+**rbs.storage.request.DELETE_IMAGE**
+
+Delete specific image.
+
+response: No content
+***
