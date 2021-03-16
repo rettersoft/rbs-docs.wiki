@@ -21,8 +21,16 @@ CartItem{
     variantGroupId: string
     itemId: string
     qty: number
-    price: string
-    name: string
+    product: {
+        images: string[]
+        attributes: any[]
+    }
+    stock: number
+    price: {
+        normal: string,
+        discounted: string,
+        priceToPay: string
+    }
 }
 Cart{
     totalPrice: string
@@ -36,6 +44,12 @@ CartSummary extends Cart{
     promotionSuggestions: {
         minAmountForFreeServiceFee?: string
     }
+    promotionsToApply: {
+      title: string,
+      appliedDiscount: string,
+      appliedServiceFeeDiscount: string
+    }[]
+    
 }
 
 ```
