@@ -75,3 +75,17 @@ GetFileInputModel {
     fileId: string;
 }
 ```
+
+***rbs.storage.request.DELETE_FILE***
+```
+DeleteFileInputModel {
+    fileId: string;
+}
+```
+
+***rbs.storage.request.DELETE_IMAGE***
+```
+DeleteImageInputModel {
+    imageId: string;
+}
+```
