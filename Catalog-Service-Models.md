@@ -67,7 +67,7 @@ SearchRequest {
     size?: number = 20
     locale?: string = 'en_US'
     inStock?: boolean = false
-    sortAttribute?: string = 'priceTag.discountedPrice'
+    sortAttribute?: string = 'priceTag.discountedPrice' // 'attributes.name'
     sortOrder?: string = 'asc' // 'asc' | 'desc'
     zoneId?: string = 'default'
     segment?: string = 'default'
