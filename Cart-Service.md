@@ -2,6 +2,8 @@
 
 ## Models
 
+
+
 ```
 ChangeQtyInput{
     merchantId: string
@@ -27,32 +29,34 @@ CartItem{
     }
     stock: number
     price: {
-        normal: string,
-        discounted: string,
-        priceToPay: string
+        normal: number,
+        discounted: number,
+        priceToPay: number
     }
 }
 Cart{
-    totalPrice: string
+    totalPrice: number
     items:CartItem[]
 }
 CartSummary extends Cart{
 
-    totalPriceToPay: string
-    serviceFeeDiscount: string
-    discount: string
+    totalPriceToPay: number
+    serviceFeeDiscount: number
+    discount: number
     promotionSuggestions: {
-        minAmountForFreeServiceFee?: string
+        minAmountForFreeServiceFee?: number
     }
     promotionsToApply: {
       title: string,
-      appliedDiscount: string,
-      appliedServiceFeeDiscount: string
+      appliedDiscount: number,
+      appliedServiceFeeDiscount: number
     }[]
-    
 }
 
+
+All price values are integers and their unit is penny.
 ```
+
 ## Actions
 
 **rbs.cart.request.CREATE:** creates new cart
