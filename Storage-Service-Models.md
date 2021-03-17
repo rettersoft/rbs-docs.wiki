@@ -21,7 +21,7 @@ ResizeConfigItem {
 FileConfig {
     data: string, // base64 encoded string @IsNotEmpty()
     contentType: string // sample: application/pdf @IsNotEmpty()
-    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional()
+    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional() set to '0' for persist
 }
 ```
 
@@ -29,7 +29,7 @@ FileConfig {
 ```
 SaveImageConfig {
     data: string, // base64 encoded string @IsNotEmpty()
-    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional()
+    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional() set to '0' for persist
 }
 ```
 
