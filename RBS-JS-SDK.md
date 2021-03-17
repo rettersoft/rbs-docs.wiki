@@ -67,3 +67,21 @@ rbs.authStatus.subscribe((event:RBSAuthChangedEvent) => {
 })
 ```
 
+Models:
+
+```
+export enum RBSAuthStatus {
+    SIGNED_IN = "SIGNED_IN",
+    SIGNED_IN_ANONYM = "SIGNED_IN_ANONYM",
+    SIGNED_OUT = "SIGNED_OUT",
+    AUTH_FAILED = "AUTH_FAILED"
+}
+
+export interface RBSAuthChangedEvent {
+    authStatus: RBSAuthStatus
+    identity?: string
+    uid?: string
+    message?: string
+}
+```
+
