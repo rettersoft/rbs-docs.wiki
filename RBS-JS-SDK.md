@@ -59,3 +59,11 @@ let result = await rbs.send({
 })
 ```
 
+### Auth State Change Listener
+
+```
+rbs.authStatus.subscribe((event:RBSAuthChangedEvent) => {
+
+})
+```
+
