@@ -46,7 +46,7 @@ CartSummary extends Cart{
     promotionSuggestions: {
         minAmountForFreeServiceFee?: number
     }
-    promotionsToApply: {
+    appliedPromotions: {
       title: string,
       appliedDiscount: number,
       appliedServiceFeeDiscount: number
