@@ -65,7 +65,8 @@ Response:
             "name": "test", 
             "email": "test@test.com",
             "userRoleId": ["admin"],
-            "createDate": 1612202330689
+            "createDate": 1612202330689,
+            "isEnabled": true
         },
         {
          ...
