@@ -10,7 +10,6 @@ This service provides queries and mutations for zones and stores.
 ShipmentOptions {
     days: number // how many days in future people can create orders
     maxPools?: number // how many pool configurations we can send back in "get pools"
-    linearStatuses?: boolean // linear status means it must change in matching order
 }
 ```
 
@@ -123,14 +122,7 @@ ShipmentInput {
     address: Address
     storeId?: string
     merchantId?: string
-}
-
-ShipmentStatusInput {
-    orderId: string
-    shipmentId: string // If you prefer auto-generated ID, please do not send shipmentId to create a new shipment
-    status?: string // switch to provided status (if "linearStatuses" is true, only single step changes are allowed)
-    next?: boolean // switch to next status (applicable if "linearStatuses" is true)
-    prev?: boolean // switch to previous status (applicable if "linearStatuses" is true)
+    items: Item[]
 }
 ```
 
@@ -448,13 +440,6 @@ SelectedPool {
 
 ## Working With Shipments
 
-Users don't create shipments directly.
-Instead of that, the service initiates creating a shipment when the conditions are met.
-(for example: a new order created successfully)
-
-All methods return ShipmentInput objects.
-*Make sure you have completed shipment status options before managing shipments in itemion!*
-
 **rbs.logistics.request.GET_SHIPMENT :** returns an existing shipment
 
 orderId: ORDER_ID
@@ -465,16 +450,3 @@ shipmentId: SHIPMENT_ID
 **rbs.logistics.request.LIST_SHIPMENTS :** returns existing shipments by order id
 
 orderId: ORDER_ID
-***
-
-**rbs.logistics.request.CHANGE_SHIPMENT_STATUS :** changes status of an existing shipment
-
-orderId: ORDER_ID
-
-shipmentId: SHIPMENT_ID
-
-status?: STATUS
-
-prev?: true
-
-next?: true
