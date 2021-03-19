@@ -317,7 +317,7 @@ To accomplish that, a pool configuration might be groups of separated pool combi
 ]
 ```
 
-```json
+```typescript
 [
     [
         {
@@ -389,7 +389,7 @@ To accomplish that, a pool configuration might be groups of separated pool combi
 
 { zoneId: ZONE_ID }
 
-```json
+```typescript
 [
     {
         "type": "CARGO",
@@ -417,7 +417,7 @@ SelectedPool {
 
 { cartId: CART_ID, zoneId: ZONE_ID, pool: SELECTED_POOL }
 
-```json
+```typescript
 [
     [
         {
