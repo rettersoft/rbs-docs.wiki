@@ -9,23 +9,29 @@ It starts with starting a new process called "CREATE_ORDER_AND_SHIPMENTS" on [Pr
 
 ```typescript
 rbs.send({
-    processId: 'CREATE_ORDER_AND_SHIPMENTS',
-    payload: orderInput
+    action: 'rbs.process.request.START',
+    data: {
+        processId: 'CREATE_ORDER_AND_SHIPMENTS',
+        payload: orderInput
+    }
 })
 ```
 
-When you start a process, you will have an execution ID to track status of the project by polling "rbs.process.request.GET_EXECUTION".
+When you start a process, you will have an execution ID to track status of the process by polling "rbs.process.request.GET_EXECUTION".
 
 ```typescript
 rbs.send({
-    processId: 'CREATE_ORDER_AND_SHIPMENTS',
-    executionId: 'executionId'
+    action: 'rbs.process.request.START',
+    data: {
+        processId: 'CREATE_ORDER_AND_SHIPMENTS',
+        executionId: 'executionId'
+    }
 })
 ```
 
 ## Models
 
-To start a project, you need to send following input.
+To start a process, you need to send following input.
 In that input, you should
 
 ```typescript
@@ -224,6 +230,10 @@ You should gather shipment and invoice addresses from [Address Service](https://
 ### Cart Summary
 
 You should get cart summary from [Cart Service](https://github.com/rettersoft/rbs-docs/wiki/Cart-Service)
+
+### Billing Options
+
+You should get billing options from [Billing Service](https://github.com/rettersoft/rbs-docs/wiki/Billing-Service)
 
 ### Logistics
 
