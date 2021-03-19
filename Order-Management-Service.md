@@ -247,7 +247,6 @@ User should select a shipment pool.
         "orderId": string,
         "zoneId": string,
         "ip": string,
-        "status": string, // 30: ACCEPTED, 50: REJECTED
         "invoiceAddress": Address,
         "shipmentAddress": Address,
         "profile": {
@@ -371,7 +370,7 @@ User should select a shipment pool.
                 "storeId": string,
                 "status": string // 10: NONE/NORMAL 
                 // 20: RETURN, 25: RETURN_ACCEPTED, 30: RETURN_REJECTED
-                // 35: REPLACE, 40: REPLACE_ACCEPTED, 45: REPLACE_REJECTED
+                // 35: REPLACE, 40: REPLACE_ACCEPTED, 45: REPLACE_REJECTED, 50: CANCEL
             }
         ],
         "totalPrice": number,
