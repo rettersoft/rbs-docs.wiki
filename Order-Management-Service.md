@@ -1,4 +1,4 @@
-# RBS Order Management Service
+# # RBS Order Management Service
 
 This service provides queries and mutations for orchestration of various services to manage orders.
 
@@ -221,8 +221,6 @@ OrderInput {
 }
 ```
 
-billing, logistics
-
 ### Addresses
 
 You should gather shipment and invoice addresses from [Address Service](https://github.com/rettersoft/rbs-docs/wiki/Address-Service)
@@ -234,10 +232,13 @@ You should get cart summary from [Cart Service](https://github.com/rettersoft/rb
 ### Billing Options
 
 You should get billing options from [Billing Service](https://github.com/rettersoft/rbs-docs/wiki/Billing-Service)
+User should select payment option for each partial payment and specify amount of each partial payment.
 
 ### Logistics
 
 You should get shipment pools from  [Logistics Service](https://github.com/rettersoft/rbs-docs/wiki/Logistics-Service#working-with-shipment-pools)
+
+User should select a shipment pool.
 
 ### Order
 
