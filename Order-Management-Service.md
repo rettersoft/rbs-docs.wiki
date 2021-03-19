@@ -28,7 +28,7 @@ rbs.send({
 To start a project, you need to send following input.
 In that input, you should
 
-```json
+```typescript
 OrderInput {
     "address": {
         "shipmentAddress": {
@@ -231,7 +231,7 @@ You should get shipment pools from  [Logistics Service](https://github.com/rette
 
 ### Order
 
-```json
+```typescript
 {
         "orderId": string,
         "zoneId": string,
@@ -392,7 +392,7 @@ const result = await rbs.send({
 })
 ```
 
-```json
+```typescript
 ImportOrder {
     "setup": [
         {
