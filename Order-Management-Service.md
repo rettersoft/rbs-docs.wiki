@@ -21,7 +21,7 @@ When you start a process, you will have an execution ID to track status of the p
 
 ```typescript
 rbs.send({
-    action: 'rbs.process.request.START',
+    action: 'rbs.process.request.GET_EXECUTION',
     data: {
         processId: 'CREATE_ORDER_AND_SHIPMENTS',
         executionId: 'executionId'
