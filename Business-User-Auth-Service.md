@@ -204,7 +204,7 @@ Example Request:
     "userId": "userid"
 }
 ```
-
+```typescript
 Response: {
     "name": "test_123",
     "email": "test@test.com",
@@ -214,3 +214,4 @@ Response: {
     "userId": "userid",
     "claims": {"key": "value",...} //sth object
     }
+```
