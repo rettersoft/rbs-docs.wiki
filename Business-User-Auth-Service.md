@@ -193,3 +193,24 @@ Example Request:
     "email": "test@test.com"
 }
 ```
+
+### rbs.businessuser.request.GET_USER
+
+Description: Fetch user's informations
+
+Example Request: 
+```typescript
+{
+    "userId": "userid"
+}
+```
+
+Response: {
+    "name": "test_123",
+    "email": "test@test.com",
+    "userRoleId": "roles",
+    "createDate": 123124124,
+    "isEnabled": true,
+    "userId": "userid",
+    "claims": {"key": "value",...} //sth object
+    }
