@@ -70,7 +70,9 @@ SearchRequest {
     sortAttribute?: string = 'priceTag.discountedPrice' // 'attributes.name'
     sortOrder?: string = 'asc' // 'asc' | 'desc'
     zoneId?: string = 'default'
-    segment?: string = 'default'
+    segment?: string = 'default',
+    matchTerms?: Term[] = [],
+    priceRange?: PriceRange
 }
 ```
 
@@ -215,6 +217,13 @@ Price {
     currency: string
     original: PriceValue
     discounted: PriceValue
+}
+```
+
+```
+PriceRange {
+    min: number
+    max: number 
 }
 ```
 
