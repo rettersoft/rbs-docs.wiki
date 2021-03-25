@@ -1,0 +1,82 @@
+## CRM Service
+
+```
+    UPDATE_EMAIL = 'rbs.profile.request.UPDATE_EMAIL',
+    UPDATE_MSISDN = 'rbs.profile.request.UPDATE_MSISDN',
+    
+    GET_USER_PROFILE = 'rbs.profile.request.DATA',
+    GET_MY_PROFILE = 'rbs.profile.request.USER_DATA',
+
+    GET_PROFILE = 'rbs.profile.request.GET',
+    UPDATE_PROFILE = 'rbs.profile.request.UPDATE',
+    GET_SEGMENTS = 'rbs.profile.request.GET_SEGMENTS'
+```
+
+
+## Models
+
+```
+
+export enum Gender {
+    FEMALE = "F",
+    MALE = "M",
+    UNKNOWN = "U"
+}
+
+export class UserSignedUpEvent {
+    uid: string
+    firstName: string
+    lastName: string
+    birthDate: string
+    phoneNumber: string
+    email: string
+}
+
+export class Profile {
+    
+    uid?: string
+    
+    firstName?: string
+    lastName?: string
+    birthDate?: string
+    receivePromotionalContent?: boolean
+    
+    emailConfirmationCode?: string
+    email?: string
+    emailConfirmed: boolean
+    emailConfirmedAt: number
+
+    phoneNumber?: string
+}
+
+export class UpdatePersonalInfoRequest {
+
+    @IsDefined()
+    @IsString()
+    @MinLength(2)
+    firstName?: string
+
+    @IsDefined()
+    @IsString()
+    @MinLength(2)
+    lastName?: string
+
+    @IsOptional()
+    @Matches(/^(0?[1-9]|[12][0-9]|3[01])[\/\-](0?[1-9]|1[012])[\/\-]\d{4}$/)
+    birthDate?: string
+
+    @IsOptional()
+    gender?: Gender
+
+    @IsDefined()
+    @IsBoolean()
+    receivePromotionalContent?: boolean
+
+}
+
+export class UpdateUserEmailRequest {
+    @IsDefined()
+    @IsEmail()
+    email?: string
+}
+```
