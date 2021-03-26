@@ -501,3 +501,51 @@ ImportOrder {
     ]
 }
 ```
+
+## Working With Order Documents
+
+Currently we support 3 types of documents: Invoice (Regular), Invoice (Refund), Waybill.
+
+```typescript
+enum OrderDocumentType {
+    INVOICE = 'IN',
+    REFUND_INVOICE = 'RI',
+    WAYBILL = 'WB',
+}
+```
+
+Documents should have following attributes.
+
+```typescript
+interface OrderDocumentInput {
+    type: OrderDocumentType
+    id: string // legal identifier of the document
+    file: string // compressed (gzip) file content in base64 format
+}
+
+interface OrderDocumentOutput {
+    type: OrderDocumentType
+    id: string // legal identifier of the document
+    file: string // file id from storage service
+    createdAt: number
+}
+```
+
+You should call **rbs.order.request.ADD_DOCUMENT** to add a new document to an existing order.
+Do not forget to compress file via GZIP algorithm to avoid AWS Lambda request limits (6 MB).
+
+*RBS Core does not support binary input. In order to send a file through RBS, you should convert it to base64 format.*
+
+```typescript
+rbs.send({
+    action: 'rbs.order.request.ADD_DOCUMENT',
+    data: {
+        orderId: 'ORDER_ID',
+        document: {
+            type: 'IN', // a valid OrderDocumentType
+            id: 'DOCUMENT_ID',
+            file: 'FILE_CONTENT' // base64 format
+        }
+    }
+})
+```
