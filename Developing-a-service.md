@@ -71,9 +71,10 @@ Actions can be called by services or users. Users can be created by child servic
 ```
 {
     "handler": "https://basicauth-beta.rettermobile.com/handle",
+    "eventHandler": "https://basicauth-beta.rettermobile.com/handle",
     "id": "rbs.basicauth",
     "name": "Basic Auth Service",
-    "permissions": {
+    "actions": {
         "receives": [
             "rbs.basicauth.request.*"
         ],
@@ -82,18 +83,7 @@ Actions can be called by services or users. Users can be created by child servic
             "rbs.core.request.GENERATE_CUSTOM_TOKEN"
         ]
     },
-    "secretKey": "awesomesecretkey",
-    "userRoles": [
-        {
-            "id": "enduser",
-            "permissions": {
-                "sends": [
-                    "rbs.oms.request.SEARCH_ORDER",
-                    "rbs.oms.request.GET_ORDER_DETAIL"
-                ]
-            }
-        }
-    ]
+    "secretKey": "awesomesecretkey"
 }
 ```
 
