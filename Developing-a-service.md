@@ -28,8 +28,8 @@ Every RBS service declares a manifest file to list events and requests it receiv
 
 There should be two handlers in your manifest. 
 
-* API Handler: will handle actions having an actionType 'request'
-* Event Handler: will handle actions having an actionType 'event'
+* API Handler: will handle actions having an actionType `request` and `get`
+* Event Handler: will handle actions having an actionType `event`
 
 ### Actions
 
