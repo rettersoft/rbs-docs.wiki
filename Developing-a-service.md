@@ -12,7 +12,7 @@ Every RBS service declares a manifest file to list events and requests it receiv
     "eventHandler": "https://example.com/eventHandler",
     "id": "examplecompany.exampleservice",
     "name": "Example Service",
-    "permissions": {
+    "actions": {
         "receives": [
             "examplecompany.exampleservice.request.DO_SOMETHING_INTERESTING"
         ],
