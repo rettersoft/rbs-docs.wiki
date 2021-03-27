@@ -450,3 +450,24 @@ shipmentId: SHIPMENT_ID
 **rbs.logistics.request.LIST_SHIPMENTS :** returns existing shipments by order id
 
 orderId: ORDER_ID
+
+## Updating Shipment Status
+
+In order to update status of a shipment, you should start a specific process with following payload.
+
+```typescript
+rbs.send({
+    action: 'rbs.process.request.EXECUTE',
+    data: {
+        processId: 'SHIPMENT_JOURNEY',
+        payload: {
+            orderId: 'ORDER_ID',
+            shipmentId: 'SHIPMENT_ID',
+
+            status: 'PACKAGING' // current status
+            boxes?: ['1', '2'] // send this if logistics provider got the boxes ready
+            cannotCancel: true // from now on, no one can cancel this order
+        }
+    }
+})
+```
