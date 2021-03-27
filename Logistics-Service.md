@@ -451,7 +451,7 @@ shipmentId: SHIPMENT_ID
 
 orderId: ORDER_ID
 
-## Updating Shipment Status
+## Updating Shipment Details
 
 In order to update status of a shipment, you should start a specific process with following payload.
 
@@ -465,9 +465,24 @@ rbs.send({
             shipmentId: 'SHIPMENT_ID',
 
             status: 'PACKAGING' // current status
-            boxes?: ['1', '2'] // send this if logistics provider got the boxes ready
-            cannotCancel: true // from now on, no one can cancel this order
+            boxes?: ['BARCODE_1', 'BARCODE_2'] // send this if logistics provider got the boxes ready
+            trackingUrl?: 'url' // cargo tracking url
+            cannotCancel?: true // from now on, no one can cancel this order
         }
+    }
+})
+```
+
+## Tracking Shipments
+
+In order to get shipment information via recipient's phone number, you should send a request with following payload.
+
+```typescript
+rbs.send({
+    action: 'rbs.shipment.request.DATA',
+    data: {
+        orderId: 'ORDER_ID',
+        phoneNumber: 'PHONE_NUMBER'
     }
 })
 ```
