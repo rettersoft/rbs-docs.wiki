@@ -210,7 +210,9 @@ OrderInput {
     },
     "logistics": {
         "zoneId": "zoneA",
-        "note": "Lütfen zili çalmayın!",
+        "note": "Not!",
+        "doNotRingBell": true,
+        "contactlessPayment": true,
         "pools": {
             "type": "CARGO",
             "provider": "MNG",
