@@ -467,6 +467,7 @@ rbs.send({
             status: 'PACKAGING' // current status
             boxes?: ['BARCODE_1', 'BARCODE_2'] // send this if logistics provider got the boxes ready
             trackingUrl?: 'url' // cargo tracking url
+            courierName?: 'NAME SURNAME' // courier name
             cannotCancel?: true // from now on, no one can cancel this order
         }
     }
