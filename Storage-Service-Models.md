@@ -18,9 +18,16 @@ ResizeConfigItem {
 
 ***rbs.storage.request.SAVE_FILE***
 ```
+FileContentEncoding {
+    gzip = 'gzip',
+    compress = 'compress',
+    deflate = 'deflate',
+    br = 'br'
+}
 FileConfig {
     data: string, // base64 encoded string @IsNotEmpty()
     contentType: string // sample: application/pdf @IsNotEmpty()
+    contentEncoding: FileContentEncoding
     ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional() set to '0' for persist
 }
 ```
