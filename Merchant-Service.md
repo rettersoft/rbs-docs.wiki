@@ -1,0 +1,154 @@
+## Rbs Merchant Service
+
+### Internal Actions:
+
+**rbs.merchant.get.MERCHANT_VARIANTS**
+
+- Query project merchant variants
+
+```
+Input: Params { 
+    variantGroupId: string, // required
+    itemId?: string,  // optional
+    merchantId?: string  // optional
+}
+
+Output: Item[] 
+
+Item {
+    projectId:      string;
+    variantGroupId: string;
+    itemId:         string;
+    merchantId:     string;
+    priceTags:      PriceTag[];
+    hash:           string;
+    updateToken:    string;
+    createdAt:      Date;
+    updatedAt:      Date;
+}
+
+PriceTag {
+    discounted: number;
+    normal:     number;
+    zone:       string;
+    campaignId: string;
+    segment:    string;
+}
+
+```
+
+Example Inputs:
+
+```
+{ 
+    variantGroupId: "default_variant_group_id"
+}
+
+{ 
+    variantGroupId: "default_variant_group_id",
+    itemId: "default_item_id"
+}
+
+{ 
+    variantGroupId: "default_variant_group_id",
+    itemId: "default_item_id",
+    merchantId: "default_merchant"
+}
+```
+
+---
+
+**rbs.merchant.request.EXPORT**
+
+- Export data set
+
+```
+Input: No Input
+
+Output: Item
+
+Item {
+    fileId: string // Ex: "a84cf58d-51b5-451a-b1a1-8a346ebba360"
+}
+```
+
+---
+
+**rbs.merchant.request.IMPORT**
+
+- Import data set
+- Supports only XLSX files
+
+```
+Input: {
+    data: string // bse64 encoded xlsx file
+}
+
+Output: Item
+
+Item {
+    failedRows: Array<number>, // failed xlsx items rows
+    "totalSkipped": number, // ignored items (no changes) 
+    "totalProcessed": number, // total processed items
+    "total": number // total items in the imported xlsx file
+}
+```
+
+---
+
+**rbs.merchant.request.GET_PROJECT_CONFIG**
+
+- Get specific project config
+
+```
+Input: No Input
+
+Output: Item
+
+Item {
+    segments:    string[];
+    zones:       string[];
+    updateToken: string; // !!! for update this config
+    createdAt:   Date;
+    updatedAt:   Date;
+}
+```
+
+---
+
+**rbs.merchant.request.UPDATE_PROJECT_CONFIG**
+
+- Update specific project config with update token
+- Fails on invalid update token
+
+```
+Input: No Input
+
+Output: Item
+
+Item {
+    segments:    string[];
+    zones:       string[];
+    updateToken: string; // !!! for update this config
+    createdAt:   Date;
+    updatedAt:   Date;
+}
+```
+
+---
+
+### External Actions:
+
+**rbs.integration.get.FILE_NAMES**
+
+- Return file names array
+
+```
+Input: No Input
+
+Output: Item
+
+Item : Array<String>
+```
+
+---
