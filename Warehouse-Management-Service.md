@@ -30,3 +30,23 @@ Stock service uses *Asset Diagram Service* in background to manage stocks.
     }
 ]
 ```
+
+### rbs.wms.request.SUBSCRIBE
+
+```typescript
+{
+    "variantGroupId": string,
+    "itemId": string,
+    "zoneId": string,
+}
+```
+
+### rbs.wms.request.UNSUBSCRIBE
+
+```typescript
+{
+    "variantGroupId": string,
+    "itemId": string,
+    "zoneId": string,
+}
+```
