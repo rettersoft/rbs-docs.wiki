@@ -37,7 +37,7 @@ Stock service uses *Asset Diagram Service* in background to manage stocks.
 {
     "variantGroupId": string,
     "itemId": string,
-    "zoneId": string,
+    "zoneId"?: string,
 }
 ```
 
@@ -47,6 +47,6 @@ Stock service uses *Asset Diagram Service* in background to manage stocks.
 {
     "variantGroupId": string,
     "itemId": string,
-    "zoneId": string,
+    "zoneId"?: string,
 }
 ```
