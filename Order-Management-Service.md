@@ -560,3 +560,19 @@ const result = await rbs.send({
     data: {}
 })
 ```
+
+## Cancel Order
+
+```typescript
+const result = await rbs.send({
+    action: 'rbs.process.request.START',
+    data: {
+      processId: 'CANCEL_ORDER',
+      payload: { 
+        orderId: 'ORDER_ID',
+        reason: 'STRING',
+        comment: 'STRING'
+      }
+    }
+})
+```
