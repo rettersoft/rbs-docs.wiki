@@ -63,6 +63,35 @@ Removes catalog item
 
 ---
 
+- __rbs.catalog.get.SUGGEST__
+
+Input: 
+```
+{
+    modelName: string,
+    field: string,
+    query: string,
+}
+```
+Response: 
+```
+string[]
+```
+---
+
+- __rbs.product.get.MOST_SEARCHED__
+
+Input: 
+```
+{
+   locale: string? // Default: tr_TR
+}
+```
+Response: 
+```
+string[]
+```
+
 ## Attribute Types
 
 ##### `ID = "ID"`
