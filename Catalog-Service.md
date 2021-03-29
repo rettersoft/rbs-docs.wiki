@@ -5,17 +5,45 @@
 [All Catalog Service Models](Catalog-Service-Models)
 
 ## Actions
+___
 
-**rbs.product.get.SOME**
+- __rbs.product.get.DATA__
 
-`(productIds:String) -> [Product]`
+Input:
+```
+{
+    variantGroupId: string
+    id: string
+    modelName: string
+    merchantId?: string = 'default'
+    zoneId?: string = 'default'
+    segment?: string = 'default'
+}
+```
+Response:
+```
+CatalogResponseItem
+```
+___
 
-Example productIds:
+- __rbs.product.get.SOME__
 
-4600702095791|8714100918425
-
-
-***
+Input:
+```
+{
+    modelName: string // rbs.pimproduct
+    ids: [ {
+        variantGroupId: string,
+        id: string,
+        merchantId: string? // Default: default
+    }]
+}
+```
+Response:
+```
+CatalogResponseItem[]
+```
+___
 
 [**rbs.catalog.request.SEARCH**](#catalog-search)
 
