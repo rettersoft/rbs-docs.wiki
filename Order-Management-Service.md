@@ -551,3 +551,12 @@ rbs.send({
     }
 })
 ```
+
+## Cancel Options
+
+```typescript
+const result = await rbs.send({
+    action: 'rbs.order.get.CANCEL_OPTIONS',
+    data: {}
+})
+```
