@@ -222,3 +222,27 @@ Item : Array<String>
 ```
 
 ---
+
+**rbs.price.event.UPDATED**
+**rbs.price.event.REMOVED**
+
+- Price update/remove handler
+
+```
+Payload : PriceEventUpdateRemoveObject
+
+PriceEventUpdateRemoveObject {
+    variantGroupId: string
+    itemId: string
+    merchantId: string
+    segmentId: string
+    zoneId: string
+    price: {
+        normal: number,
+        discounted: number
+    }
+}
+
+```
+
+---
