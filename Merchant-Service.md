@@ -122,7 +122,15 @@ Item {
 - Fails on invalid update token
 
 ```
-Input: No Input
+Input: {
+    config: Config;
+    updateToken: string; // newest update token
+}
+
+Config {
+    segments:    string[];
+    zones:       string[];
+}
 
 Output: Item
 
