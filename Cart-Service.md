@@ -11,38 +11,68 @@ ChangeQtyInput{
     itemId: string
     cartId?: string // Default value is the default cart of the user
     qty?: number // Default value is 1
-}
- GetCartInput{
+} 
+
+type CartType = "favorite"
+
+GetCartInput{
     serviceFee: number
     cartId?: string // Default value is the default cart of the user
     segmentId?: string // Default segmentId is used as default value
     zoneId?: string // Default zoneId is used as default value
+    cartType?: CartType
+    couponCode?: string
+    installmentInterestRate?: number
 }
-CartItem{
+
+Price {
+    normal: number
+    discounted: number
+    priceAfterPromotions: number
+    priceAfterInterest: number
+}
+
+ChildProduct {
+    variantGroupId: string
+    id: string
+    qty: number
+}
+
+Product {
+    images: string[]
+    attributes: any[]
+    children?: ChildProduct[]
+}
+
+type ItemType = "product"|"serviceFee"|"bag" 
+
+CartItem {
+    itemType: ItemType
+    qty: number
+    priceWithTax: Price
+    priceWithoutTax: Price
+}
+
+ProductItem extends CartItem {
+    itemType: "product"
     merchantId: string
     variantGroupId: string
     itemId: string
-    qty: number
-    product: {
-        images: string[]
-        attributes: any[]
-    }
     stock: number
-    price: {
-        normal: number,
-        discounted: number,
-        priceToPay: number
-    }
+    product: Product
 }
-Cart{
-    totalPrice: number
-    items:CartItem[]
-}
-CartSummary extends Cart{
 
-    totalPriceToPay: number
+type Item = CartItem|ProductItem
+
+Cart {
+    totalPriceWithTax: Price
+    totalPriceWithoutTax: Price
+    items: Item[]
+}
+
+CartSummary extends Cart {
     serviceFeeDiscount: number
-    discount: number
+    promotionDiscount: number
     promotionSuggestions: {
         minAmountForFreeServiceFee?: number
     }
@@ -50,6 +80,10 @@ CartSummary extends Cart{
       title: string,
       appliedDiscount: number,
       appliedServiceFeeDiscount: number
+    }[]
+    appliedCampaigns: {
+        campaignId: string
+        appliedDiscount: number
     }[]
 }
 
@@ -84,7 +118,7 @@ All price values are integers and their unit is penny.
 
 **rbs.cart.request.SUMMARY:** gets cart summary
 
-`(promotionId: GetCartInput) -> (CartSummary|Cart)`
+`(promotionId: GetCartInput) -> (CartSummary)`
 
 
 ***
