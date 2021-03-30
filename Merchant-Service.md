@@ -61,6 +61,8 @@ Example Inputs:
 **rbs.merchant.request.EXPORT**
 
 - Export data set
+- Get from storage service with file id
+- File ttl is 5 minute
 
 ```
 Input: No Input
