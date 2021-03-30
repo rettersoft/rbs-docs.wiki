@@ -237,6 +237,7 @@ PriceEventUpdateRemoveObject {
     merchantId: string
     segmentId: string
     zoneId: string
+    campaignId: string
     price: {
         normal: number,
         discounted: number
