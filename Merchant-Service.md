@@ -2,6 +2,51 @@
 
 ### Internal Actions:
 
+**rbs.merchant.request.PUT_PRICE**
+
+```
+Input: MerchantVariantModel
+
+MerchantVariantModel {
+    variantGroupId: string //required
+    itemId: string //required
+    priceTags: PriceTagItem[]
+}
+
+PriceTagItem {
+    zone?: string //optional
+    segment?: string //optional
+    campaignId?: string //optional
+    suggested: number //required
+    discounted: number //required
+}
+
+Output: Response
+
+Response {
+    projectId:      string;
+    variantGroupId: string;
+    itemId:         string;
+    merchantId:     string;
+    priceTags:      PriceTag[];
+    hash:           string;
+    updateToken:    string;
+    createdAt:      Date;
+    updatedAt:      Date;
+}
+
+PriceTag {
+    campaignId: string;
+    segment:    string;
+    zone:       string;
+    discounted: number;
+    suggested:  number;
+}
+
+```
+
+---
+
 **rbs.merchant.get.MERCHANT_VARIANTS**
 
 - Query project merchant variants
