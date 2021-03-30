@@ -2,8 +2,23 @@
 
 ### Internal Actions:
 
-**rbs.merchant.request.PUT_PRICE**
+**rbs.merchant.request.REMOVE_PRICE**
 
+```
+Input: Item
+
+Item {
+    variantGroupId: string //required
+    id: string //required
+}
+
+Output: No Content
+```
+
+---
+
+**rbs.merchant.request.PUT_PRICE**
+- If you want to send the merchant id, you should pass in token claims with 'merchantId' attribute.
 ```
 Input: MerchantVariantModel
 
