@@ -457,7 +457,7 @@ In order to update status of a shipment, you should start a specific process wit
 
 ```typescript
 rbs.send({
-    action: 'rbs.process.request.EXECUTE',
+    action: 'rbs.process.request.START',
     data: {
         processId: 'SHIPMENT_JOURNEY',
         payload: {
