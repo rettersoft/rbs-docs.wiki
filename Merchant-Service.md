@@ -1,10 +1,46 @@
 ## Rbs Merchant Service
 
+## Actions
+
+* [rbs.core.request.INSTALL](#rbscorerequestinstall)
+
+
+* [rbs.core.request.UNINSTALL](#rbscorerequestuninstall)
+
+
+* [rbs.integration.get.FILE_NAMES](#rbsintegrationgetfile_names)
+
+
+* [rbs.merchant.request.EXPORT](#rbsmerchantrequestexport)
+
+
+* [rbs.merchant.request.IMPORT](#rbsmerchantrequestimport)
+
+
+* [rbs.merchant.request.GET_PROJECT_CONFIG](#rbsmerchantrequestget_project_config)
+
+
+* [rbs.merchant.request.UPDATE_PROJECT_CONFIG](#rbsmerchantrequestupdate_project_config)
+
+
+* [rbs.merchant.get.MERCHANT_VARIANTS](#rbsmerchantgetmerchant_variants)
+
+
+* [rbs.merchant.request.PUT_PRICE](#rbsmerchantrequestput_price)
+
+
+* [rbs.merchant.request.REMOVE_PRICE](#rbsmerchantrequestremove_price)
+
+
+* [rbs.price.request.GET](#rbspricerequestget)
+
+
+
 ### Internal Actions:
 
 ### rbs.merchant.request.REMOVE_PRICE
 
-```
+```javascript
 Input: Item
 
 Item {
@@ -19,7 +55,7 @@ Output: No Content
 
 ### rbs.merchant.request.PUT_PRICE
 - If you want to send the merchant id, you should pass in token claims with 'merchantId' attribute.
-```
+```javascript
 Input: MerchantVariantModel
 
 MerchantVariantModel {
@@ -66,7 +102,7 @@ PriceTag {
 
 - Query project merchant variants
 
-```
+```javascript
 Input: Params {
     variantGroupId: string, // required
     itemId?: string,  // optional
@@ -99,7 +135,7 @@ PriceTag {
 
 Example Inputs:
 
-```
+```javascript
 {
     variantGroupId: "default_variant_group_id"
 }
@@ -124,7 +160,7 @@ Example Inputs:
 - Get from storage service with file id
 - File ttl is 5 minute
 
-```
+```javascript
 Input: No Input
 
 Output: Item
@@ -141,7 +177,7 @@ Item {
 - Import data set
 - Supports only XLSX files
 
-```
+```javascript
 Input: {
     data: string // bse64 encoded xlsx file
 }
@@ -162,7 +198,7 @@ Item {
 
 - Get specific project config
 
-```
+```javascript
 Input: No Input
 
 Output: Item
@@ -183,7 +219,7 @@ Item {
 - Update specific project config with update token
 - Fails on invalid update token
 
-```
+```javascript
 Input: {
     config: Config;
     updateToken: string; // newest update token
@@ -213,7 +249,7 @@ Item {
 
 - Return file names array
 
-```
+```javascript
 Input: No Input
 
 Output: Item
@@ -228,7 +264,7 @@ Item : Array<String>
 
 - Price update/remove handler
 
-```
+```javascript
 Payload : PriceEventUpdateRemoveObject
 
 PriceEventUpdateRemoveObject {
