@@ -154,7 +154,7 @@ Example Inputs:
 
 ---
 
-##rbs.merchant.request.EXPORT
+## rbs.merchant.request.EXPORT
 
 - Export data set
 - Get from storage service with file id
@@ -245,7 +245,7 @@ Item {
 
 ## External Actions:
 
-### rbs.integration.get.FILE_NAMES**
+### rbs.integration.get.FILE_NAMES
 
 - Return file names array
 
