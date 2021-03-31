@@ -276,7 +276,8 @@ PriceEventUpdateRemoveObject {
     price: {
         normal: number,
         discounted: number
-    }
+    },
+    lastUpdate: number
 }
 
 ```
