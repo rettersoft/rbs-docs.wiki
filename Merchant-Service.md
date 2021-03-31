@@ -260,9 +260,8 @@ Item : Array<String>
 ---
 
 ### rbs.price.event.UPDATED
-### rbs.price.event.REMOVED
 
-- Price update/remove handler
+- Price update handler
 
 ```javascript
 Payload : PriceEventUpdateRemoveObject
@@ -281,7 +280,9 @@ PriceEventUpdateRemoveObject {
 }
 
 ```
-
+### rbs.price.event.REMOVED
+- Price remove handler
+- Same with the [rbs.price.event.UPDATED](#rbspriceeventupdated) action
 ---
 
 ### rbs.price.request.GET
