@@ -576,3 +576,22 @@ const result = await rbs.send({
     }
 })
 ```
+
+## Post Commit Order
+
+You should send actual weight in quantityCoefficient.
+
+```typescript
+rbs.send({
+    action: 'rbs.process.request.START',
+    data: {
+        processId: 'ORDER_COMMIT',
+        payload: {
+            orderId: 'STRING',
+            changes: [
+                { id: 'SUBORDER_ID', quantityCoefficient: number }
+            ]
+        }
+    }
+})
+```
