@@ -249,6 +249,6 @@ PriceEventUpdateRemoveObject {
 ---
 
 **rbs.price.request.GET**
-- [here](###rbs.merchant.get.MERCHANT_VARIANTS)
+- [here](#rbs.merchant.get.MERCHANT_VARIANTS)
 - Same with the **rbs.merchant.get.MERCHANT_VARIANTS** action
 ---
