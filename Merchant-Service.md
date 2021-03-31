@@ -277,7 +277,7 @@ PriceEventUpdateRemoveObject {
         normal: number,
         discounted: number
     },
-    lastUpdate: number
+    lastUpdate: number //Timestamp in milliseconds
 }
 
 ```
