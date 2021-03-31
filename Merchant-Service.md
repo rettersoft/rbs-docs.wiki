@@ -2,7 +2,7 @@
 
 ### Internal Actions:
 
-**rbs.merchant.request.REMOVE_PRICE**
+### rbs.merchant.request.REMOVE_PRICE
 
 ```
 Input: Item
@@ -17,7 +17,7 @@ Output: No Content
 
 ---
 
-**rbs.merchant.request.PUT_PRICE**
+### rbs.merchant.request.PUT_PRICE
 - If you want to send the merchant id, you should pass in token claims with 'merchantId' attribute.
 ```
 Input: MerchantVariantModel
@@ -67,13 +67,13 @@ PriceTag {
 - Query project merchant variants
 
 ```
-Input: Params { 
+Input: Params {
     variantGroupId: string, // required
     itemId?: string,  // optional
     merchantId?: string  // optional
 }
 
-Output: Item[] 
+Output: Item[]
 
 Item {
     projectId:      string;
@@ -100,16 +100,16 @@ PriceTag {
 Example Inputs:
 
 ```
-{ 
+{
     variantGroupId: "default_variant_group_id"
 }
 
-{ 
+{
     variantGroupId: "default_variant_group_id",
     itemId: "default_item_id"
 }
 
-{ 
+{
     variantGroupId: "default_variant_group_id",
     itemId: "default_item_id",
     merchantId: "default_merchant"
@@ -118,7 +118,7 @@ Example Inputs:
 
 ---
 
-**rbs.merchant.request.EXPORT**
+##rbs.merchant.request.EXPORT
 
 - Export data set
 - Get from storage service with file id
@@ -136,7 +136,7 @@ Item {
 
 ---
 
-**rbs.merchant.request.IMPORT**
+## rbs.merchant.request.IMPORT
 
 - Import data set
 - Supports only XLSX files
@@ -150,7 +150,7 @@ Output: Item
 
 Item {
     failedRows: Array<number>, // failed xlsx items rows
-    "totalSkipped": number, // ignored items (no changes) 
+    "totalSkipped": number, // ignored items (no changes)
     "totalProcessed": number, // total processed items
     "total": number // total items in the imported xlsx file
 }
@@ -158,7 +158,7 @@ Item {
 
 ---
 
-**rbs.merchant.request.GET_PROJECT_CONFIG**
+## rbs.merchant.request.GET_PROJECT_CONFIG
 
 - Get specific project config
 
@@ -178,7 +178,7 @@ Item {
 
 ---
 
-**rbs.merchant.request.UPDATE_PROJECT_CONFIG**
+### rbs.merchant.request.UPDATE_PROJECT_CONFIG
 
 - Update specific project config with update token
 - Fails on invalid update token
@@ -207,9 +207,9 @@ Item {
 
 ---
 
-### External Actions:
+## External Actions:
 
-**rbs.integration.get.FILE_NAMES**
+### rbs.integration.get.FILE_NAMES**
 
 - Return file names array
 
@@ -223,8 +223,8 @@ Item : Array<String>
 
 ---
 
-**rbs.price.event.UPDATED**
-**rbs.price.event.REMOVED**
+### rbs.price.event.UPDATED
+### rbs.price.event.REMOVED
 
 - Price update/remove handler
 
@@ -249,6 +249,5 @@ PriceEventUpdateRemoveObject {
 ---
 
 **rbs.price.request.GET**
-- [create an anchor](#rbs.merchant.get.MERCHANT_VARIANTS)
-- Same with the **rbs.merchant.get.MERCHANT_VARIANTS** action
+- Same with the [rbs.merchant.get.MERCHANT_VARIANTS](#rbsmerchantgetmerchant_variants) action
 ---
