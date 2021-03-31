@@ -6,6 +6,65 @@ This service is for managing processes with pre-defined expandable life-cycles.
 
 PM has step by step process definitions and all other services are able to start an instance of those processes.
 
+## Models
+
+```typescript
+type Parameters = { [key: string]: any }
+type Direction = [from: string, to: string]
+
+interface StepTimeout {
+    seconds: number
+    jump: string
+}
+
+interface Step {
+    id: string
+
+    action?: string // * required for all service steps. do not set if it's not a service step
+    actionCallback?: string // * required for handling async service steps
+    actionFailureCallback?: string // * required for handling failed async service steps
+    actionRollback?: string // * must be provided if rollback is possible
+    service?: string // * targetServiceId
+    rollbackOnFailure?: boolean
+    rollback?: boolean
+    skip?: boolean
+
+    errorPath?: string // * path for error in service response
+    inputPath?: string // * path to send to the service
+    outputPath?: string // * filters service response
+    resultPath?: string // * where to put service response
+    parameters?: Parameters // * customized service input
+    st?: Parameters // * "select transform" manipulations
+
+    config?: Parameters // * extra information specifically for the service
+    timeout?: StepTimeout // * where to jump if service timed out
+    wait?: number // * wait in seconds before calling the service
+    retry?: number // * wait in seconds before calling the service
+}
+
+interface StepRelation {
+    direction: Direction
+    conditions?: string // * executes via RBS Rule Engine
+}
+
+interface StepByStep {
+    steps: Step[]
+    flow: StepRelation[]
+}
+
+interface Execution {
+    processId?: string
+    executionId?: string
+    diagram?: string
+    data?: StepByStep
+    token?: string
+    step?: Step
+    index?: number
+    retry?: number
+    status?: string
+}
+```
+
 ## Methods
 
 PM works asynchronously. When it comes to a step execution, it fires an event for a target service or another process to wait until it completes execution.
