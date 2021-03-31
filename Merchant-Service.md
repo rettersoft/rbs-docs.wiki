@@ -62,7 +62,7 @@ PriceTag {
 
 ---
 
-**rbs.merchant.get.MERCHANT_VARIANTS**
+###rbs.merchant.get.MERCHANT_VARIANTS
 
 - Query project merchant variants
 
@@ -249,5 +249,6 @@ PriceEventUpdateRemoveObject {
 ---
 
 **rbs.price.request.GET**
+- [here](###rbs.merchant.get.MERCHANT_VARIANTS)
 - Same with the **rbs.merchant.get.MERCHANT_VARIANTS** action
 ---
