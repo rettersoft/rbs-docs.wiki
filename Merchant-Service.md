@@ -62,7 +62,7 @@ PriceTag {
 
 ---
 
-###rbs.merchant.get.MERCHANT_VARIANTS
+### rbs.merchant.get.MERCHANT_VARIANTS
 
 - Query project merchant variants
 
