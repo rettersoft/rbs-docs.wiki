@@ -179,7 +179,7 @@ Item {
 
 ```javascript
 Input: {
-    data: string // bse64 encoded xlsx file
+    data: string // base64 encoded xlsx file
 }
 
 Output: Item
