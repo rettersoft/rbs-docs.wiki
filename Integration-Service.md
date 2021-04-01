@@ -1,8 +1,8 @@
 # RBS Integration Service
 
-##Actions:
+## Actions:
  
-rbs.integration.request.POST  
+### rbs.integration.request.POST  
 
 If request body is a json object, this object is convert to the content type.
 
@@ -35,7 +35,7 @@ Example Request 2:
 }
 ```
 
-rbs.integration.request.GET
+### rbs.integration.request.GET
 
 ```typescript
 {
