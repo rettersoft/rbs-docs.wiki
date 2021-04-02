@@ -13,12 +13,19 @@ GetClientConfigsInput{
 PaymentMethod = "masterpass"|"iyzico"
 
 AuthType = "AUTH"|"PRE_AUTH"
-
+export interface InstallmentConfig{
+    installmentCount: number
+    interestRate: number
+}
+export interface InstallmentInfo extends InstallmentConfig{
+    totalAmount: number
+    installmentAmount: number
+}
 PaymentInfo {
     paymentMethod: PaymentMethod
     authType: AuthType
     providerConfigId: string
-    installmentCount?: number
+    installmentCount: InstallmentInfo[]
 }
 PaymentOption extends PaymentInfo {
     amount: number
