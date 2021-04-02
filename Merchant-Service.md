@@ -2,12 +2,6 @@
 
 ## Actions
 
-* [rbs.core.request.INSTALL](#rbscorerequestinstall)
-
-
-* [rbs.core.request.UNINSTALL](#rbscorerequestuninstall)
-
-
 * [rbs.integration.get.FILE_NAMES](#rbsintegrationgetfile_names)
 
 
