@@ -25,7 +25,7 @@ PaymentInfo {
     paymentMethod: PaymentMethod
     authType: AuthType
     providerConfigId: string
-    installmentCount: InstallmentInfo[]
+    installmentOptions: InstallmentInfo[]
 }
 PaymentOption extends PaymentInfo {
     amount: number
