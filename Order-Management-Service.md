@@ -204,7 +204,7 @@ OrderInput {
                 "authType": "AUTH",
                 "paymentMethod": "iyzico",
                 "providerConfigId": "iyzico1",
-                "installmentCount": 1
+                "installmentOption": {"installmentCount": 12, "interestRate": 10}
             } 
         ]
     },
