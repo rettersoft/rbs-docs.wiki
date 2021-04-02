@@ -1,6 +1,8 @@
 ## Rbs Core Service
 
 #### Service Manifest
+* ``lifeCycleEvents``
+if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default: true
 ```typescript
 {
     interface IServiceManifestModel {
