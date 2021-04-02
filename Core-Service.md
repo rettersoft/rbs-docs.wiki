@@ -15,7 +15,7 @@
         links?: ILinkItem[]
         serviceParameters?: string[]
         dependsOn?: string[]
-        lifeCycleEvents?: boolean
+        lifeCycleEvents?: boolean // if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default: true
     }
 
     interface ILinkItem {
