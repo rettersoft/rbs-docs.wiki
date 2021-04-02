@@ -2,10 +2,10 @@
 
 #### Service Manifest
 * ``lifeCycleEvents``
-if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default: true
-```typescript
+  if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default: true
+```js
 {
-    interface IServiceManifestModel {
+    ServiceManifestModel {
         id: string
         name: string
         description: string
@@ -20,24 +20,24 @@ if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default:
         lifeCycleEvents?: boolean
     }
 
-    interface ILinkItem {
+    LinkItem {
         title: string
         url: string
     }
 
-    interface IActions {
+    Actions {
         sends: string[]
         receives: string[]
     }
 
-    interface IPricing {
+    Pricing {
         action: string
         time?: number
         qty?: number
         tiers: ITierItem[]
     }
 
-    interface ITierItem {
+    TierItem {
         qtyLimit?: number
         timeLimit?: number
         price: number
