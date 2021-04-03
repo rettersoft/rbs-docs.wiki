@@ -9,7 +9,9 @@
 
     GET_PROFILE = 'rbs.profile.request.GET',
     UPDATE_PROFILE = 'rbs.profile.request.UPDATE',
-    GET_SEGMENTS = 'rbs.profile.request.GET_SEGMENTS'
+    GET_SEGMENTS = 'rbs.profile.request.GET_SEGMENTS',
+    UPDATE_COMMUNICATE_CHOICE = 'rbs.profile.request.UPDATE_COMMUNICATE',
+    VALIDATE = 'rbs.profile.request.VALIDATE'
 ```
 
 
