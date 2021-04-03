@@ -102,3 +102,29 @@ Example Response:
     segments?: string
 }
 ```
+
+## rbs.profile.request.UPDATE
+
+Example Request: 
+
+```typescript
+{
+    firstName?: string
+    lastName?: string
+    birthDate?: string
+    gender?: Gender
+    receivePromotionalContent?: boolean
+    phoneNumber?: string
+  
+}
+```
+
+Gender Model: 
+
+```typescript
+{
+    FEMALE = "F",
+    MALE = "M",
+    UNKNOWN = "U" 
+}
+```
