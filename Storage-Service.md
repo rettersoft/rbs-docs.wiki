@@ -60,7 +60,7 @@ Input: SaveImageConfig
 
 SaveImageConfig {
     data: string, // base64 encoded string @IsNotEmpty()
-    ttlInSeconds?: number // @Min(0) @Max(2592000) @IsOptional() set to '0' for persist
+    ttlInSeconds?: number // Min(0) Max(2592000) IsOptional set to '0' for persist
 }
 ```
 
@@ -76,7 +76,8 @@ GetImageInputModel {
     quality?: number; // 0-100
     contentType?: string; // optional, Content-Type Standart
     compressionLevel?: number; // 0-9 optional
-    fit?: GetImageFitEnum
+    extract?: boolean; // optional
+    fit?: GetImageFitEnum;
 }
 
 GetImageFitEnum {
@@ -115,6 +116,7 @@ Input: GetFileInputModel
 
 GetFileInputModel {
     fileId: string; // required
+    extract?: boolean; // optional
 }
 ```
 
