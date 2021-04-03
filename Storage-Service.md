@@ -59,7 +59,7 @@ Put an image.
 Input: SaveImageConfig
 
 SaveImageConfig {
-    data: string, // base64 encoded string @IsNotEmpty()
+    data: string, // base64 encoded string IsNotEmpty
     ttlInSeconds?: number // Min(0) Max(2592000) IsOptional set to '0' for persist
 }
 ```
