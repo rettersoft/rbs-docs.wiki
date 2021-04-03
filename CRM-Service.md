@@ -80,3 +80,25 @@ export class UpdateUserEmailRequest {
     email?: string
 }
 ```
+
+## Actions
+
+### rbs.profile.request.USER_DATA
+
+Example Response:
+```typescript
+{
+    uid?: string
+    firstName?: string
+    lastName?: string
+    birthDate?: string
+    receivePromotionalContent?: boolean
+    emailConfirmationCode?: string
+    email?: string
+    emailConfirmed: boolean
+    emailConfirmedAt: number
+    phoneNumber?: string
+    priceSegment?: string
+    segments?: string
+}
+```
