@@ -2,15 +2,15 @@
 
 ## Actions
 
-* [rbs.storage.request.SAVE_IMAGE](rbsstoragerequestsave_image)
-* [rbs.storage.request.SAVE_FILE](rbsstoragerequestsave_file)
-* [rbs.storage.request.DELETE_IMAGE](rbsstoragerequestdelete_image)
-* [rbs.storage.request.DELETE_FILE](rbsstoragerequestdelete_file)
-* [rbs.storage.request.PERSIST_IMAGE](rbsstoragerequestpersist_image)
-* [rbs.storage.request.PERSIST_FILE](rbsstoragerequestpersist_file)
-* [rbs.storage.get.GET_IMAGE](rbsstoragegetget_image)
-* [rbs.storage.get.GET_FILE](rbsstoragegetget_file)
-* [rbs.storage.request.PUT_IMAGE](rbsstoragerequestput_image)
+* [rbs.storage.request.SAVE_IMAGE](#rbsstoragerequestsave_image)
+* [rbs.storage.request.SAVE_FILE](#rbsstoragerequestsave_file)
+* [rbs.storage.request.DELETE_IMAGE](#rbsstoragerequestdelete_image)
+* [rbs.storage.request.DELETE_FILE](#rbsstoragerequestdelete_file)
+* [rbs.storage.request.PERSIST_IMAGE](#rbsstoragerequestpersist_image)
+* [rbs.storage.request.PERSIST_FILE](#rbsstoragerequestpersist_file)
+* [rbs.storage.get.GET_IMAGE](#rbsstoragegetget_image)
+* [rbs.storage.get.GET_FILE](#rbsstoragegetget_file)
+* [rbs.storage.request.PUT_IMAGE](#rbsstoragerequestput_image)
 
 
 ### rbs.storage.request.DELETE_IMAGE
