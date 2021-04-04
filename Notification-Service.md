@@ -7,7 +7,6 @@ ___
 Input:
 ```
 {
-    "userId": string,
     "token": string, //FCM token 
     "channel": Channel // android, ios or web
 }
@@ -41,7 +40,6 @@ Response
 Input: 
 ```
 {
-    userId: string,
     notificationId: string
 }
 ```
@@ -51,13 +49,26 @@ Notification
 ```
 - __rbs.notification.request.LIST__
 
-Input:
-```
-{
-    userId: string
-}
-```
 Response:
 ```
 Notification[]
+```
+
+#### Models
+
+[Channel](#channel)
+```
+'android' | 'ios' | 'web'
+```
+
+[Notification](#notification):
+```
+{
+    id: string,
+    title: string,
+    message: string?,
+    deeplink: string?,
+    isRead: boolean,
+    createdAt: number // timestamp
+}
 ```
