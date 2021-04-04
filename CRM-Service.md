@@ -90,18 +90,20 @@ export class UpdateUserEmailRequest {
 Example Response:
 ```typescript
 {
-    uid?: string
-    firstName?: string
-    lastName?: string
-    birthDate?: string
-    receivePromotionalContent?: boolean
-    emailConfirmationCode?: string
-    email?: string
-    emailConfirmed: boolean
-    emailConfirmedAt: number
-    phoneNumber?: string
-    priceSegment?: string
-    segments?: string
+    "uid": string
+    "firstName": string
+    "lastName": string
+    "birthDate": string?
+    "receivePromotionalContent": boolean
+    "emailConfirmationCode": string
+    "email": string
+    "emailConfirmed": boolean
+    "emailConfirmedAt": number
+    "phoneNumber": string
+    "communicationByPhone": boolean
+    "communicationByEmail": boolean
+    "priceSegment": string
+    "segments": string
 }
 ```
 
@@ -109,17 +111,17 @@ Example Response:
 
 Example Request: 
 
-```
+```Typescript
 {
-    firstName: string
-    lastName: string
-    receivePromotionalContent: boolean
-    birthDate?: string
-    acceptedKvkk?: boolean
-    acceptedTerms?: boolean
-    email?: string
-    communicationByEmail?: boolean
-    communicationByPhone?: boolean
+    "firstName": string
+    "lastName": string
+    "receivePromotionalContent": boolean
+    "birthDate": string?
+    "acceptedKvkk": boolean?
+    "acceptedTerms": boolean?
+    "email": string?
+    "communicationByEmail": boolean?
+    "communicationByPhone": boolean?
     
 }
 ```
