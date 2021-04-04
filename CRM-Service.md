@@ -85,6 +85,22 @@ export class UpdateUserEmailRequest {
 
 ## Actions
 
+### rbs.profile.request.CREATE
+
+Example Response:
+```typescript
+{
+    "firstName": string
+    "lastName": string
+    "birthDate": string?
+    "receivePromotionalContent": boolean
+    "email": string
+    "phoneNumber": string
+    "communicationByPhone": boolean?
+    "communicationByEmail": boolean?
+}
+```
+
 ### rbs.profile.request.USER_DATA
 
 Example Response:
@@ -95,7 +111,7 @@ Example Response:
     "lastName": string
     "birthDate": string?
     "receivePromotionalContent": boolean
-    "emailConfirmationCode": string
+    "emailConfirmationCode": string?
     "email": string
     "emailConfirmed": boolean
     "emailConfirmedAt": number
