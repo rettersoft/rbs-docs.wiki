@@ -105,19 +105,22 @@ Example Response:
 }
 ```
 
-## rbs.profile.request.UPDATE
+## rbs.profile.request.UPDATE_PROFILE
 
 Example Request: 
 
-```typescript
+```
 {
-    firstName?: string
-    lastName?: string
+    firstName: string
+    lastName: string
+    receivePromotionalContent: boolean
     birthDate?: string
-    gender?: Gender
-    receivePromotionalContent?: boolean
-    phoneNumber?: string
-  
+    acceptedKvkk?: boolean
+    acceptedTerms?: boolean
+    email?: string
+    communicationByEmail?: boolean
+    communicationByPhone?: boolean
+    
 }
 ```
 
