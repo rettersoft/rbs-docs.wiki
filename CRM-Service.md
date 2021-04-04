@@ -123,7 +123,7 @@ Example Response:
 }
 ```
 
-## rbs.profile.request.UPDATE_PROFILE
+### rbs.profile.request.UPDATE_PROFILE
 
 Example Request: 
 
