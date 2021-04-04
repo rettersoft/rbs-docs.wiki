@@ -125,13 +125,3 @@ Example Request:
     
 }
 ```
-
-Gender Model: 
-
-```typescript
-{
-    FEMALE = "F",
-    MALE = "M",
-    UNKNOWN = "U" 
-}
-```
