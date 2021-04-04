@@ -61,7 +61,7 @@ Notification[]
 'android' | 'ios' | 'web'
 ```
 
-[Notification](#notification):
+[Notification](#notification)
 ```
 {
     id: string,
