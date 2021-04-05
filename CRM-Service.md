@@ -95,7 +95,7 @@ Example Response:
     "birthDate": string?
     "receivePromotionalContent": boolean
     "email": string
-    "phoneNumber": string
+    "phoneNumber": string => PHONE NUMBER MUST BE START 90... !!!
     "communicationByPhone": boolean?
     "communicationByEmail": boolean?
 }
