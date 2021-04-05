@@ -44,7 +44,7 @@ Product {
     children?: ChildProduct[]
 }
 
-type ItemType = "product"|"serviceFee"|"bag" 
+type ItemType = "product"|"serviceFee"|"bag"  
 
 CartItem {
     itemType: ItemType
@@ -53,6 +53,8 @@ CartItem {
     priceWithoutTax: Price
 }
 
+type BundleType = "bundle"|"child"|"none"
+
 ProductItem extends CartItem {
     itemType: "product"
     merchantId: string
@@ -60,6 +62,8 @@ ProductItem extends CartItem {
     itemId: string
     stock: number
     product: Product
+    bundleType: BundleType
+    bundleId?: string
 }
 
 type Item = CartItem|ProductItem
