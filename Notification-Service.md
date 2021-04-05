@@ -4,21 +4,20 @@ ___
 #### Actions: 
 - __rbs.notification.request.REGISTER__
 
-Input:
-```
-{
-    "token": string, //FCM token 
-    "channel": Channel // android, ios or web
+``` javascript
+input: {
+    token: string, //FCM token 
+    channel: Channel // android, ios or web
 }
 ```
-response:
-```
-Returns bodyless response check statusCode 
+``` javascript
+response: null // Returns bodyless response check statusCode 
 ```
 
 - __rbs.notification.request.SEND__
-```
-{
+
+``` javascript
+input: {
     userId: string,
     notification: {
         title: string,
@@ -28,30 +27,40 @@ Returns bodyless response check statusCode
     channel: Channel? // Optional, dont set for all channels
 }
 ```
-Response
-```
-{
+``` javascript
+response: {
     success: number,
     failure: number
 }
 ```
 - __rbs.notification.request.GET__
 
-Input: 
-```
-{
+``` javascript
+input: {
     notificationId: string
 }
 ```
-Response: 
+``` javascript
+response:  Notification
 ```
-Notification
+
+- __rbs.notification.request.REMOVE__
+ 
+``` javascript
+input: {
+    notificationId: string
+}
 ```
+``` javascript
+response: {
+    isDeleted: boolean
+}
+```
+
 - __rbs.notification.request.LIST__
 
-Response:
-```
-Notification[]
+``` javascript
+response: Notification[]
 ```
 
 ___
@@ -64,7 +73,7 @@ ___
 ```
 
 [Notification](#notification)
-```
+``` javascript
 {
     id: string,
     title: string,
