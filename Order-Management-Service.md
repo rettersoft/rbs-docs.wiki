@@ -577,6 +577,40 @@ const result = await rbs.send({
 })
 ```
 
+## Return Items
+
+```typescript
+const result = await rbs.send({
+    action: 'rbs.process.request.START',
+    data: {
+      processId: 'RETURN_ITEMS',
+      payload: { 
+        orderId: 'ORDER_ID',
+        items: {
+          ITEM_ID: { reason: STRING, responsible: STRING }
+        }
+      }
+    }
+})
+```
+
+## Replace Items
+
+```typescript
+const result = await rbs.send({
+    action: 'rbs.process.request.START',
+    data: {
+      processId: 'REPLACE_ITEMS',
+      payload: { 
+        orderId: 'ORDER_ID',
+        items: {
+          ITEM_ID: CartItem
+        }
+      }
+    }
+})
+```
+
 ## Post Commit Order
 
 You should send actual weight in quantityCoefficient.
