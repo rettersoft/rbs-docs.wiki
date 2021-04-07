@@ -46,3 +46,37 @@
 }
 ```
 
+## Example Project Template
+
+```yaml
+environments:
+  apiKey: $PARAM(ApiKey)
+  DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
+  UndefinedValue: $PARAM(UndefinedValue)
+roles:
+  - roleName: test_role
+    delegatedBy:
+      - rbs.test
+    permissions:
+      sends:
+        - rbs.*
+      receives:
+        - rbs.*
+services:
+  - serviceId: rbs.one
+    attachedRoles:
+      - test_role
+    parameters:
+      testParam: $ENV(apiKey)
+  - serviceId: rbs.two
+    parameters:
+      testParam: $ENV(DummyUndefinedWithDefaultValue)
+  - serviceId: rbs.three
+    parameters:
+      testParam: $ENV(UndefinedValue)
+  - serviceId: rbs.four
+    parameters:
+      testParam: $ENV(undefined_valKsjmshhb, "default-env-value-valKsjmshhb")
+  - serviceId: rbs.four
+
+```
