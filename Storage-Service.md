@@ -3,6 +3,7 @@
 ## Actions
 
 * [rbs.storage.request.SAVE_IMAGE](#rbsstoragerequestsave_image)
+* [rbs.storage.request.SAVE_IMAGE_FROM_URL](#rbsstoragerequestsave_image_from_url)
 * [rbs.storage.request.SAVE_FILE](#rbsstoragerequestsave_file)
 * [rbs.storage.request.DELETE_IMAGE](#rbsstoragerequestdelete_image)
 * [rbs.storage.request.DELETE_FILE](#rbsstoragerequestdelete_file)
@@ -60,6 +61,18 @@ Input: SaveImageConfig
 
 SaveImageConfig {
     data: string, // base64 encoded string IsNotEmpty
+    ttlInSeconds?: number // Min(0) Max(2592000) IsOptional set to '0' for persist
+}
+```
+
+### rbs.storage.request.SAVE_IMAGE_FROM_URL
+Downloads an image from internet and saves it. Returns its id.
+```javascript
+Input: SaveImageFromUrlConfig
+
+SaveImageFromUrlConfig {
+    url: string, // url of the image to save
+    headers: Map<string, string>, // headers to add to the request
     ttlInSeconds?: number // Min(0) Max(2592000) IsOptional set to '0' for persist
 }
 ```
