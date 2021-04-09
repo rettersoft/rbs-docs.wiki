@@ -95,6 +95,22 @@ If you don't send executionId, a sortable unique value will be assigned automati
 }
 ```
 
+### rbs.process.request.START_EXPRESS
+
+If you want to start an execution and retrieve the final output, please use START_EXPRESS mode.
+
+```typescript
+{
+    "processId": string,
+    "executionId"?: string,
+    "payload": {
+        [key: string]: any
+    },
+    "timeout"?: 5000 // optional timeout for execution
+    "interval"?: 1000 // sleep before polling current status of execution
+}
+```
+
 ### rbs.process.request.UPSERT
 
 ```typescript
