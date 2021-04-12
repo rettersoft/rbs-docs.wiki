@@ -87,7 +87,7 @@ export class UpdateUserEmailRequest {
 
 ### rbs.profile.request.CREATE
 
-Example Response:
+Example Request:
 ```typescript
 {
     "firstName": string
