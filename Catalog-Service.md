@@ -4,14 +4,14 @@
 
 [All Catalog Service Models](Catalog-Service-Models)
 
-## Actions
-___
+### Actions
+---
 
-- __rbs.product.get.DATA__
+- **rbs.product.get.DATA**
 
-Input:
-```
-{
+
+```javascript
+const input = {
     variantGroupId: string
     id: string
     modelName: string
@@ -20,17 +20,15 @@ Input:
     segment?: string = 'default'
 }
 ```
-Response:
+``` javascript
+const response = CatalogResponseItem
 ```
-CatalogResponseItem
-```
-___
+---
 
-- __rbs.product.get.SOME__
+- **rbs.product.get.SOME**
 
-Input:
-```
-{
+``` javascript
+const input = {
     modelName: string // rbs.pimproduct
     ids: [ {
         variantGroupId: string,
@@ -39,50 +37,48 @@ Input:
     }]
 }
 ```
-Response:
-```
-CatalogResponseItem[]
-```
-___
 
-[**rbs.catalog.request.SEARCH**](#catalog-search)
+```javascript
+const response = CatalogResponseItem[]
+```
+---
+
+ - **rbs.catalog.request.SEARCH**
 
 
 `(modelName:string, locale:string? = 'tr_TR', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
 
 Search action searches products in projects product catalog.
 
-***
+---
 
-
-
-**rbs.catalog.request.AGGREGATE**
+- **rbs.catalog.request.AGGREGATE**
 
 
 `(categoryId:string, locale: string, filters: [SearchFilterValue], searchTerm:string, inStock:bool) -> [Product]`
 
 Aggregate action fetches the filter aggregations for a search. It is mostly be called together with search action.
 
-***
+---
 
-[**rbs.categories.get.DATA**](#catalog-get-categories)
+ - **rbs.categories.get.DATA**
 
 `(locale: string? = 'en_US') -> CategoryTree`
 
 Returns the category tree for the project.
 
-***
+---
 
-[**rbs.catalog.request.UPDATE_ITEM**](#catalog-update-item)
+- **rbs.catalog.request.UPDATE_ITEM**
 
 ```
 (id: string, variantGroupId: string, modelName: string, attributes: any, images: any[], itemType: string)
 ```
 Updates catalog item
 
-***
+---
 
-[**rbs.catalog.request.DELETE_ITEM**](#catalog-remove-item)
+- **rbs.catalog.request.DELETE_ITEM**
 
 ```
 (id: string, variantGroupId: string, modelName: string)
@@ -91,34 +87,50 @@ Removes catalog item
 
 ---
 
-- __rbs.catalog.get.SUGGEST__
+- **rbs.catalog.get.SUGGEST**
 
-Input: 
-```
-{
+
+```javascript
+const input = {
     modelName: string,
     field: string,
     query: string,
 }
 ```
-Response: 
-```
-string[]
+
+```javascript
+const resposne = string[]
 ```
 ---
 
-- __rbs.product.get.MOST_SEARCHED__
+- **rbs.product.get.MOST_SEARCHED**
 
-Input: 
-```
-{
+
+```javascript
+const input = {
    locale: string? // Default: tr_TR
 }
 ```
-Response: 
+
+```javascript
+const response = string[]
 ```
-string[]
+
+---
+
+- **rbs.catalog.request.GET_MODEL_CONFIG**
+
+
+```javascript
+const input = {
+   modelName: string? // Default: PROJECT
+}
 ```
+
+```javascript
+const response = ModelConfig
+```
+
 
 ## Attribute Types
 
@@ -131,3 +143,19 @@ string[]
 ##### `LIST = "LIST"`
 ##### `VARIANT = "VARIANT"`
 ##### `BLOB = "BLOB"`
+
+### Events
+
+- **rbs.product.event.PRODUCT_CONFIG_UPDATED**
+
+``` javascript
+const response = ModelConfig
+
+```
+---
+- **rbs.product.event.UPDATED**
+``` javascript
+const response = CatalogItem
+```
+
+
