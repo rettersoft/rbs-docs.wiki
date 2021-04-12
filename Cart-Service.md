@@ -31,7 +31,12 @@ Price {
     priceAfterPromotions: number
     priceAfterInterest: number
 }
-
+PriceStr {
+    normal: string
+    discounted: string
+    priceAfterPromotions: string
+    priceAfterInterest: string
+}
 ChildProduct {
     variantGroupId: string
     id: string
@@ -50,7 +55,9 @@ CartItem {
     itemType: ItemType
     qty: number
     priceWithTax: Price
+    priceWithTaxStr: PriceStr
     priceWithoutTax: Price
+    priceWithoutTaxStr: PriceStr
 }
 
 type BundleType = "bundle"|"child"|"none"
@@ -66,19 +73,31 @@ ProductItem extends CartItem {
     bundleId?: string
 }
 
-type Item = CartItem|ProductItem
+type BagType = "regular"|"ice" 
+
+export class BagItem extends CartItem {
+    itemType: "bag"
+    bagType: BagType
+}
+
+type Item = CartItem|ProductItem|BagItem
 
 Cart {
     totalPriceWithTax: Price
+    totalPriceWithTaxStr: PriceStr
     totalPriceWithoutTax: Price
+    totalPriceWithoutTaxStr: PriceStr
     items: Item[]
 }
 
 CartSummary extends Cart {
     serviceFeeDiscount: number
+    serviceFeeDiscountStr: string
     promotionDiscount: number
+    promotionDiscountStr: string
     promotionSuggestions: {
         minAmountForFreeServiceFee?: number
+        minAmountForFreeServiceFeeStr?: string
     }
     appliedPromotions: {
       title: string,
