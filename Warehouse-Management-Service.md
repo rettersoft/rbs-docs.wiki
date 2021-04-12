@@ -18,6 +18,18 @@ Stock service uses *Asset Diagram Service* in background to manage stocks.
 }
 ```
 
+### rbs.wms.request.SET_STOCK
+
+```typescript
+{
+    "merchantId": string, // default
+    "storeId": string,
+    "variantGroupId": string,
+    "itemId": string,
+    "qty": number // overwrites current value
+}
+```
+
 ### rbs.wms.request.LIST_STOCKS
 
 ```typescript
