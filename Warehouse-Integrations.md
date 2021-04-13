@@ -41,3 +41,10 @@ rbs.send({
     }
 })
 ```
+
+## Export Data From RBS
+
+If you want realtime data (order, shipment, user, etc.) updates from RBS,
+you should provide an endpoint to receive them. 
+Every change triggers a process called "EXPORT" and send the data to your endpoint accordingly.
+
