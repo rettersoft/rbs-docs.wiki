@@ -1,5 +1,3 @@
-# Warehouse Integrations
-
 ...
 
 ## Push Stocks
