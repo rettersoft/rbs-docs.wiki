@@ -56,6 +56,7 @@ MerchantVariantModel {
     variantGroupId: string //required
     itemId: string //required
     priceTags: PriceTagItem[]
+    extraData?: any
 }
 
 PriceTagItem {
