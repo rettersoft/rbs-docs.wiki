@@ -22,6 +22,29 @@ rbs.send({
 })
 ```
 
+## Updating Shipment Details
+
+In order to update status of a shipment, you should start a specific process with following payload.
+
+```typescript
+rbs.send({
+    action: 'rbs.process.request.START',
+    data: {
+        processId: 'SHIPMENT_JOURNEY',
+        payload: {
+            orderId: 'ORDER_ID',
+            shipmentId: 'SHIPMENT_ID',
+
+            status: 'PACKAGING' // current status
+            boxes?: ['BARCODE_1', 'BARCODE_2'] // send this if logistics provider got the boxes ready
+            trackingUrl?: 'url' // cargo tracking url
+            courierName?: 'NAME SURNAME' // courier name
+            cannotCancel?: true // from now on, no one can cancel this order
+        }
+    }
+})
+```
+
 ## Commit Order
 
 If the order is provisioned, you can commit final changes by starting following process.
