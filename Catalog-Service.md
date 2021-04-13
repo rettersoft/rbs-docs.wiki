@@ -146,10 +146,13 @@ const response = ModelConfig
 
 ### Events
 
-- **rbs.product.event.PRODUCT_CONFIG_UPDATED**
+- **rbs.catalog.event.CONFIG_UPDATED**
 
 ``` javascript
-const response = ModelConfig
+const response = {
+    modelName: string, // 'PROJECT', 'rbs.pimproduct'
+    config: ModelConfig | ProjectConfig
+}
 
 ```
 ---
