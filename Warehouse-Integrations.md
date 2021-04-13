@@ -21,3 +21,23 @@ rbs.send({
     }
 })
 ```
+
+## Commit Order
+
+If the order is provisioned, you can commit final changes by starting following process.
+You should send actual weight in quantityCoefficient instead of products' attribute values.
+
+```typescript
+rbs.send({
+    action: 'rbs.process.request.START',
+    data: {
+        processId: 'ORDER_COMMIT',
+        payload: {
+            orderId: 'STRING',
+            changes: [
+                { id: 'SUBORDER_ID', quantityCoefficient: number }
+            ]
+        }
+    }
+})
+```
