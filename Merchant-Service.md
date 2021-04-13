@@ -112,6 +112,7 @@ Item {
     merchantId:     string;
     priceTags:      PriceTag[];
     hash:           string;
+    extraData?:     any;
     updateToken:    string;
     createdAt:      Date;
     updatedAt:      Date;
@@ -272,6 +273,7 @@ PriceEventUpdateRemoveObject {
         discounted: number
     },
     lastUpdate: number //Timestamp in milliseconds
+    extraData?: any;
 }
 
 ```
