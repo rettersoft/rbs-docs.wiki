@@ -98,6 +98,11 @@ Example Request:
     "phoneNumber": string => PHONE NUMBER MUST BE START 90... !!!
     "communicationByPhone": boolean?
     "communicationByEmail": boolean?
+    "gender": GENDER
+    "tag": [{"tagType": string,
+             "tagName": string,
+             "tagValue": string }]
+    "userExtraInformation": {"key": "value",...}
 }
 ```
 
