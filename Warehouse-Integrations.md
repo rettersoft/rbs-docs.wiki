@@ -29,6 +29,8 @@ In order to update status of a shipment, you should start a specific process wit
 
 Action name: `rbs.process.request.START`
 
+Post body:
+
 ```
 {
     processId: 'SHIPMENT_JOURNEY',
@@ -53,6 +55,7 @@ You should send actual weight in quantityCoefficient instead of products' attrib
 
 Action name: `rbs.process.request.START`
 
+Post body:
 ```
 {
     processId: 'ORDER_COMMIT',
