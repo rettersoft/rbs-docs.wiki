@@ -63,8 +63,8 @@ PriceTagItem {
     zone?: string //optional
     segment?: string //optional
     campaignId?: string //optional
-    suggested: number //required
-    discounted: number //required
+    suggested?: number //required
+    discounted?: number //required
 }
 
 Output: Response
@@ -85,8 +85,8 @@ PriceTag {
     campaignId: string;
     segment:    string;
     zone:       string;
-    discounted: number;
-    suggested:  number;
+    discounted?: number;
+    suggested?:  number;
 }
 
 ```
@@ -120,11 +120,11 @@ Item {
 }
 
 PriceTag {
-    discounted: number;
+    discounted?: number;
     normal:     number;
     zone:       string;
     campaignId: string;
-    segment:    string;
+    segment?:    string;
 }
 
 ```
