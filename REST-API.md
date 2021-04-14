@@ -25,13 +25,13 @@ let token = jwt.sign({
    expiresIn: "2 days"
 })
 ```
-You can find a SDK to create JWT tokens in any programming language in [jwt.io](https://jwt.io/).
 
 Token should include identity and projectId. 
 
 Identity is the id of your service. 
 Project id is the id of project you are sending the action to.
 
+You can find a SDK to create JWT tokens in any programming language in [jwt.io](https://jwt.io/).
 
 ## API
 
