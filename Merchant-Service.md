@@ -56,7 +56,6 @@ MerchantVariantModel {
     variantGroupId: string //required
     itemId: string //required
     priceTags: PriceTagItem[]
-    extraData?: any
 }
 
 PriceTagItem {
@@ -65,6 +64,7 @@ PriceTagItem {
     campaignId?: string //optional
     suggested?: number //required
     discounted?: number //required
+    extraData?: any // optional
 }
 
 Output: Response
@@ -113,7 +113,6 @@ Item {
     merchantId:     string;
     priceTags:      PriceTag[];
     hash:           string;
-    extraData?:     any;
     updateToken:    string;
     createdAt:      Date;
     updatedAt:      Date;
@@ -125,6 +124,7 @@ PriceTag {
     zone:       string;
     campaignId: string;
     segment?:    string;
+    extraData?:     any;
 }
 
 ```
