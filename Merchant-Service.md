@@ -39,7 +39,7 @@ Input: Item
 
 Item {
     variantGroupId: string //required
-    id: string //required
+    itemId: string //required
 }
 
 Output: No Content
