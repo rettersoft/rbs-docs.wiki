@@ -81,6 +81,8 @@ services:
 
 ```
 
+### Actions
+
 ```
 rbs.core.request.SET_VALUE
 {
@@ -101,5 +103,12 @@ rbs.core.request.DELETE_VALUE
 {
     "partKey": "halilpartsssaa",
     "sortKey":"halilsortsss"
+}
+
+rbs.core.get.VALUE?
+{
+    "partKey": "halilpartsssaa",
+    "sortKey":"halilsortsss",
+    "cacheTtl": 120 // in seconds
 }
 ```
