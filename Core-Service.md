@@ -105,7 +105,7 @@ rbs.core.request.DELETE_VALUE
     "sortKey":"halilsortsss"
 }
 
-rbs.core.get.VALUE?
+rbs.core.get.VALUE
 {
     "partKey": "halilpartsssaa",
     "sortKey":"halilsortsss",
