@@ -80,3 +80,26 @@ services:
   - serviceId: rbs.four
 
 ```
+
+```
+rbs.core.request.SET_VALUE
+{
+    "partKey": "halilpartsssaa",
+    "sortKey":"halilsortsss",
+    "data":"stringData",
+    "ttlInSeconds": 60
+}
+
+rbs.core.request.VALUE
+{
+    "partKey": "halilpartsssaa",
+    "sortKey":"halilsortsss",
+    "_lastEvaluatedKey": undefined
+}
+
+rbs.core.request.DELETE_VALUE
+{
+    "partKey": "halilpartsssaa",
+    "sortKey":"halilsortsss"
+}
+```
