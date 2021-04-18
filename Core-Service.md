@@ -109,6 +109,7 @@ rbs.core.get.VALUE
 {
     "partKey": "halilpartsssaa",
     "sortKey":"halilsortsss",
-    "cacheTtl": 120 // in seconds
+    "cacheTtl": 120 // in seconds,
+    "_lastEvaluatedKey": undefined
 }
 ```
