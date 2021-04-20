@@ -83,33 +83,26 @@ services:
 
 ### Actions
 
-```
-rbs.core.request.SET_VALUE
+```json
+rbs.core.request.PUT_DOCUMENT
 {
-    "partKey": "halilpartsssaa",
-    "sortKey":"halilsortsss",
-    "data":"stringData",
-    "ttlInSeconds": 60
+    "path": "/examplepath", //required
+    "data":"AnyData", //required
+    "ttlInSeconds": 60 // optional
 }
 
-rbs.core.request.VALUE
+rbs.core.request.DOCUMENT
 {
-    "partKey": "halilpartsssaa",
-    "sortKey":"halilsortsss",
-    "_lastEvaluatedKey": undefined
+    "path": "/examplepath"
 }
 
-rbs.core.request.DELETE_VALUE
+rbs.core.request.DELETE_DOCUMENT
 {
-    "partKey": "halilpartsssaa",
-    "sortKey":"halilsortsss"
+    "path": "/examplepath"
 }
 
-rbs.core.get.VALUE
+rbs.core.get.DOCUMENT
 {
-    "partKey": "halilpartsssaa",
-    "sortKey":"halilsortsss",
-    "cacheTtl": 120, // in seconds  max 86400 seconds
-    "_lastEvaluatedKey": undefined
+    "path": "/examplepath"
 }
 ```
