@@ -105,4 +105,9 @@ rbs.core.get.DOCUMENT
 {
     "path": "/examplepath"
 }
+
+rbs.core.request.LIST_COLLECTION
+{
+    "collection": "/examplecollection"
+}
 ```
