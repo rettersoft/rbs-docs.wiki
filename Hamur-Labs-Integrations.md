@@ -3,7 +3,7 @@
 In RBS, orders might have more than one shipments and delivery life-cycle lives on those shipment records instead of their order.
 Projects might have one or more processes to manage delivery life-cycles. For every shipment, a SHIPMENT_JOURNEY process will be fired and you can interact with that process by following steps in its definition.
 
-As Hamur Labs, you have a service called **hammurlabs.wms** in RBS ecosystem. Via your service, you're allowed to send some *actions* to RBS ecosystem, as well as receiving some *actions* and responding to them.
+As Hamur Labs, you have a service called **"hammurlabs.wms"** in RBS ecosystem. Via your service, you're allowed to send some *actions*, as well as receiving some *actions* and responding to them.
 
 ### Status Update: Packaging Started
 
