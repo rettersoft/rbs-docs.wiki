@@ -4,8 +4,8 @@
 
 
 
-```
-ChangeQtyInput{
+``` typescript
+interface ChangeQtyInput{
     merchantId: string
     variantGroupId: string
     itemId: string
@@ -15,7 +15,7 @@ ChangeQtyInput{
 
 type CartType = "favorite"
 
-GetCartInput{
+interface GetCartInput{
     serviceFee: number
     cartId?: string // Default value is the default cart of the user
     segmentId?: string // Default segmentId is used as default value
@@ -25,25 +25,27 @@ GetCartInput{
     installmentInterestRate?: number
 }
 
-Price {
+interface Price {
     normal: number // Base price
     discounted: number // Streaked price
     priceAfterPromotions: number // Price after all possible promotions applied
     priceAfterInterest: number // Price after all possible interests(like installment interest) applied 
 }
-PriceStr {
+
+interface PriceStr {
     normal: string // Formatted version of base price
     discounted: string // Formatted version of streaked price
     priceAfterPromotions: string // Formatted version of price after all possible promotions applied
     priceAfterInterest: string // Formatted version of price after all possible interests(like installment interest) applied 
 }
-ChildProduct {
+
+interface ChildProduct {
     variantGroupId: string
     id: string
     qty: number
 }
 
-Product {
+interface Product {
     images: string[]
     attributes: any[] // Pim attributes of the product
     children?: ChildProduct[] // Child products of bundle product
@@ -51,7 +53,7 @@ Product {
 
 type ItemType = "product"|"serviceFee"|"bag"
 
-CartItem {
+interface CartItem {
     itemType: ItemType
     qty: number
     priceWithTax: Price // Singular price of the item with tax
@@ -64,7 +66,7 @@ CartItem {
 
 type BundleType = "bundle"|"child"|"none" // Respectively: Bundle product, child of a bundle product, normal product
 
-ProductItem extends CartItem {
+interface ProductItem extends CartItem {
     itemType: "product"
     merchantId: string
     variantGroupId: string
@@ -77,14 +79,14 @@ ProductItem extends CartItem {
 
 type BagType = "regular"|"ice" // Respectively: regular bag, ice bag
 
-export class BagItem extends CartItem {
+interface BagItem extends CartItem {
     itemType: "bag"
     bagType: BagType // Type of the bag
 }
 
 type Item = CartItem|ProductItem|BagItem
 
-class Suborder{
+interface Suborder{
     itemType: ItemType
     qty: number
     amount: number
@@ -92,7 +94,7 @@ class Suborder{
     children?: ChildProduct[]
 }
 
-CartSummary {
+interface CartSummary {
     totalPriceWithTax: Price // Total price of the cart with tax
     totalPriceWithTaxStr: PriceStr // Formatted version of totalPriceWithTax
     totalPriceWithoutTax: Price // Total price of the cart without tax
