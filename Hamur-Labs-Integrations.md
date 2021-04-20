@@ -31,7 +31,7 @@ x-rbs-processexecutionid: EXECUTION_ID
 ```
 
 Body:
-```json
+```js
 {
     "boxCount": number
 }
