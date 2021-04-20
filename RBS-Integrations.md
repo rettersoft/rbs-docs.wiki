@@ -239,7 +239,7 @@ Post body:
 }
 ```
 
-## Updating Shipment Details
+## Updating Shipment Details in Simple Warehouse Integrations
 
 In order to update status of a shipment, you should start a specific process with following payload.
 
