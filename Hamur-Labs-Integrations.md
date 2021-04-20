@@ -1,7 +1,7 @@
 ## Interacting With "Shipment Journey" Process
 
 In RBS, orders might have more than one shipments and delivery life-cycle lives on those shipment records instead of their order.
-Projects might have one or more processes to manage delivery life-cycles accordingly.
+Projects might have one or more processes to manage delivery life-cycles.
 
 For every shipment, a SHIPMENT_JOURNEY process will be fired and you can interact with those processes by following steps in their definitions.
 
