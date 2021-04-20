@@ -2,7 +2,7 @@ Integrating to an RBS project can be done with following actions. These actions 
 
 ## Models
 
-### Order Model
+### Common Models
 
 ```typescript
 // IMPORTANT: All price fields are integer. (ACTUAL PRICE * 100)
@@ -80,7 +80,11 @@ enum SuborderStatus {
     RETURN = '20',
     REPLACE = '35',
 }
+```
 
+### Order Model
+
+```typescript
 Order {
     "itemTypeTotals": {
         "serviceFee": {
@@ -201,6 +205,7 @@ Order {
             "returnedAt": timestamp // milliseconds
         }
     ],
+    "tags": string[], // gift
     "orderId": "ORDER_ID",
     "zoneId": "ZONE_ID",
     "ip": "IP_ADDRESS",
@@ -211,6 +216,124 @@ Order {
     "createdBy": string, // internal user id or service id
     "updatedAt": timestamp, // milliseconds
     "updatedBy": string // internal user id or service id
+    "isCancelled"?: boolean
+}
+```
+
+### Shipment Model
+
+```typescript
+type Slot = [ string, string ] // ["HH:mm", "HH:mm"]
+
+ShipmentPool {
+    "type": string, // currently: CARGO,  possible other options: RESERVED, ON_DEMAND, SELF
+    "provider": string, // AYKARGO, AYKARGO_EXPRESS, ARASKARGO, YURTICI_KARGO
+    "date"?: string, // YYYY-MM-DD
+    "slot"?: Slot,
+    "storeId": string, // default
+    "fee": number // service fee
+}
+
+Shipment {
+    "items": [
+        {
+            // service fee
+            "itemType": string, // product | serviceFee | bag
+            "qty": 1,
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr,
+            "priceWithTax": Price,
+            "priceWithTaxStr": PriceStr,
+            "priceWithoutTax": Price,
+            "priceWithoutTaxStr": PriceStr
+        },
+        {
+            // product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": number,
+            "product": Product,
+            "stock": number,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr,
+            "priceWithTax": Price,
+            "priceWithTaxStr": PriceStr,
+            "priceWithoutTax": Price,
+            "priceWithoutTaxStr": PriceStr
+        },
+        {
+            // returned product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": number,
+            "product": Product,
+            "stock": number,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr,
+            "priceWithTax": Price,
+            "priceWithTaxStr": PriceStr,
+            "priceWithoutTax": Price,
+            "priceWithoutTaxStr": PriceStr
+        }
+    ],
+    "suborders": [
+        {
+            // product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": 1,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "quantityCoefficient": float, // default 1
+            "amount": number,
+            "updatedAt": timestamp, // milliseconds
+            "id": string, // suborder id
+            "storeId": string, // default
+            "status": SuborderStatus
+        },
+        {
+            // returned product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": 1,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "quantityCoefficient": float, // default 1
+            "amount": number,
+            "updatedAt": timestamp, // milliseconds
+            "id": string, // suborder id
+            "storeId": string, // default
+            "status": SuborderStatus,
+            "reason"?: string,
+            "responsible"?: string,
+            "returnedAt": timestamp // milliseconds
+        }
+    ],
+    "pool": ShipmentPool
+    "orderId": "ORDER_ID",
+    "shipmentId": "SHIPMENT_ID",
+    "zoneId": "ZONE_ID",
+    "merchantId": "MERCHANT_ID",
+    "address": Address,
+    "profile": Profile,
+    "createdAt": timestamp, // milliseconds
+    "createdBy": string, // internal user id or service id
+    "updatedAt": timestamp, // milliseconds
+    "updatedBy": string, // internal user id or service id
+    "isCancelled"?: boolean,
+    "cannotCancel"?: boolean,
+    "boxes"?: string[],
+    "note"?: string, // shipment note
+    "doNotRingBell"?: boolean,
+    "contactlessPayment"?: boolean
 }
 ```
 
