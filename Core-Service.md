@@ -83,7 +83,7 @@ services:
 
 ### Actions
 
-```json
+```js
 rbs.core.request.PUT_DOCUMENT
 {
     "path": "/examplepath", //required
