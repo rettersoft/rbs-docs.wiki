@@ -220,7 +220,7 @@ Order {
 }
 ```
 
-### Shipment Model
+### Shipment Model
 
 ```typescript
 type Slot = [ string, string ] // ["HH:mm", "HH:mm"]
