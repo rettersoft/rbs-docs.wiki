@@ -5,6 +5,7 @@ Integrating to an RBS project can be done with following actions. These actions 
 ### Order Model
 
 ```typescript
+// IMPORTANT: All price fields are integer. (ACTUAL PRICE * 100)
 Price {
     "normal": number, // integer
     "discounted": number, // integer
@@ -79,7 +80,6 @@ enum SuborderStatus {
     RETURN = '20',
     REPLACE = '35',
 }
-
 
 Order {
     "itemTypeTotals": {
