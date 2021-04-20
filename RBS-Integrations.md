@@ -1,3 +1,5 @@
+Integrating to an RBS project can be done with following actions. These actions can be called via SDK or REST api. Please check our [REST api documentation](https://github.com/rettersoft/rbs-docs/wiki/REST-API).
+
 ## Models
 
 ### Order Model
@@ -212,8 +214,7 @@ Order {
 }
 ```
 
-
-Integrating to an RBS project can be done with following actions. These actions can be called via SDK or REST api. Please check our [REST api documentation](https://github.com/rettersoft/rbs-docs/wiki/REST-API).
+For more information about Shopping Cart related fields please check our [Cart Service](https://github.com/rettersoft/rbs-docs/wiki/Cart-Service).
 
 ## Push Stocks
 
