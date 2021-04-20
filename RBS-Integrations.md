@@ -1,3 +1,218 @@
+## Models
+
+### Order Model
+
+```typescript
+Price {
+    "normal": number, // integer
+    "discounted": number, // integer
+    "priceAfterPromotions": number, // integer
+    "priceAfterInterest": number // integer
+}
+
+PriceStr {
+    "normal": string, // ₺0,00
+    "discounted": string, // ₺0,00
+    "priceAfterPromotions": string, // ₺0,00
+    "priceAfterInterest": string // ₺0,00
+}
+
+AppliedPromotion {
+    "title": string,
+    "appliedDiscount": number,
+    "appliedServiceFeeDiscount": number
+}
+
+AppliedCampaign {
+    "campaignId": string,
+    "appliedDiscount": number
+}
+
+ProductImage {
+    "id": string // FILE_ID: you can request this file via RBS storage service
+}
+
+ProductAttribute {
+    "attType": string,
+    "fieldName": string,
+    "fieldNameLabel": string,
+    "valueLabel": string,
+    "value": any
+}
+
+Product {
+    "images": ProductImage[],
+    "attributes": ProductAttribute[],
+    "children": Product[]
+}
+
+Profile {
+    "acceptedKvkk": boolean,
+    "acceptedTerms": boolean,
+    "birthDate": string, // DD/MM/YYYY
+    "communicationByEmail": boolean,
+    "communicationByPhone": boolean,
+    "email": string,
+    "emailConfirmed": boolean,
+    "emailConfirmedAt": timestamp, // milliseconds
+    "firstName": string,
+    "gender": "M", // M: male, F: female, U: unknown
+    "lastName": string,
+    "phoneNumber": string, // 905001234567
+    "phoneNumberConfirmed": boolean,
+    "phoneNumberConfirmedAt": timestamp, // milliseconds
+    "priceSegment": string,
+    "receivePromotionalContent": boolean,
+    "registrationChannel": string,
+    "tags": string[],
+    "uid": string,
+    "userExtraInformation": {
+        "registrationType": string
+    }
+}
+
+enum SuborderStatus {
+    CANCEL = '50',
+    NONE = '10',
+    RETURN = '20',
+    REPLACE = '35',
+}
+
+
+Order {
+    "itemTypeTotals": {
+        "serviceFee": {
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr
+        },
+        "product": {
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr
+        }
+    },
+    "promotionDiscount": 0,
+    "promotionDiscountStr": "₺0,00",
+    "serviceFeeDiscount": 0,
+    "serviceFeeDiscountStr": "₺0,00",
+    "totalPriceWithTax": Price,
+    "totalPriceWithTaxStr": PriceStr,
+    "totalPriceWithoutTax": Price,
+    "totalPriceWithoutTaxStr": PriceStr,
+    "appliedCampaigns": AppliedCampaign[],
+    "campaignDiscount": 0,
+    "campaignDiscountStr": "₺0,00",
+    "totalDiscount": 0,
+    "totalDiscountStr": "₺0,00",
+    "productCount": 0,
+    "appliedPromotions": AppliedPromotion[],
+    "promotionSuggestions": {
+        "minAmountForFreeServiceFee": 0
+    },
+    "items": [
+        {
+            // service fee
+            "itemType": string, // product | serviceFee | bag
+            "qty": 1,
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr,
+            "priceWithTax": Price,
+            "priceWithTaxStr": PriceStr,
+            "priceWithoutTax": Price,
+            "priceWithoutTaxStr": PriceStr
+        },
+        {
+            // product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": number,
+            "product": Product,
+            "stock": number,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr,
+            "priceWithTax": Price,
+            "priceWithTaxStr": PriceStr,
+            "priceWithoutTax": Price,
+            "priceWithoutTaxStr": PriceStr
+        },
+        {
+            // returned product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": number,
+            "product": Product,
+            "stock": number,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "totalPriceWithTax": Price,
+            "totalPriceWithTaxStr": PriceStr,
+            "priceWithTax": Price,
+            "priceWithTaxStr": PriceStr,
+            "priceWithoutTax": Price,
+            "priceWithoutTaxStr": PriceStr
+        }
+    ],
+    "suborders": [
+        {
+            // service fee
+            "itemType": string, // product | serviceFee | bag
+            "qty": 1,
+            "quantityCoefficient": float, // default 1
+            "amount": number,
+            "updatedAt": timestamp, // milliseconds
+            "id": string // suborder id
+        },
+        {
+            // product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": 1,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "quantityCoefficient": float, // default 1
+            "amount": number,
+            "updatedAt": timestamp, // milliseconds
+            "id": string, // suborder id
+            "storeId": string, // default
+            "status": SuborderStatus
+        },
+        {
+            // returned product
+            "merchantId": string, // default
+            "variantGroupId": string,
+            "itemId": string,
+            "qty": 1,
+            "bundleType": string, // bundle | child | none
+            "itemType": string, // product | serviceFee | bag
+            "quantityCoefficient": float, // default 1
+            "amount": number,
+            "updatedAt": timestamp, // milliseconds
+            "id": string, // suborder id
+            "storeId": string, // default
+            "status": SuborderStatus,
+            "reason"?: string,
+            "responsible"?: string,
+            "returnedAt": timestamp // milliseconds
+        }
+    ],
+    "orderId": "ORDER_ID",
+    "zoneId": "ZONE_ID",
+    "ip": "IP_ADDRESS",
+    "invoiceAddress": Address,
+    "shipmentAddress": Address,
+    "profile": Profile,
+    "createdAt": timestamp, // milliseconds
+    "createdBy": string, // internal user id or service id
+    "updatedAt": timestamp, // milliseconds
+    "updatedBy": string // internal user id or service id
+}
+```
+
+
 Integrating to an RBS project can be done with following actions. These actions can be called via SDK or REST api. Please check our [REST api documentation](https://github.com/rettersoft/rbs-docs/wiki/REST-API).
 
 ## Push Stocks
