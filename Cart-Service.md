@@ -26,16 +26,16 @@ GetCartInput{
 }
 
 Price {
-    normal: number
-    discounted: number
-    priceAfterPromotions: number
-    priceAfterInterest: number
+    normal: number // Base price
+    discounted: number // Streaked price
+    priceAfterPromotions: number // Price after all possible promotions applied
+    priceAfterInterest: number // Price after all possible interests(like installment interest) applied 
 }
 PriceStr {
-    normal: string
-    discounted: string
-    priceAfterPromotions: string
-    priceAfterInterest: string
+    normal: string // Formatted version of base price
+    discounted: string // Formatted version of streaked price
+    priceAfterPromotions: string // Formatted version of price after all possible promotions applied
+    priceAfterInterest: string // Formatted version of price after all possible interests(like installment interest) applied 
 }
 ChildProduct {
     variantGroupId: string
@@ -45,69 +45,88 @@ ChildProduct {
 
 Product {
     images: string[]
-    attributes: any[]
-    children?: ChildProduct[]
+    attributes: any[] // Pim attributes of the product
+    children?: ChildProduct[] // Child products of bundle product
 }
 
-type ItemType = "product"|"serviceFee"|"bag"  
+type ItemType = "product"|"serviceFee"|"bag"
 
 CartItem {
     itemType: ItemType
     qty: number
-    priceWithTax: Price
-    priceWithTaxStr: PriceStr
-    priceWithoutTax: Price
-    priceWithoutTaxStr: PriceStr
+    priceWithTax: Price // Singular price of the item with tax
+    priceWithTaxStr: PriceStr // Formatted version of priceWithTax
+    totalPriceWithTax: Price // Total price of the item(priceWithTax*qty) with tax
+    totalPriceWithTaxStr: PriceStr // Formatted version of totalPriceWithTax
+    priceWithoutTax: Price // Singular price of the item without tax
+    priceWithoutTaxStr: PriceStr // Formatted version of priceWithoutTax
 }
 
-type BundleType = "bundle"|"child"|"none"
+type BundleType = "bundle"|"child"|"none" // Respectively: Bundle product, child of a bundle product, normal product
 
 ProductItem extends CartItem {
     itemType: "product"
     merchantId: string
     variantGroupId: string
     itemId: string
-    stock: number
-    product: Product
-    bundleType: BundleType
-    bundleId?: string
+    stock?: number // Stock info only exists if the stock is lower than a certain threshold
+    product: Product // Product information of the item
+    bundleType: BundleType 
+    bundleId?: string // Only exists for child products. Indicates the bundle it belongs with the following format: merchantId + "#" + variantGroupId + "#" + itemId
 }
 
-type BagType = "regular"|"ice" 
+type BagType = "regular"|"ice" // Respectively: regular bag, ice bag
 
 export class BagItem extends CartItem {
     itemType: "bag"
-    bagType: BagType
+    bagType: BagType // Type of the bag
 }
 
 type Item = CartItem|ProductItem|BagItem
 
-Cart {
-    totalPriceWithTax: Price
-    totalPriceWithTaxStr: PriceStr
-    totalPriceWithoutTax: Price
-    totalPriceWithoutTaxStr: PriceStr
-    items: Item[]
+class Suborder{
+    itemType: ItemType
+    qty: number
+    amount: number
+    quantityCoefficient: number
+    children?: ChildProduct[]
 }
 
-CartSummary extends Cart {
-    serviceFeeDiscount: number
-    serviceFeeDiscountStr: string
-    promotionDiscount: number
-    promotionDiscountStr: string
-    promotionSuggestions: {
-        minAmountForFreeServiceFee?: number
-        minAmountForFreeServiceFeeStr?: string
+CartSummary {
+    totalPriceWithTax: Price // Total price of the cart with tax
+    totalPriceWithTaxStr: PriceStr // Formatted version of totalPriceWithTax
+    totalPriceWithoutTax: Price // Total price of the cart without tax
+    totalPriceWithoutTaxStr: PriceStr // Formatted version of totalPriceWithoutTax
+    items: Item[] // Items of the cart which are grouped and can have qty larger than 1, has all the information for the clients to show
+    suborders: SubOrder[] // Items of the cart which are singularized and have qty 1, has only the necessary information for order to process
+    serviceFeeDiscount: number // Promotion discount applied to service fee
+    serviceFeeDiscountStr: string // Formatted version of serviceFeeDiscount
+    promotionDiscount: number // Promotion discount applied to products
+    promotionDiscountStr: string // Formatted version of promotionDiscount
+    campaignDiscount: number // Campaign discount(streaked price) applied to products
+    campaignDiscountStr: string  // Formatted version of campaignDiscount
+    totalDiscount: number // Total discount applied to the cart (serviceFeeDiscount + promotionDiscount + campaignDiscount)
+    totalDiscountStr: string  // Formatted version of totalDiscount
+    itemTypeTotals: { // Summed up prices of all item types in the cart
+        [key: ItemType]: {
+            totalPriceWithTax: ResponsePrice
+            totalPriceWithTaxStr: ResponsePriceStr
+        }
     }
-    appliedPromotions: {
-      title: string,
-      appliedDiscount: number,
+    promotionSuggestions: { // Suggestions for possible promotions
+        minAmountForFreeServiceFee?: number // Minimum required cart total price in order to get no service fee
+        minAmountForFreeServiceFeeStr?: string // Formatted version of minAmountForFreeServiceFee
+    }
+    appliedPromotions: { // All promotions that has been applied to the cart
+      title: string
+      appliedDiscount: number
       appliedServiceFeeDiscount: number
     }[]
-    appliedCampaigns: {
+    appliedCampaigns: { // All campaigns that has been applied to the cart
         campaignId: string
         appliedDiscount: number
     }[]
+    productCount: number // Total number of products in the cart (excluding child products)
 }
 
 
