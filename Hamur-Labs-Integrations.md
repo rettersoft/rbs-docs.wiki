@@ -12,10 +12,11 @@ When packaging started, you should fire following event.
 **Action Name:** hamurlabs.wms.event.PACKAGING_STARTED
 
 You don't have to send anything as payload but in headers you should provide following attributes.
+You will receive these values in headers when you receive process events.
 
-```js
+```http
 x-rbs-processid: SHIPMENT_JOURNEY
-x-rbs-processexecutionid: EXECUTION_ID // You will receive this value in headers when you receive process events.
+x-rbs-processexecutionid: EXECUTION_ID
 ```
 
 ### Status Update: Packaging Completed
