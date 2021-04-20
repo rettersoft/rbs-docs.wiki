@@ -283,6 +283,22 @@ Post body:
 }
 ```
 
+## Cancel Order
+
+Action name: `rbs.process.request.START`
+
+Post body:
+```
+{
+    processId: 'CANCEL_ORDER',
+    payload: { 
+        orderId: 'ORDER_ID',
+        reason: 'STRING',
+        comment: 'STRING'
+    }
+}
+```
+
 ## Export Data From RBS
 
 If you want realtime data (order, shipment, user, etc.) updates from RBS,
