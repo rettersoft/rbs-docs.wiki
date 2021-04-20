@@ -11,7 +11,10 @@ AddressInput has following attributes.
     addressId?: string // If you prefer auto-generated ID, please do not send addressId to create a new address
     name: string
     userId?: string // This attribute is for admin access only.
+    nameSurname?: string
+    identityNo?: string
     recipient?: string
+    phone?: string
     note?: string
     country?: string
     city?: string
@@ -25,6 +28,7 @@ AddressInput has following attributes.
     lat?: number
     lng?: number
     acc?: number
+    invoiceType?: string // C: Corporate, I: Individual
     companyName?: string
     taxNo?: string
     taxOffice?: string
