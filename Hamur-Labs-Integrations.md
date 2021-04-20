@@ -26,7 +26,7 @@ When packaging completed, you should fire following event.
 **Action Name:** hamurlabs.wms.event.WAITING_FOR_CARGO
 
 Headers:
-```js
+```http
 x-rbs-processid: SHIPMENT_JOURNEY
 x-rbs-processexecutionid: EXECUTION_ID
 ```
