@@ -146,3 +146,35 @@ Example Request:
     
 }
 ```
+
+### rbs.profile.request.UPDATE_COMMUNICATE
+
+Example Request: 
+
+```Typescript
+{
+    "communicationByPhone": boolean,
+    "communicationByEmail": boolean
+}
+```
+
+### rbs.profile.request.UPDATE_EMAIL
+
+Example Request: 
+
+```Typescript
+{
+    "email": string/email
+}
+```
+
+### rbs.profile.request.UPDATE_MSISDN
+
+Example Request:
+
+```Typescript
+{
+    "oldMsisdn": string -> "90...",
+    "newMsisdn": string -> "90..." 
+}
+```
