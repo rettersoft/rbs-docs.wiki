@@ -103,7 +103,7 @@ Order {
     "serviceFeeDiscount": 0, // service fee discount
     "serviceFeeDiscountStr": "₺0,00", // service fee discount in localized number format
     "totalPriceWithTax": Price, // total prices including taxes
-    "totalPriceWithTaxStr": PriceStr,// total prices including taxes in localized number format
+    "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
     "totalPriceWithoutTax": Price, // total prices without taxes
     "totalPriceWithoutTaxStr": PriceStr, // total prices without taxes in localized number format
     "appliedCampaigns": AppliedCampaign[], // all applied campaigns
@@ -116,58 +116,52 @@ Order {
     "promotionSuggestions": { // suitable promotions based on user's shopping cart
         "minAmountForFreeServiceFee": 0 // minimum amount to be qualified for service fee promotion
     },
-    "items": [
+    "items": [ // uniquely grouped items
         {
             // service fee
             "itemType": string, // product | serviceFee | bag
-            "qty": 1,
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr,
-            "priceWithTax": Price,
-            "priceWithTaxStr": PriceStr,
-            "priceWithoutTax": Price,
-            "priceWithoutTaxStr": PriceStr
+            "qty": 1, // quantity
         },
         {
             // product
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": number,
-            "product": Product,
-            "stock": number,
+            "qty": number, // quantity
+            "product": Product, // product details
+            "stock": number, // available stocks when the order committed
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr,
-            "priceWithTax": Price,
-            "priceWithTaxStr": PriceStr,
-            "priceWithoutTax": Price,
-            "priceWithoutTaxStr": PriceStr
+            "totalPriceWithTax": Price, // total prices including taxes
+            "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
+            "priceWithTax": Price, // single price including taxes
+            "priceWithTaxStr": PriceStr, // single price including taxes in localized number format
+            "priceWithoutTax": Price, // single price without taxes
+            "priceWithoutTaxStr": PriceStr // single price without taxes in localized number format
         },
         {
             // returned product
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": number,
-            "product": Product,
-            "stock": number,
+            "qty": number, // quantity
+            "product": Product, // product details
+            "stock": number, // available stocks when the order committed
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr,
-            "priceWithTax": Price,
-            "priceWithTaxStr": PriceStr,
-            "priceWithoutTax": Price,
-            "priceWithoutTaxStr": PriceStr
+            "totalPriceWithTax": Price, // total prices including taxes
+            "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
+            "priceWithTax": Price, // single price including taxes
+            "priceWithTaxStr": PriceStr, // single price including taxes in localized number format
+            "priceWithoutTax": Price, // single price without taxes
+            "priceWithoutTaxStr": PriceStr // single price without taxes in localized number format
         }
     ],
     "suborders": [
         {
             // service fee
             "itemType": string, // product | serviceFee | bag
-            "qty": 1,
+            "qty": 1, // quantity
             "quantityCoefficient": float, // default 1
             "amount": number,
             "updatedAt": timestamp, // milliseconds
