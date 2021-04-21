@@ -24,18 +24,42 @@ const response =  {
 const response =  ExportExecution[]
 ```
 
+- __rbs.pimproduct.request.GET_ROLES__
 
+``` typescript
+const response = Role[]
+```
 
+- __rbs.pimproduct.request.UPSERT_ROLE__
+
+``` typescript
+const input =  Role
+```
+
+- __rbs.pimproduct.request.DELETE_ROLE__
+
+``` typescript
+const input = {
+    roleName: string
+}
+```
 ___
 
 #### Models
 
 ``` typescript
-const ExportExecution: {
+const ExportExecution = {
     status: string,
     startDate: Date,
     stopDate: Date,
     url: string | null,
+}
+
+const Role = {
+    roleName: string,
+    canEdit: string[],
+    canView: string[],
+    canDelete: boolean? // default: false
 }
 ```
 
