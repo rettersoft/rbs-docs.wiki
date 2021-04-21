@@ -157,13 +157,13 @@ Order {
             "priceWithoutTaxStr": PriceStr // single price without taxes in localized number format
         }
     ],
-    "suborders": [
+    "suborders": [ // individually separate items
         {
             // service fee
             "itemType": string, // product | serviceFee | bag
             "qty": 1, // quantity
             "quantityCoefficient": float, // default 1
-            "amount": number,
+            "amount": number, // item's total paid price
             "updatedAt": timestamp, // milliseconds
             "id": string // suborder id
         },
@@ -172,32 +172,32 @@ Order {
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": 1,
+            "qty": 1, // quantity
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
             "quantityCoefficient": float, // default 1
-            "amount": number,
+            "amount": number, // item's total paid price
             "updatedAt": timestamp, // milliseconds
             "id": string, // suborder id
-            "storeId": string, // default
-            "status": SuborderStatus
+            "storeId": string, // item's store id default
+            "status": SuborderStatus // item's current status
         },
         {
             // returned product
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": 1,
+            "qty": 1, // quantity
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
             "quantityCoefficient": float, // default 1
-            "amount": number,
+            "amount": number, // item's total paid price
             "updatedAt": timestamp, // milliseconds
             "id": string, // suborder id
             "storeId": string, // default
-            "status": SuborderStatus,
-            "reason"?: string,
-            "responsible"?: string,
+            "status": SuborderStatus, // item's current status
+            "reason"?: string, // reason for update
+            "responsible"?: string, // who made the update
             "returnedAt": timestamp // milliseconds
         }
     ],
@@ -205,9 +205,9 @@ Order {
     "orderId": "ORDER_ID",
     "zoneId": "ZONE_ID",
     "ip": "IP_ADDRESS",
-    "invoiceAddress": Address,
-    "shipmentAddress": Address,
-    "profile": Profile,
+    "invoiceAddress": Address, // invoice address
+    "shipmentAddress": Address, // shipment address (delivery)
+    "profile": Profile, // user's profile
     "createdAt": timestamp, // milliseconds
     "createdBy": string, // internal user id or service id
     "updatedAt": timestamp, // milliseconds
@@ -235,47 +235,47 @@ Shipment {
         {
             // service fee
             "itemType": string, // product | serviceFee | bag
-            "qty": 1,
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr,
-            "priceWithTax": Price,
-            "priceWithTaxStr": PriceStr,
-            "priceWithoutTax": Price,
-            "priceWithoutTaxStr": PriceStr
+            "qty": 1, // quantity
+            "totalPriceWithTax": Price, // total prices including taxes
+            "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
+            "priceWithTax": Price, // single price including taxes
+            "priceWithTaxStr": PriceStr, // single price including taxes in localized number format
+            "priceWithoutTax": Price, // single price without taxes
+            "priceWithoutTaxStr": PriceStr // single price without taxes in localized number format
         },
         {
             // product
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": number,
-            "product": Product,
-            "stock": number,
+            "qty": number, // quantity
+            "product": Product, // product details
+            "stock": number, // available stocks when the order committed
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr,
-            "priceWithTax": Price,
-            "priceWithTaxStr": PriceStr,
-            "priceWithoutTax": Price,
-            "priceWithoutTaxStr": PriceStr
+            "totalPriceWithTax": Price, // total prices including taxes
+            "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
+            "priceWithTax": Price, // single price including taxes
+            "priceWithTaxStr": PriceStr, // single price including taxes in localized number format
+            "priceWithoutTax": Price, // single price without taxes
+            "priceWithoutTaxStr": PriceStr // single price without taxes in localized number format
         },
         {
             // returned product
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": number,
-            "product": Product,
-            "stock": number,
+            "qty": number, // quantity
+            "product": Product, // product details
+            "stock": number, // available stocks when the order committed
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr,
-            "priceWithTax": Price,
-            "priceWithTaxStr": PriceStr,
-            "priceWithoutTax": Price,
-            "priceWithoutTaxStr": PriceStr
+            "totalPriceWithTax": Price, // total prices including taxes
+            "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
+            "priceWithTax": Price, // single price including taxes
+            "priceWithTaxStr": PriceStr, // single price including taxes in localized number format
+            "priceWithoutTax": Price, // single price without taxes
+            "priceWithoutTaxStr": PriceStr // single price without taxes in localized number format
         }
     ],
     "suborders": [
@@ -284,15 +284,15 @@ Shipment {
             "merchantId": string, // default
             "variantGroupId": string,
             "itemId": string,
-            "qty": 1,
+            "qty": 1, // quantity
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
             "quantityCoefficient": float, // default 1
-            "amount": number,
+            "amount": number, // item's total paid price
             "updatedAt": timestamp, // milliseconds
             "id": string, // suborder id
             "storeId": string, // default
-            "status": SuborderStatus
+            "status": SuborderStatus // item's current status
         },
         {
             // returned product
@@ -303,33 +303,33 @@ Shipment {
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
             "quantityCoefficient": float, // default 1
-            "amount": number,
+            "amount": number, // item's total paid price
             "updatedAt": timestamp, // milliseconds
             "id": string, // suborder id
             "storeId": string, // default
-            "status": SuborderStatus,
-            "reason"?: string,
-            "responsible"?: string,
+            "status": SuborderStatus, // item's current status
+            "reason"?: string, // reason for update
+            "responsible"?: string, // who made the update
             "returnedAt": timestamp // milliseconds
         }
     ],
-    "pool": ShipmentPool
+    "pool": ShipmentPool, // shipment configuration pool
     "orderId": "ORDER_ID",
     "shipmentId": "SHIPMENT_ID",
     "zoneId": "ZONE_ID",
     "merchantId": "MERCHANT_ID",
-    "address": Address,
-    "profile": Profile,
+    "address": Address, // shipment address
+    "profile": Profile, // user's profile
     "createdAt": timestamp, // milliseconds
     "createdBy": string, // internal user id or service id
     "updatedAt": timestamp, // milliseconds
     "updatedBy": string, // internal user id or service id
     "isCancelled"?: boolean,
-    "cannotCancel"?: boolean,
-    "boxes"?: string[],
-    "note"?: string, // shipment note
-    "doNotRingBell"?: boolean,
-    "contactlessPayment"?: boolean
+    "cannotCancel"?: boolean, // flag for shipment to check ability for cancelling
+    "boxes"?: string[], // boxes to deliver
+    "note"?: string, // note for couriers
+    "doNotRingBell"?: boolean, // do not ring door bell flag for couriers
+    "contactlessPayment"?: boolean // contactless payment flag for couriers
 }
 ```
 
