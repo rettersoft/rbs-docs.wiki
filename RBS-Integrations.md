@@ -52,27 +52,27 @@ Product {
 }
 
 Profile {
-    "acceptedKvkk": boolean,
-    "acceptedTerms": boolean,
+    "acceptedKvkk": boolean, // KVKK accepted?
+    "acceptedTerms": boolean, // terms and condition accepted?
     "birthDate": string, // DD/MM/YYYY
-    "communicationByEmail": boolean,
-    "communicationByPhone": boolean,
-    "email": string,
-    "emailConfirmed": boolean,
+    "communicationByEmail": boolean, // communication via email permission
+    "communicationByPhone": boolean, // communication via sms permission
+    "email": string, // email address
+    "emailConfirmed": boolean, // email confirmation check
     "emailConfirmedAt": timestamp, // milliseconds
-    "firstName": string,
-    "gender": "M", // M: male, F: female, U: unknown
-    "lastName": string,
-    "phoneNumber": string, // 905001234567
-    "phoneNumberConfirmed": boolean,
+    "firstName": string, // user's name
+    "lastName": string, // user's last name
+    "gender": "M", // user's gender, M: male, F: female, U: unknown
+    "phoneNumber": string, // user's phone number (msisdn) 905001234567
+    "phoneNumberConfirmed": boolean, // msisdn confirmation check
     "phoneNumberConfirmedAt": timestamp, // milliseconds
-    "priceSegment": string,
-    "receivePromotionalContent": boolean,
-    "registrationChannel": string,
-    "tags": string[],
-    "uid": string,
-    "userExtraInformation": {
-        "registrationType": string
+    "priceSegment": string, // segmentation value for price listing, default
+    "receivePromotionalContent": boolean, // promotional content permission
+    "registrationChannel": string, // user's registration channel
+    "tags": string[], // user's segmentation tags
+    "uid": string, // user id
+    "userExtraInformation": { // all out of model data will be written as extra information
+        "registrationType": string // user's registration type, default
     }
 }
 
@@ -88,33 +88,33 @@ enum SuborderStatus {
 
 ```typescript
 Order {
-    "itemTypeTotals": {
-        "serviceFee": {
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr
+    "itemTypeTotals": { // total prices by item types in shopping cart
+        "serviceFee": { // service fee
+            "totalPriceWithTax": Price, // total prices includes taxes
+            "totalPriceWithTaxStr": PriceStr // total prices including taxes in localized number format
         },
         "product": {
-            "totalPriceWithTax": Price,
-            "totalPriceWithTaxStr": PriceStr
+            "totalPriceWithTax": Price, // total prices includes taxes
+            "totalPriceWithTaxStr": PriceStr // total prices including taxes in localized number format
         }
     },
-    "promotionDiscount": 0,
-    "promotionDiscountStr": "₺0,00",
-    "serviceFeeDiscount": 0,
-    "serviceFeeDiscountStr": "₺0,00",
-    "totalPriceWithTax": Price,
-    "totalPriceWithTaxStr": PriceStr,
-    "totalPriceWithoutTax": Price,
-    "totalPriceWithoutTaxStr": PriceStr,
-    "appliedCampaigns": AppliedCampaign[],
-    "campaignDiscount": 0,
-    "campaignDiscountStr": "₺0,00",
-    "totalDiscount": 0,
-    "totalDiscountStr": "₺0,00",
-    "productCount": 0,
-    "appliedPromotions": AppliedPromotion[],
-    "promotionSuggestions": {
-        "minAmountForFreeServiceFee": 0
+    "promotionDiscount": 0, // total promotion discount
+    "promotionDiscountStr": "₺0,00", // total promotion discount in localized number format
+    "serviceFeeDiscount": 0, // service fee discount
+    "serviceFeeDiscountStr": "₺0,00", // service fee discount in localized number format
+    "totalPriceWithTax": Price, // total prices including taxes
+    "totalPriceWithTaxStr": PriceStr,// total prices including taxes in localized number format
+    "totalPriceWithoutTax": Price, // total prices without taxes
+    "totalPriceWithoutTaxStr": PriceStr, // total prices without taxes in localized number format
+    "appliedCampaigns": AppliedCampaign[], // all applied campaigns
+    "campaignDiscount": 0, // total campaign discount
+    "campaignDiscountStr": "₺0,00", // total campaign discount in localized number format
+    "totalDiscount": 0, // total discount
+    "totalDiscountStr": "₺0,00", // total discount in localized number format
+    "productCount": 0, total product count
+    "appliedPromotions": AppliedPromotion[], // all applied promotions
+    "promotionSuggestions": { // suitable promotions based on user's shopping cart
+        "minAmountForFreeServiceFee": 0 // minimum amount to be qualified for service fee promotion
     },
     "items": [
         {
