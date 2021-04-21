@@ -7,12 +7,13 @@ Integrating to an RBS project can be done with following actions. These actions 
 ```typescript
 // IMPORTANT: All price fields are integer. (ACTUAL PRICE * 100)
 Price {
-    "normal": number, // integer
-    "discounted": number, // integer
-    "priceAfterPromotions": number, // integer
-    "priceAfterInterest": number // integer
+    "normal": number, // base price, integer
+    "discounted": number, // discounted price, integer
+    "priceAfterPromotions": number, // price after all possible promotions applied, integer
+    "priceAfterInterest": number // price after all possible interests(like installment interest) applied, integer
 }
 
+// All price fields which end with "Str" contains a string formatted by locale.
 PriceStr {
     "normal": string, // ₺0,00
     "discounted": string, // ₺0,00
@@ -21,14 +22,15 @@ PriceStr {
 }
 
 AppliedPromotion {
-    "title": string,
-    "appliedDiscount": number,
-    "appliedServiceFeeDiscount": number
+    "promotionId": string, // promotion's ID
+    "title": string, // promotion's human readable name
+    "appliedDiscount": number, // applied discount for current promotion
+    "appliedServiceFeeDiscount": number // applied service fee discount for current promotion
 }
 
 AppliedCampaign {
-    "campaignId": string,
-    "appliedDiscount": number
+    "campaignId": string, // campaign's ID
+    "appliedDiscount": number // applied discount for current campaign
 }
 
 ProductImage {
@@ -36,11 +38,11 @@ ProductImage {
 }
 
 ProductAttribute {
-    "attType": string,
-    "fieldName": string,
-    "fieldNameLabel": string,
-    "valueLabel": string,
-    "value": any
+    "attType": string, // attribute type
+    "fieldName": string, // attribute's variable name
+    "fieldNameLabel": string, // attribute's name in human readable form
+    "valueLabel": string, // attribute's value in human readable form
+    "value": any // attribute's actual value
 }
 
 Product {
