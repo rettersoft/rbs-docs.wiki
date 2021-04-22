@@ -140,9 +140,11 @@ Example Request:
     "birthDate": string?
     "acceptedKvkk": boolean?
     "acceptedTerms": boolean?
+    "gender": GENDER? -> F,M,U
     "email": string?
     "communicationByEmail": boolean?
     "communicationByPhone": boolean?
+    "userExtraInformation": object?
     
 }
 ```
