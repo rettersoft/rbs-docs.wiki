@@ -161,4 +161,13 @@ const response = {
 const response = CatalogItem
 ```
 
+---
+- **rbs.product.event.CREATED**
+``` javascript
+const response = {
+     modelName: string,
+     variantGroupId: string,
+     id: string,
+}
+```
 
