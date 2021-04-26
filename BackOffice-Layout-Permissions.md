@@ -13,7 +13,7 @@ Here are some available roles for the services
     PIM         : "rbs.pim.get.BACKOFFICE",
     CMS         : "rbs.cms.get.BACKOFFICE",
     Promotions  : "rbs.promotion.get.BACKOFFICE",
-    Coupon      : "rbs.coupon.get.BACKOFFICE"
+    Code        : "rbs.code.get.BACKOFFICE"
     OMS         : "rbs.oms.get.BACKOFFICE"
     Merchant    : "rbs.merchant.get.BACKOFFICE"
     PM          : "rbs.user.get.BACKOFFICE"
