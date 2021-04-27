@@ -38,6 +38,24 @@ const input = {
 }
 ```
 
+- **rbs.product.request.STOCK**
+``` javascript
+const input = {
+    modelName: string, // default: 'rbs.pimproduct'
+    variantGroupId: string,
+    zoneId: string? // default: 'default'
+}
+```
+```javascript
+const response = [] {
+    variantGroupId: string,
+    itemId: string,
+    stockStatus: string, // HIGH, LOW, NONE, 10,9...1
+    merchantId: string,
+    zoneId :string
+}
+```
+---
 ```javascript
 const response = CatalogResponseItem[]
 ```
@@ -170,4 +188,5 @@ const response = {
      id: string,
 }
 ```
+
 
