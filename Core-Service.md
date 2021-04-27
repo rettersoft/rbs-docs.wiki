@@ -105,6 +105,7 @@ services:
 * [rbs.core.request.DELETE_COLLECTION](#rbscorerequestdelete_collection)
 
 ### rbs.core.request.PUT_DOCUMENT
+- ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id. 
 
 ```javascript
 Input: Item
