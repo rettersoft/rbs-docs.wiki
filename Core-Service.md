@@ -105,6 +105,10 @@ services:
 * [rbs.core.request.DELETE_COLLECTION](#rbscorerequestdelete_collection)
 
 ### rbs.core.request.PUT_DOCUMENT
+- path format is: 
+  
+```/{collection-name-1}/{document-name-1}/.../{collection-name-n}/{document-name-n}```
+
 - ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id. 
 
 ```javascript
