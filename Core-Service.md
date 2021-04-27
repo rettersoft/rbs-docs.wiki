@@ -1,52 +1,59 @@
 ## Rbs Core Service
 
 #### Service Manifest
+
 * ``lifeCycleEvents``
   if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default: true
+
 ```js
 {
-    ServiceManifestModel {
+    ServiceManifestModel
+    {
         id: string
         name: string
         description: string
-        handler?: string
-        eventHandler?: string
+        handler ? : string
+        eventHandler ? : string
         actions: IActions
         secretKey: string
         pricing: IPricing[]
-        links?: ILinkItem[]
-        serviceParameters?: string[]
-        dependsOn?: string[]
-        lifeCycleEvents?: boolean
+        links ? : ILinkItem[]
+        serviceParameters ? : string[]
+        dependsOn ? : string[]
+        lifeCycleEvents ? : boolean
     }
 
-    LinkItem {
+    LinkItem
+    {
         title: string
         url: string
     }
 
-    Actions {
+    Actions
+    {
         sends: string[]
         receives: string[]
     }
 
-    Pricing {
+    Pricing
+    {
         action: string
-        time?: number
-        qty?: number
+        time ? : number
+        qty ? : number
         tiers: ITierItem[]
     }
 
-    TierItem {
-        qtyLimit?: number
-        timeLimit?: number
+    TierItem
+    {
+        qtyLimit ? : number
+        timeLimit ? : number
         price: number
         currency: string
     }
 }
 ```
 
-## Example Project Template
+## Project Template Sample
 
 ```yaml
 environments:
@@ -81,33 +88,133 @@ services:
 
 ```
 
-### Actions
+## CoDB Actions
 
-```js
-rbs.core.request.PUT_DOCUMENT
-{
-    "path": "/examplepath", //required
-    "data":"AnyData", //required
-    "ttlInSeconds": 60 // optional
+* [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
+
+* [rbs.core.request.DOCUMENT](#rbscorerequestdocument)
+
+* [rbs.core.get.DOCUMENT](#rbscoregetdocument)
+
+* [rbs.core.request.LIST_DOCUMENTS](#rbscorerequestlist_documents)
+
+* [rbs.core.request.LIST_COLLECTIONS](#rbscorerequestlist_collections)
+
+* [rbs.core.request.DELETE_DOCUMENT](#rbscorerequestdelete_document)
+
+* [rbs.core.request.DELETE_COLLECTION](#rbscorerequestdelete_collection)
+
+### rbs.core.request.PUT_DOCUMENT
+
+```javascript
+Input: Item
+
+Item {
+    path: string // required
+    data: object // required
 }
 
-rbs.core.request.DOCUMENT
-{
-    "path": "/examplepath"
-}
-
-rbs.core.request.DELETE_DOCUMENT
-{
-    "path": "/examplepath"
-}
-
-rbs.core.get.DOCUMENT
-{
-    "path": "/examplepath"
-}
-
-rbs.core.request.LIST_COLLECTION
-{
-    "collection": "/examplecollection"
+Output: {
+    data: object
+    path: string
+    collection: string
+    updateToken: string
+    createdAt: string // ISO
+    updatedAt: string // ISO
 }
 ```
+
+---
+
+### rbs.core.request.DOCUMENT
+
+```javascript
+Input: Item
+
+Item {
+    path: string // required
+}
+
+Output: same
+output
+rbs.core.request.PUT_DOCUMENT
+action
+```
+
+Output: [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
+
+---
+
+### rbs.core.get.DOCUMENT
+
+Get data from cache (cache ttl is 300 second)
+
+```javascript
+Input: Item
+
+Item
+{
+    path: string // required
+}
+```
+
+Output: [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
+
+---
+
+### rbs.core.request.LIST_DOCUMENTS
+
+```javascript
+Input: Item
+
+Item {
+    collection: string // required
+}
+
+Output: string[] // document paths 
+```
+
+---
+
+### rbs.core.request.LIST_COLLECTIONS
+
+```javascript
+Input: Item
+
+Item {
+    document: string // required
+}
+
+Output: string[] // collection paths 
+```
+
+---
+
+### rbs.core.request.DELETE_DOCUMENT
+
+```javascript
+Input: Item
+
+Item {
+    path: string // required
+}
+
+Output: no content 
+```
+
+---
+
+
+### rbs.core.request.DELETE_COLLECTION
+
+```javascript
+Input: Item
+
+Item {
+    collection: string // required
+}
+
+Output: no content 
+```
+
+---
