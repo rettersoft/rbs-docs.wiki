@@ -174,6 +174,7 @@ Input: Item
 
 Item {
     collection: string // required
+    limit: number //otional
 }
 
 Output: string[] // document paths 
