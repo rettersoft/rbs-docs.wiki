@@ -177,7 +177,10 @@ Item {
     limit: number //otional
 }
 
-Output: string[] // document paths 
+Output: {
+    data: string[] // document paths
+    _lastEvaluatedKey: object | null
+} 
 ```
 
 ---
@@ -191,7 +194,9 @@ Item {
     document: string // required
 }
 
-Output: string[] // collection paths 
+Output: {
+    data: string[] // collection paths
+} 
 ```
 
 ---
