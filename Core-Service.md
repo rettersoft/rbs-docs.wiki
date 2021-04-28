@@ -168,7 +168,7 @@ Output: [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
 ---
 
 ### rbs.core.request.LIST_DOCUMENTS
-
+- ⚠️If limited items data size greater than 1Mb, CoDb will set limit automatically 
 ```javascript
 Input: Item
 
