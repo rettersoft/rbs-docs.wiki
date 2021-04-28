@@ -102,12 +102,13 @@ services:
 
 * [rbs.core.request.DELETE_DOCUMENT](#rbscorerequestdelete_document)
 
-* [rbs.core.request.DELETE_COLLECTION](#rbscorerequestdelete_collection)
 
 ### rbs.core.request.PUT_DOCUMENT
 - path format is: 
   
 ```/collection-name-1/document-name-1/.../collection-name-n/document-name-n```
+
+- Allowed max depth (max 'n' is 5)
 
 - ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id. 
 
@@ -121,6 +122,7 @@ Item {
 
 Output: {
     data: object
+    _documentKey: string
     path: string
     collection: string
     updateToken: string
@@ -173,13 +175,15 @@ Output: [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
 Input: Item
 
 Item {
-    collection: string // required
+    path: string // required
     limit: number //otional
+    _paginationToken: string //otional
+    startFromNewest: boolean //otional
 }
 
 Output: {
     data: string[] // document paths
-    _lastEvaluatedKey: object | null
+    _paginationToken: string | null
 } 
 ```
 
@@ -191,7 +195,7 @@ Output: {
 Input: Item
 
 Item {
-    document: string // required
+    path: string // required
 }
 
 Output: {
@@ -208,21 +212,6 @@ Input: Item
 
 Item {
     path: string // required
-}
-
-Output: no content 
-```
-
----
-
-
-### rbs.core.request.DELETE_COLLECTION
-
-```javascript
-Input: Item
-
-Item {
-    collection: string // required
 }
 
 Output: no content 
