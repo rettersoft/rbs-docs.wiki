@@ -121,7 +121,6 @@ Item {
 }
 
 Output: {
-    data: object
     _documentKey: string
     path: string
     collection: string
