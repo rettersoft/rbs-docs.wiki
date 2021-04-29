@@ -94,6 +94,8 @@ services:
 
 * [rbs.core.request.DOCUMENT](#rbscorerequestdocument)
 
+* [rbs.core.request.CONSISTENT_DOCUMENT](#rbscorerequestconsistent_document)
+
 * [rbs.core.get.DOCUMENT](#rbscoregetdocument)
 
 * [rbs.core.request.LIST_DOCUMENTS](#rbscorerequestlist_documents)
@@ -151,6 +153,10 @@ Output: {
     updatedAt: string // ISO
 }
 ```
+
+### rbs.core.request.CONSISTENT_DOCUMENT
+- Get document consistently
+- Same Input and Output with [rbs.core.request.DOCUMENT](#rbscorerequestdocument)
 
 ---
 
