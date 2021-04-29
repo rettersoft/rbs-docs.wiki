@@ -18,7 +18,7 @@ Here are some available roles for the services
     Merchant    : "rbs.merchant.get.BACKOFFICE"
     PM          : "rbs.user.get.BACKOFFICE"
     Users       : "rbs.user.get.BACKOFFICE"
-    User Detail : "rbs.userdetail.get.BACKOFFICE"
+    User(CRM)   : "rbs.crm.get.BACKOFFICE"
     Partners    : "rbs.partners.get.BACKOFFICE"
     Emails      : "rbs.email.get.BACKOFFICE"
     Web Configs : "rbs.webconfig.get.BACKOFFICE"
