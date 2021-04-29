@@ -90,6 +90,8 @@ export class UpdateUserEmailRequest {
 Example Request:
 ```typescript
 {
+    "acceptedKvkk": boolean
+    "acceptedTems": boolean
     "firstName": string
     "lastName": string
     "birthDate": string?
@@ -99,6 +101,7 @@ Example Request:
     "communicationByPhone": boolean?
     "communicationByEmail": boolean?
     "gender": GENDER?
+    "priceSegment": string?
     "tag": [{"tagType": string,
              "tagName": string,
              "tagValue": string }]?
@@ -115,16 +118,21 @@ Example Response:
     "firstName": string
     "lastName": string
     "birthDate": string?
+    "gender": Gender?
     "receivePromotionalContent": boolean
     "emailConfirmationCode": string?
     "email": string
     "emailConfirmed": boolean
     "emailConfirmedAt": number
     "phoneNumber": string
+    "phoneNumberConfirmed": boolean
+    "phoneNumberConfirmedAt": number
     "communicationByPhone": boolean
     "communicationByEmail": boolean
     "priceSegment": string
-    "segments": string
+    "tags": [Tag]
+    "userExtraInformation": object? -> //key value
+    
 }
 ```
 
@@ -180,3 +188,30 @@ Example Request:
     "newMsisdn": string -> "90..." 
 }
 ```
+
+### rbs.profile.request.ADD_TAG
+
+Example Request: 
+
+```Typescript
+{
+    "userId": "84495906-823d-4835-a37d-ecb30dc7"
+    "tag": {
+        "tagName": "test"
+        "tagType": "test"
+        "tagValue": "test"
+    }
+}
+```
+
+### rbs.profile.request.REMOVE_TAG
+
+```Typescript
+{
+    "userId": "84495906-823d-4835-a37d-ecb30dc7"
+    "tagName": "test"
+}
+```
+
+
+
