@@ -142,13 +142,16 @@ Item {
     path: string // required
 }
 
-Output: same
-output
-rbs.core.request.PUT_DOCUMENT
-action
+Output: {
+    data: object
+    _documentKey: string
+    path: string
+    collection: string
+    updateToken: string
+    createdAt: string // ISO
+    updatedAt: string // ISO
+}
 ```
-
-Output: [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
 
 ---
 
