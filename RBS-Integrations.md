@@ -342,7 +342,7 @@ If you want to overwrite the current value, you should send overwrite attribute 
 
 Action name: `rbs.process.request.START`
 
-Post body:
+Post body for single change:
 
 ```
 {
@@ -354,6 +354,35 @@ Post body:
         itemId: string,
         qty: number,
         overwrite?: boolean
+    }
+}
+```
+
+
+Post body for multiple changes:
+
+```
+{
+    processId: 'PUSH_STOCKS',
+    payload: {
+        increase: [
+            {
+                merchantId: string,
+                storeId: string,
+                variantGroupId: string,
+                itemId: string,
+                qty: number,
+            }
+        ],
+        decrease: [
+            {
+                merchantId: string,
+                storeId: string,
+                variantGroupId: string,
+                itemId: string,
+                qty: number,
+            }
+        ]
     }
 }
 ```
