@@ -60,6 +60,15 @@ environments:
   apiKey: $PARAM(ApiKey)
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
   UndefinedValue: $PARAM(UndefinedValue)
+  SuperUserId: $PARAM(superUserId)
+accessDefinitions:
+  - path: "/users/{userId}"
+    pathRules:
+      - output:
+          read: true
+        rules:
+          - test:
+              EQ: $ENV(SuperUserId)
 roles:
   - roleName: test_role
     delegatedBy:
@@ -84,9 +93,55 @@ services:
   - serviceId: rbs.four
     parameters:
       testParam: $ENV(undefined_valKsjmshhb, "default-env-value-valKsjmshhb")
-  - serviceId: rbs.four
+  - serviceId: rbs.five
+
 
 ```
+
+## Cache Invalidation
+* [rbs.core.request.CREATE_INVALIDATION](#rbscorerequestcreate_invalidation)
+
+* [rbs.core.request.GET_INVALIDATION](#rbscorerequestget_invalidation)
+
+### rbs.core.request.CREATE_INVALIDATION
+```javascript
+Input: Item
+
+Item {
+    invalidation: string; //required
+    S2S:          boolean; //required
+    U2S:          boolean; //required
+}
+
+
+Output {
+    Id:                string;
+    Status:            string; // Completed | InProgress
+    CreateTime:        Date;
+    InvalidationBatch: InvalidationBatch;
+}
+
+InvalidationBatch {
+    Paths:           Paths;
+    CallerReference: string;
+}
+
+Paths {
+    Quantity: number;
+    Items:    string[];
+}
+
+```
+
+### rbs.core.request.GET_INVALIDATION
+```javascript
+Input: Item
+
+Item {
+    id: string
+}
+```
+Same output with [rbs.core.request.CREATE_INVALIDATION](#rbscorerequestcreate_invalidation)
 
 ## CoDB Actions
 
@@ -106,13 +161,13 @@ services:
 
 
 ### rbs.core.request.PUT_DOCUMENT
-- path format is: 
-  
+- path format is:
+
 ```/collection-name-1/document-name-1/.../collection-name-n/document-name-n```
 
 - Allowed max depth (max 'n' is 5)
 
-- ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id. 
+- ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id.
 
 - Reserved data keys: "data", "part", "sort", "collection", "updatedAt", "createdAt", "updateToken", "deletedAt", "projectIdCollectionIndex", "_documentKey"
 
@@ -180,7 +235,7 @@ Output: [rbs.core.request.PUT_DOCUMENT](#rbscorerequestput_document)
 ---
 
 ### rbs.core.request.LIST_DOCUMENTS
-- ⚠️If limited items data size greater than 1Mb, CoDb will set limit automatically 
+- ⚠️If limited items data size greater than 1Mb, CoDb will set limit automatically
 ```javascript
 Input: Item
 
