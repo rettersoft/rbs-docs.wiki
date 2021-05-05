@@ -14,15 +14,20 @@ interface ChangeQtyInput{
 } 
 
 type CartType = "favorite"
+type PoolType = "CARGO"|"RESERVED"|"ON_DEMAND"|"SELF" 
 
 interface GetCartInput{
-    serviceFee: number
     cartId?: string // Default value is the default cart of the user
     segmentId?: string // Default segmentId is used as default value
     zoneId?: string // Default zoneId is used as default value
     cartType?: CartType
+}
+
+interface CartSummaryInput extends GetCartInput{
+    serviceFee: number
     couponCode?: string
     installmentInterestRate?: number
+    poolType?: PoolType
 }
 
 interface Price {
@@ -93,20 +98,27 @@ interface Suborder{
     quantityCoefficient: number
     children?: ChildProduct[]
 }
-
-interface CartSummary {
+interface Cart{
+    appliedCampaigns: { // All campaigns that has been applied to the cart
+        campaignId: string
+        appliedDiscount: number
+    }[]
+    campaignDiscount: number // Campaign discount(streaked price) applied to products
+    campaignDiscountStr: string  // Formatted version of campaignDiscount
+    items: Item[] // Items of the cart which are grouped and can have qty larger than 1, has all the information for the clients to show
+    productCount: number // Total number of products in the cart (excluding child products)
     totalPriceWithTax: Price // Total price of the cart with tax
     totalPriceWithTaxStr: PriceStr // Formatted version of totalPriceWithTax
     totalPriceWithoutTax: Price // Total price of the cart without tax
     totalPriceWithoutTaxStr: PriceStr // Formatted version of totalPriceWithoutTax
-    items: Item[] // Items of the cart which are grouped and can have qty larger than 1, has all the information for the clients to show
+    
+}
+interface CartSummary extends Cart{
     suborders: SubOrder[] // Items of the cart which are singularized and have qty 1, has only the necessary information for order to process
     serviceFeeDiscount: number // Promotion discount applied to service fee
     serviceFeeDiscountStr: string // Formatted version of serviceFeeDiscount
     promotionDiscount: number // Promotion discount applied to products
     promotionDiscountStr: string // Formatted version of promotionDiscount
-    campaignDiscount: number // Campaign discount(streaked price) applied to products
-    campaignDiscountStr: string  // Formatted version of campaignDiscount
     totalDiscount: number // Total discount applied to the cart (serviceFeeDiscount + promotionDiscount + campaignDiscount)
     totalDiscountStr: string  // Formatted version of totalDiscount
     itemTypeTotals: { // Summed up prices of all item types in the cart
@@ -124,11 +136,6 @@ interface CartSummary {
       appliedDiscount: number
       appliedServiceFeeDiscount: number
     }[]
-    appliedCampaigns: { // All campaigns that has been applied to the cart
-        campaignId: string
-        appliedDiscount: number
-    }[]
-    productCount: number // Total number of products in the cart (excluding child products)
 }
 
 
@@ -137,34 +144,35 @@ All price values are integers and their unit is penny.
 
 ## Actions
 
-**rbs.cart.request.CREATE:** creates new cart
+**rbs.cart.request.CREATE:** Creates new cart
 
 `() -> (cartId: string)`
 
 
 ***
 
-**rbs.cart.request.ADD_ITEM:** adds item to cart
+**rbs.cart.request.ADD_ITEM:** Adds item to cart
 
 `(addItemInput: ChangeQtyInput) -> ()`
 
-***
-
 
 ***
 
-**rbs.cart.request.REMOVE_ITEM:** removes item from cart
+**rbs.cart.request.REMOVE_ITEM:** Removes item from cart
 
 `(removeItemInput: ChangeQtyInput) -> ()`
 
-***
-
-
-**rbs.cart.request.SUMMARY:** gets cart summary
-
-`(promotionId: GetCartInput) -> (CartSummary)`
-
 
 ***
 
+**rbs.cart.request.GET:** Gets cart. Mainly used for listing items.
+
+`(promotionId: GetCartInput) -> (Cart)`
+
+
+***
+
+**rbs.cart.request.SUMMARY:** Gets cart summary. Mainly used for checkout process.
+
+`(promotionId: CartSummaryInput) -> (CartSummary)`
 
