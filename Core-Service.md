@@ -114,6 +114,8 @@ services:
 
 - ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id. 
 
+- Reserved data keys: "data", "part", "sort", "collection", "updatedAt", "createdAt", "updateToken", "deletedAt", "projectIdCollectionIndex", "_documentKey"
+
 ```javascript
 Input: Item
 
