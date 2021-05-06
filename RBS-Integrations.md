@@ -21,11 +21,18 @@ PriceStr {
     "priceAfterInterest": string // ₺0,00
 }
 
+AppliedPromotionItem {
+    "promotionId": string, // promotion's ID
+    "discount": number, // applied discount for current promotion
+}
+
 AppliedPromotion {
     "promotionId": string, // promotion's ID
     "title": string, // promotion's human readable name
     "appliedDiscount": number, // applied discount for current promotion
-    "appliedServiceFeeDiscount": number // applied service fee discount for current promotion
+    "appliedServiceFeeDiscount": number, // applied service fee discount for current promotion
+    "erpTags": string[], // ERP codes
+    "tags": string[] // various tags
 }
 
 AppliedCampaign {
@@ -132,6 +139,7 @@ Order {
             "stock": number, // available stocks when the order committed
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
+            "appliedPromotions": AppliedPromotionItem[], // applied promotions for current item
             "totalPriceWithTax": Price, // total prices including taxes
             "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
             "priceWithTax": Price, // single price including taxes
@@ -149,6 +157,7 @@ Order {
             "stock": number, // available stocks when the order committed
             "bundleType": string, // bundle | child | none
             "itemType": string, // product | serviceFee | bag
+            "appliedPromotions": AppliedPromotionItem[], // applied promotions for current item
             "totalPriceWithTax": Price, // total prices including taxes
             "totalPriceWithTaxStr": PriceStr, // total prices including taxes in localized number format
             "priceWithTax": Price, // single price including taxes
