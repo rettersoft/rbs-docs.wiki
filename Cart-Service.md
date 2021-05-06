@@ -67,6 +67,10 @@ interface CartItem {
     totalPriceWithTaxStr: PriceStr // Formatted version of totalPriceWithTax
     priceWithoutTax: Price // Singular price of the item without tax
     priceWithoutTaxStr: PriceStr // Formatted version of priceWithoutTax
+    appliedPromotions: { // Promotions that has been applied to the item
+        promotionId: string
+        discount: number
+    }[]
 }
 
 type BundleType = "bundle"|"child"|"none" // Respectively: Bundle product, child of a bundle product, normal product
@@ -132,9 +136,12 @@ interface CartSummary extends Cart{
         minAmountForFreeServiceFeeStr?: string // Formatted version of minAmountForFreeServiceFee
     }
     appliedPromotions: { // All promotions that has been applied to the cart
-      title: string
-      appliedDiscount: number
-      appliedServiceFeeDiscount: number
+        promotionId: string
+        title: string
+        appliedDiscount: number
+        appliedServiceFeeDiscount: number
+        erpTags: string[]
+        tags: string[]
     }[]
 }
 
