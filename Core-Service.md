@@ -61,6 +61,10 @@ environments:
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
   UndefinedValue: $PARAM(UndefinedValue)
   SuperUserId: $PARAM(superUserId)
+documents:
+  - path: "/collection/{documentId}"
+    data:
+      test: string_data
 accessDefinitions:
   - path: "/users/{userId}"
     pathRules:
