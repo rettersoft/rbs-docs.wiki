@@ -172,6 +172,7 @@ Same output with [rbs.core.request.CREATE_INVALIDATION](#rbscorerequestcreate_in
 - Allowed max depth (max 'n' is 5)
 
 - ⚠️If you set document name to ```{auto}```, CoDB will generate sortable unique id.
+- ⚠️If you set field value to ```null```, CoDB will delete the field.
 
 - Reserved data keys: "data", "part", "sort", "collection", "updatedAt", "createdAt", "updateToken", "deletedAt", "projectIdCollectionIndex", "_documentKey"
 
