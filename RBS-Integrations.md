@@ -391,6 +391,15 @@ Post body for multiple changes:
                 itemId: string,
                 qty: number,
             }
+        ],
+        overwrite: [
+            {
+                merchantId: string,
+                storeId: string,
+                variantGroupId: string,
+                itemId: string,
+                qty: number,
+            }
         ]
     }
 }
