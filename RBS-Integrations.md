@@ -342,6 +342,37 @@ Shipment {
 }
 ```
 
+### Address Model
+
+```typescript
+Address {
+    addressId?: string // address id
+    name: string // a short name to remember the address, i.e. Evim
+    userId?: string // user id
+    nameSurname?: string // person's name and surname for invoice
+    identityNo?: string // national identity number
+    recipient?: string // recipient's name and surname for shipment
+    phone?: string // phone number
+    note?: string // directions
+    country?: string
+    city?: string
+    district?: string
+    neighborhood?: string
+    street?: string
+    building?: string // building number
+    floor?: string // floor number
+    door?: string // door (flat) number
+    postalCode?: string
+    lat?: number // latitude
+    lng?: number // longitude
+    acc?: number // accuracy for gps location in meters
+    invoiceType?: string // C: Corporate, I: Individual
+    companyName?: string // for invoice
+    taxNo?: string // for invoice
+    taxOffice?: string // for invoice
+}
+```
+
 For more information about Shopping Cart related fields please check our [Cart Service](https://github.com/rettersoft/rbs-docs/wiki/Cart-Service).
 
 ## Push Stocks
