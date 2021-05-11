@@ -66,13 +66,14 @@ documents:
     data:
       test: string_data
 accessDefinitions:
-  - path: "/users/{userId}"
+  - path: "/halil/{docId}"
     pathRules:
       - output:
           read: true
+          write: true
         rules:
-          - test:
-              EQ: $ENV(SuperUserId)
+          - path.docId:
+              EQ: $.context.tokenPayload.identity
 roles:
   - roleName: test_role
     delegatedBy:
