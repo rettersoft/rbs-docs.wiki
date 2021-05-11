@@ -105,6 +105,19 @@ services:
 
 Rules:
 ```javascript
+
+enum RtbsActionMethods {
+    GET = 'get',
+    EVENT = 'event',
+    REQUEST = 'request'
+}
+
+enum CallerEnums {
+    USER = "user",
+    SERVICE = "service",
+    UNKNOWN = "unknown"
+}
+
 {   
     path: {}, // resolved path parameters
     context: {
@@ -114,14 +127,28 @@ Rules:
         auth: string
         projectId: string
         action: string
-        actionContext: IRtbsAction
+        actionContext: {
+            method: RtbsActionMethods
+            companyId: string
+            modelName: string
+            serviceId: string
+            actionStern: string
+            rawAction: string
+        }
         caller: CallerEnums
         acceptLanguage: string
         sourceIp: string
         requestId: string
         contentLength: number
         requestTimeEpoch: number
-        tokenPayload: CommonJwtTokenData
+        tokenPayload: {
+            identity: string;
+            anonymous: boolean;
+            projectId: string;
+            userId: string;
+            timestamp: number;
+            claims: { [key: string]: string }
+        }
         targetServiceIds: string[]
         relatedUserId: string
         culture: string
