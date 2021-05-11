@@ -66,7 +66,7 @@ documents:
     data:
       test: string_data
 accessDefinitions:
-  - path: "/halil/{docId}"
+  - path: "/collection/{docId}"
     pathRules:
       - output:
           read: true
@@ -101,6 +101,33 @@ services:
   - serviceId: rbs.five
 
 
+```
+
+Rules:
+```javascript
+{   
+    path: {}, // resolved path parameters
+    context: {
+        processId: string
+        processExecutionId: string
+        userId: string
+        auth: string
+        projectId: string
+        action: string
+        actionContext: IRtbsAction
+        caller: CallerEnums
+        acceptLanguage: string
+        sourceIp: string
+        requestId: string
+        contentLength: number
+        requestTimeEpoch: number
+        tokenPayload: CommonJwtTokenData
+        targetServiceIds: string[]
+        relatedUserId: string
+        culture: string
+        processExecutorId: string
+    }
+}
 ```
 
 ## Cache Invalidation
