@@ -65,7 +65,7 @@ subscriptions:
   - subscriptionPath: "/collection_name"
     subscriptionType: SERVICE // ENUM
     subscriberId: rbs.test
-    subscriptionStartingPosition: TRIM_HORIZON | LATEST //ENUM
+    subscriptionStartingPosition: TRIM_HORIZON | LATEST //ENUM DEFAULT: LATEST
 documents:
   - path: "/collection/{documentId}"
     data:
