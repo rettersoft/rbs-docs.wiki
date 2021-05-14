@@ -61,6 +61,11 @@ environments:
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
   UndefinedValue: $PARAM(UndefinedValue)
   SuperUserId: $PARAM(superUserId)
+subscriptions: 
+  - subscriptionPath: "/collection_name"
+    subscriptionType: SERVICE // ENUM
+    subscriberId: rbs.test
+    subscriptionStartingPosition: TRIM_HORIZON | LATEST //ENUM
 documents:
   - path: "/collection/{documentId}"
     data:
