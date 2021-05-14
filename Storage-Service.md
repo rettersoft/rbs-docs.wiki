@@ -90,6 +90,7 @@ GetImageInputModel {
     contentType?: string; // optional, Content-Type Standart
     compressionLevel?: number; // 0-9 optional
     extract?: boolean; // optional
+    dispose?: boolean; // optional for close downloadable
     fit?: GetImageFitEnum;
 }
 
