@@ -32,6 +32,7 @@ AddressInput has following attributes.
     companyName?: string
     taxNo?: string
     taxOffice?: string
+    isInvoice?: boolean
 }
 ```
 
