@@ -119,6 +119,7 @@ Address {
     companyName?: string // for invoice
     taxNo?: string // for invoice
     taxOffice?: string // for invoice
+    isInvoice?: boolean
 }
 ```
 
