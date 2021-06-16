@@ -8,7 +8,7 @@
 GetClientConfigsInput{
     cartSummary: CartSummary
     segmentId?: string
-    logistics?: string
+    logistics?: SelectedPool
 }
 PaymentMethod = "masterpass"|"iyzico"
 
