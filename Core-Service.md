@@ -356,9 +356,9 @@ User socket connection endpoint(test): wss://socket-test.rtbs.io?auth=<Auth Toke
 
 ``rbs.core.request.USER_CONNECT_TO_SOCKET`` action must add to user send permissions for user socket connections.
 
- - #### Socket Events
-``rbs.core.event.USER_SOCKET_CONNECTED`` event raised when user connected.
-``rbs.core.event.USER_SOCKET_DISCONNECTED`` event raised when user connected.
+#### Socket Events
+- ``rbs.core.event.USER_SOCKET_CONNECTED`` event raised when user connected.
+- ``rbs.core.event.USER_SOCKET_DISCONNECTED`` event raised when user connected.
 
 
 
