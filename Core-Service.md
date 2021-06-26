@@ -360,7 +360,7 @@ You can use ``rbs.core.request.SEND_TO_SOCKET`` action for send message to user 
 
 #### Socket Events
 - ``rbs.core.event.USER_SOCKET_CONNECTED`` event raised when user connected.
-- ``rbs.core.event.USER_SOCKET_DISCONNECTED`` event raised when user connected.
+- ``rbs.core.event.USER_SOCKET_DISCONNECTED`` event raised when user disconnected.
 
 
 
