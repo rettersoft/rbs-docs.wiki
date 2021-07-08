@@ -56,6 +56,7 @@
 ## Project Template Sample
 
 ```yaml
+projectId: 9134654c6e004ea2805a4ae9ee3c3994
 environments:
   apiKey: $PARAM(ApiKey)
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
