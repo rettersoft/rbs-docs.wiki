@@ -224,6 +224,8 @@ Same output with [rbs.core.request.CREATE_INVALIDATION](#rbscorerequestcreate_in
 
 * [rbs.core.request.DELETE_DOCUMENT](#rbscorerequestdelete_document)
 
+* [rbs.core.request.DELETE_COLLECTION](#rbscorerequestdelete_collection)
+
 
 ### rbs.core.request.PUT_DOCUMENT
 - path format is:
@@ -343,6 +345,20 @@ Input: Item
 
 Item {
     path: string // required
+}
+
+Output: no content 
+```
+
+---
+
+### rbs.core.request.DELETE_COLLECTION
+
+```javascript
+Input: Item
+
+Item {
+ collectionPath:"/collection path" 
 }
 
 Output: no content 
