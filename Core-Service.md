@@ -287,7 +287,7 @@ Output: {
 
 ### rbs.core.get.DOCUMENT
 
-Get data from cache (cache ttl is 300 second)
+Get data from cache (cache ttl should be greater then 60 seconds and less then 86400 seconds)
 
 ```javascript
 Input: Item
