@@ -294,6 +294,7 @@ Input: Item
 
 Item
 {
+    cacheTtlInSeconds: number // optional - default:0
     path: string // required
 }
 ```
