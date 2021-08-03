@@ -18,6 +18,7 @@ const input = {
     merchantId?: string = 'default'
     zoneId?: string = 'default'
     segment?: string = 'default'
+    inStock?: boolean
 }
 ```
 ``` javascript
@@ -34,7 +35,8 @@ const input = {
         variantGroupId: string,
         id: string,
         merchantId: string? // Default: default
-    }]
+    }],
+    inStock: boolean
 }
 ```
 
