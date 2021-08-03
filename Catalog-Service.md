@@ -83,10 +83,19 @@ Aggregate action fetches the filter aggregations for a search. It is mostly be c
 
  - **rbs.categories.get.DATA**
 
-`(locale: string? = 'en_US') -> CategoryTree`
 
+``` javascript
+const request = {
+     locale?: string, // default: tr_TR
+     zoneId?: string,
+     segment?: string,
+     inStock?: boolean     
+}
+```
+``` javascript
+const response = CategoryTree 
+```
 Returns the category tree for the project.
-
 ---
 
 - **rbs.catalog.request.UPDATE_ITEM**
