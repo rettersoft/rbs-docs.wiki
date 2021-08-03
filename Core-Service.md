@@ -245,6 +245,7 @@ Input: Item
 Item {
     path: string // required
     data: object // required
+    ifNotExist: boolean // optional default: false
 }
 
 Output: {
