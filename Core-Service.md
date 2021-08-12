@@ -163,6 +163,29 @@ enum CallerEnums {
 }
 ```
 
+## Rate Limit Options Sample
+
+```
+[
+    {
+        action: "rbs.core.request.PUT_*",
+        duration: 55,
+        max: 5
+    },
+    {
+        action: "rbs.core.*",
+        duration: 66,
+        max: 6
+    },
+    {
+        action: "*",
+        duration: 77,
+        max: 7
+    }
+]
+```
+
+
 ## Cache Invalidation
 * [rbs.core.request.CREATE_INVALIDATION](#rbscorerequestcreate_invalidation)
 
