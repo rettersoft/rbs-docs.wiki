@@ -36,7 +36,10 @@ const input = {
         id: string,
         merchantId: string? // Default: default
     }],
-    inStock: boolean
+    zoneId: string?, //default: 'default'
+    segment: string?, //default: 'default'
+    locale: string?, //default: tr_TR
+    inStock: boolean?
 }
 ```
 
