@@ -165,7 +165,7 @@ enum CallerEnums {
 
 ## Rate Limit Options Sample
 
-```
+```json
 [
     {
         action: "rbs.core.request.PUT_*",
