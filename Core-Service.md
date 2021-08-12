@@ -164,7 +164,7 @@ enum CallerEnums {
 ```
 
 ## Rate Limit Options Sample
-You can define at '''RBS Console > Project Detail > Roles & Definitions > Rate Limit Options'''
+```RBS Console > Project Detail > Roles & Definitions > Rate Limit Options```
 ```json
 [
     {
