@@ -1,5 +1,16 @@
 ## Rbs Core Service
 
+## User Logout
+```rbs.core.request.LOGOUT_USER```
+```js
+Input: Item
+
+Item {
+   "refreshToken": string
+}
+```
+
+
 #### Service Manifest
 
 * ``lifeCycleEvents``
