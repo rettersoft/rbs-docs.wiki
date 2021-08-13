@@ -79,13 +79,12 @@ const input = {
     locale: string?, // default: tr_TR,
     zoneId: string?, // default: 'default'
     segment: string?, // default: 'default'
-    inStock: boolean?, // default: false,
+    inStock: boolean?, // default: false
     sortAttribute: string?, // ex: 'priceTag.price.normal', 'attributes.brand.keyword'
     sortOrder: enum(string), // 'asc' or 'desc'
     tags: string[], // default []
     includeBlobs: boolean?, // default: false
     categoryId: string?,
-    aggsFilters: Filter[]?,
     matchTerms: Term[]?, // default: []
     priceRange: PriceRange?,
     range: SearchRange?,
