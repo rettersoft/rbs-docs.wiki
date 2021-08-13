@@ -69,7 +69,30 @@ const response = CatalogResponseItem[]
  - **rbs.catalog.request.SEARCH**
 
 
-`(modelName:string, locale:string? = 'tr_TR', filters:[SearchFilterValue]?, searchTerm:string?,size: int? = 20, inStock: bool? = false, sortAttribute: string? = 'price', sortOrder:string? = 'asc') -> [CatalogItem]`
+``` javascript
+const input = {
+    modelName: string,
+    searchTerm: string?,
+    from: number?, // default: 0,
+    size: number?,  //default: 20,
+    filters: SearchFilterValue[]?,
+    locale: string?, // default: tr_TR,
+    zoneId: string?, // default: 'default'
+    segment: string?, // default: 'default'
+    inStock: boolean?, // default: false,
+    sortAttribute: string?, // ex: 'priceTag.price.normal', 'attributes.brand.keyword'
+    sortOrder: enum(string), // 'asc' or 'desc'
+    tags: string[], // default []
+    includeBlobs: boolean?, // default: false
+    categoryId: string?,
+    aggsFilters: Filter[]?,
+    matchTerms: Term[]?, // default: []
+    priceRange: PriceRange?,
+    range: SearchRange?,
+    isBackOffice: boolean?, // default: false,
+    sortBy: SortBy[]?,
+}
+```
 
 Search action searches products in projects product catalog.
 
