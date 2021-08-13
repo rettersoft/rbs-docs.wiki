@@ -177,7 +177,9 @@ enum CallerEnums {
 ## Rate Limit Options Sample
 ```RBS Console > Project Detail > Roles & Definitions > Rate Limit Options```
 ```json
-[
+{
+  "whiteList": ["127.0.0.1"],
+  "rateLimitOptions": [
     {
         "action": "rbs.core.request.PUT_*",
         "duration": 55,
@@ -194,6 +196,7 @@ enum CallerEnums {
         "max": 7
     }
 ]
+}
 ```
 
 
