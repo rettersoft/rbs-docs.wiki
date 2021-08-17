@@ -1,5 +1,3 @@
-# Test Mode in Process Development
-
 Test processes must set "test" flag as boolean "TRUE" to enable *test* mode.
 Thus, you will be able to use custom tokens when you call other services.
 As best practice, test processes should have been designed to run in "express" mode.
