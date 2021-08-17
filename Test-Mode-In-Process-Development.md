@@ -37,38 +37,38 @@ interface Result {
 ```nomnoml
 [DEFAULT_PROFILE |
     state: {
-    ···"defaultUserId.$": "$$.ULID",
-    ···"defaultRoles": \["enduser"\]
+       "defaultUserId.$": "$$.ULID",
+       "defaultRoles": \["enduser"\]
     }
 ]
 
 [PROFILE |
     state: {
-    ···"profile": {
-    ······"userId.$": "$$.OR($.payload.userId, $.defaultUserId)",
-    ······"roles.$": "$$.OR($.payload.roles, $.defaultRoles)",
-    ······"phoneNumber.$": "$.payload.phoneNumber"
-    ···}
+       "profile": {
+          "userId.$": "$$.OR($.payload.userId, $.defaultUserId)",
+          "roles.$": "$$.OR($.payload.roles, $.defaultRoles)",
+          "phoneNumber.$": "$.payload.phoneNumber"
+       }
     } |
     onHasToken: { "payload.token": { "EX": true } }
 ]
 
 [TOKEN |
     state: {
-    ···"newToken": {
-    ······"customToken.$": "$.payload.token"
-    ···}
+       "newToken": {
+          "customToken.$": "$.payload.token"
+       }
     }
 ]
 
 [GENERATE_TOKEN |
     action: rbs.core.request.GENERATE_CUSTOM_TOKEN |
     parameters: {
-    ···"userId.$": "$.profile.userId",
-    ···"roleNames.$": "$.profile.roles",
-    ···"claims": {
-    ······"msisdn.$": "$.profile.phoneNumber"
-    ···}
+       "userId.$": "$.profile.userId",
+       "roleNames.$": "$.profile.roles",
+       "claims": {
+          "msisdn.$": "$.profile.phoneNumber"
+       }
     } |
     resultPath: newToken |
     outputPath: $.0.response |
@@ -79,7 +79,7 @@ interface Result {
 [ADD_ITEMS_TO_CART |
     action: rbs.cart.request.SET_ITEMS |
     parameters: {
-    ···"items.$": "$.payload.items"
+       "items.$": "$.payload.items"
     } |
     resultPath: cart |
     outputPath: $.0 |
@@ -108,9 +108,9 @@ interface Result {
 
 [SUCCESS |
     parameters: {
-    ···"profile.$": "$.profile",
-    ···"token.$": "$.newToken.customToken",
-    ···"summary.$": "$.summary.response"
+       "profile.$": "$.profile",
+       "token.$": "$.newToken.customToken",
+       "summary.$": "$.summary.response"
     }
 ]
 
@@ -129,9 +129,9 @@ interface Result {
 [FAILED |
     error: Test has been failed! |
     parameters: {
-    ···"profile.$": "$.profile",
-    ···"token.$": "$.newToken.customToken",
-    ···"summary.$": "$.summary.response"
+       "profile.$": "$.profile",
+       "token.$": "$.newToken.customToken",
+       "summary.$": "$.summary.response"
     }
 ]
 
@@ -214,8 +214,8 @@ interface Result {
 
 [CHECK_PROMOTIONS |
     st: {
-    ···"count": "{{ promotions.length }}",
-    ···"ids": "{{ promotions.map(p => p.id) }}"
+       "count": "{{ promotions.length }}",
+       "ids": "{{ promotions.map(p => p.id) }}"
     }
     resultPath: createdPromotions |
     onSuccess: { "createdPromotions.count": { "EQ": 2 } } |
