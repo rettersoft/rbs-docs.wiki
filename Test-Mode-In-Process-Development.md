@@ -197,12 +197,6 @@ By modifying the process below, you can create various promotions according to y
 interface Payload {
     promotions: PromotionInput[]
 }
-
-interface Result {
-    profile: {key: string, any}
-    token: string
-    summary: CartSummaryResponse
-}
 ```
 
 ```nomnoml
