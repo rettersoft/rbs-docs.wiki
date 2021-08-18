@@ -16,6 +16,10 @@ Item {
 * ``lifeCycleEvents``
   if you set this field to 'false' you miss the INTALL/UNINSTALL actions. default: true
 
+* ``sendActionInPath``
+  if you set this field to 'true' you get the action in path. default: false
+`{serviceHandler}/{action}`
+
 ```js
 {
     ServiceManifestModel
@@ -32,8 +36,17 @@ Item {
         serviceParameters ? : string[]
         dependsOn ? : string[]
         lifeCycleEvents ? : boolean
+        sendActionInPath?: boolean
+        schemas: ServiceActionSchemaModel[]
     }
 
+    ServiceActionSchemaModel{
+        action: string
+        description: string
+        input: object // JSON-Schema Draft-07
+        output: object // JSON-Schema Draft-07
+    }
+ 
     LinkItem
     {
         title: string
