@@ -37,7 +37,7 @@ Item {
         dependsOn ? : string[]
         lifeCycleEvents ? : boolean
         sendActionInPath?: boolean
-        schemas: ServiceActionSchemaModel[]
+        schemaList: ServiceActionSchemaModel[]
     }
 
     ServiceActionSchemaModel{
@@ -83,7 +83,7 @@ Item {
 projectId: 9134654c6e004ea2805a4ae9ee3c3994
 readmeMd: >
   Readme md
-processSchemas:
+processSchemaList:
   - processId: string
     description: string
     input: {} //JSON Schema Draft-07
