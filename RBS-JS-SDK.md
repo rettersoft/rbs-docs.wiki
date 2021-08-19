@@ -14,21 +14,20 @@ RBS JS SDK can be used in two types of clients:
 Client can be initialized with a project id. **Project ID** can is a unique id of a project created in RBS developer console.
 
 ```
-const rbs = new RBS({
-    projectId: "{PROJECT_ID}"
+const rbs = RBS.getInstance({
+  projectId: '{PROJECT_ID}'
 })
 ```
 
 ### Service initialization
 
 ```
-const rbs = new RBS({
-    projectId: "{PROJECT_ID}",
-    developerId: "{COMPANY_ID}", // Optional
-    serviceId: "{SERVICE_ID}", // Optional
-    secretKey: "{SECRET_KEY}" // Optional
-    rbsUrl: 'https://core-test.rettermobile.com' // Optional. 
-})
+const rbs = RBS.getInstance({
+    projectId: request.projectId,
+    developerId: 'rbs',
+    serviceId: 'pm',
+    secretKey: process.env.RBS_SECRET_KEY,
+}, true) // return new instance or cached instance
 ```
 
 **Developer Id**: The id of the developer registered in RBS developer console.
