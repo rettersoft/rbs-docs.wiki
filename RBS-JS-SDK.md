@@ -61,7 +61,7 @@ let result = await rbs.send({
 
 ### Authenticate with custom token
 ```
-let authResult = await rbs.authenticateWithCustomToken(result[0].response.customToken)
+let authResult = await rbs.authenticateWithCustomToken("{A_CUSTOM_TOKEN}")
 ```
 
 
