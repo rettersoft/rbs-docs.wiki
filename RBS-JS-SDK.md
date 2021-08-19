@@ -52,18 +52,16 @@ const rbs = new RBS({
 
 ```
 let result = await rbs.send({
-    action: 'rbs.basicauth.request.START_AUTH',
+    action: 'rbs.someservice.request.SOME_ACTION',
     data: {
-        "msisdn": "+905301232323"
+        "a": "1"
     }
 })
 ```
 
 ### Authenticate with custom token
 ```
-const rbs = RBS.getInstance({
-  projectId: '{PROJECT_ID}'
-})
+let authResult = await rbs.authenticateWithCustomToken(result[0].response.customToken)
 ```
 
 
