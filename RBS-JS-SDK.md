@@ -27,6 +27,7 @@ const rbs = RBS.getInstance({
     developerId: 'rbs',
     serviceId: 'pm',
     secretKey: process.env.RBS_SECRET_KEY,
+    region: RbsRegion.euWest1Beta,
 }, true) // return new instance or cached instance
 ```
 
@@ -58,6 +59,14 @@ let result = await rbs.send({
 })
 ```
 
+### Authenticate with custom token
+```
+const rbs = RBS.getInstance({
+  projectId: '{PROJECT_ID}'
+})
+```
+
+
 ### Auth State Change Listener
 
 ```
@@ -83,4 +92,5 @@ export interface RBSAuthChangedEvent {
     message?: string
 }
 ```
+
 
