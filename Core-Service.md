@@ -41,7 +41,7 @@ Item {
     }
 
     ServiceActionSchemaModel{
-        action: string
+        actions: string[]
         description: string
         input: object // JSON-Schema Draft-07
         output: object // JSON-Schema Draft-07
