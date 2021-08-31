@@ -11,7 +11,7 @@ Input: Item
 Item {
    "allTokens": boolean // optional
    "refreshToken": string // optional when 'allTokens' field was false or undefined
-   "userId": string // for service calls - 'allTokens' must be true
+   "userId": string // for service calls only - 'allTokens' must be true
 }
 ```
 
