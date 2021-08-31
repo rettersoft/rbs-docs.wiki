@@ -2,7 +2,9 @@
 
 ## User Logout
 ```rbs.core.request.LOGOUT_USER```
+
 if you wan to remove all refresh tokens, you should set true of 'allTokens' field
+
 ```js
 Input: Item
 
