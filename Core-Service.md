@@ -1,6 +1,6 @@
 ## Rbs Core Service
 
-## User Logout
+### User Logout
 ```rbs.core.request.LOGOUT_USER```
 
 if you want to remove all refresh tokens, you should set ```true``` of ```allTokens``` field
@@ -15,6 +15,19 @@ Item {
 }
 ```
 
+### Get Project Detail
+
+```rbs.core.request.PROJECT_DETAIL```
+
+```js
+Input: No Input
+
+Output: {
+    projectId: string
+    alias: string
+    createdAt: string
+}
+```
 
 #### Service Manifest
 
