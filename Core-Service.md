@@ -106,7 +106,6 @@ processSchemaList:
     description: string
     input: {} //JSON Schema Draft-07
     output: {} //JSON Schema Draft-07
-
 environments:
   apiKey: $PARAM(ApiKey)
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
