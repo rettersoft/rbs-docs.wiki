@@ -36,7 +36,7 @@ Output: {
 
 * ``sendActionInPath``
   if you set this field to 'true' you get the action in path. default: false
-`{serviceHandler}/{action}`
+  `{serviceHandler}/{action}`
 
 ```js
 {
@@ -165,7 +165,7 @@ services:
 
 ```
 
-Rules:
+### Rule Contexts
 ```javascript
 
 enum RtbsActionMethods {
@@ -180,42 +180,53 @@ enum CallerEnums {
     UNKNOWN = "unknown"
 }
 
+// All string value's defaults are empty string ("") 
+Context {
+    processId: string
+    processExecutionId: string
+    userId: string
+    auth: string
+    projectId: string
+    action: string
+    actionContext: {
+        method: RtbsActionMethods
+        companyId: string
+        modelName: string
+        serviceId: string
+        actionStern: string
+        rawAction: string
+    }
+    caller: CallerEnums
+    acceptLanguage: string
+    sourceIp: string
+    requestId: string
+    contentLength: number
+    requestTimeEpoch: number
+    tokenPayload: {
+        identity: string;
+        anonymous: boolean;
+        projectId: string;
+        userId: string;
+        timestamp: number;
+        claims: { [key: string]: string }
+    }
+    targetServiceIds: string[]
+    relatedUserId: string
+    culture: string
+    processExecutorId: string
+}
+```
+#### Access Definition Rule Context
+```js
 {   
     path: {}, // resolved path parameters
-    context: {
-        processId: string
-        processExecutionId: string
-        userId: string
-        auth: string
-        projectId: string
-        action: string
-        actionContext: {
-            method: RtbsActionMethods
-            companyId: string
-            modelName: string
-            serviceId: string
-            actionStern: string
-            rawAction: string
-        }
-        caller: CallerEnums
-        acceptLanguage: string
-        sourceIp: string
-        requestId: string
-        contentLength: number
-        requestTimeEpoch: number
-        tokenPayload: {
-            identity: string;
-            anonymous: boolean;
-            projectId: string;
-            userId: string;
-            timestamp: number;
-            claims: { [key: string]: string }
-        }
-        targetServiceIds: string[]
-        relatedUserId: string
-        culture: string
-        processExecutorId: string
-    }
+    context: Context
+}
+```
+#### Log Mapping Rule Context
+```js
+{
+    context: Context
 }
 ```
 
@@ -468,8 +479,3 @@ You can use ``rbs.core.request.SEND_TO_SOCKET`` action for send message to user 
 #### Socket Events
 - ``rbs.core.event.USER_SOCKET_CONNECTED`` event raised when user connected.
 - ``rbs.core.event.USER_SOCKET_DISCONNECTED`` event raised when user disconnected.
-
-
-
-
-
