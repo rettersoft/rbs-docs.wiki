@@ -112,6 +112,12 @@ environments:
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
   UndefinedValue: $PARAM(UndefinedValue)
   SuperUserId: $PARAM(superUserId)
+logMapping:
+  - key: 'param1'
+    query: $.request.data.test
+    rules:
+      - context.action:
+          EQ: rbs.core.request.TEST
 subscriptions: 
   - subscriptionPath: "/collection_name"
     subscriptionType: SERVICE // ENUM
