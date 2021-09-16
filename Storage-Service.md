@@ -3,6 +3,7 @@
 ## Actions
 
 * [rbs.storage.request.SAVE_IMAGE](#rbsstoragerequestsave_image)
+* [rbs.storage.request.SAVE_IMAGE_WITH_CUSTOM_ID](#rbsstoragerequestsave_image_with_custom_id)
 * [rbs.storage.request.SAVE_IMAGE_FROM_URL](#rbsstoragerequestsave_image_from_url)
 * [rbs.storage.request.SAVE_FILE](#rbsstoragerequestsave_file)
 * [rbs.storage.request.DELETE_IMAGE](#rbsstoragerequestdelete_image)
@@ -60,6 +61,18 @@ Put an image.
 Input: SaveImageConfig
 
 SaveImageConfig {
+    data: string, // base64 encoded string IsNotEmpty
+    ttlInSeconds?: number // Min(0) Max(2592000) IsOptional set to '0' for persist
+}
+```
+
+### rbs.storage.request.SAVE_IMAGE_WITH_CUSTOM_ID
+Put an image with custom id.
+```javascript
+Input: SaveImageConfigWithCustomId
+
+SaveImageConfigWithCustomId {
+    id: string // regex: ^([A-Za-z0-9_-])+$ MaxLength: 128  MinLen: 1
     data: string, // base64 encoded string IsNotEmpty
     ttlInSeconds?: number // Min(0) Max(2592000) IsOptional set to '0' for persist
 }
