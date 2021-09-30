@@ -2,17 +2,17 @@
 
 ### Actions
 
-* [rbs.wallet.request.CREATE_BALANCE](#rbswalletrequestcreatebalance)
+* [rbs.wallet.request.CREATE_BALANCE](#rbswalletrequestcreate_balance)
 
 * [rbs.wallet.request.BALANCE](#rbswalletrequestbalance)
 
-* [rbs.wallet.request.EXECUTE.OPERATION](#rbswalletrequestexecuteoperation)
+* [rbs.wallet.request.EXECUTE.OPERATION](#rbswalletrequestexecute_operation)
 
-* [rbs.wallet.request.TRANSACTION.LIST](#rbswalletrequesttransactionlist)
+* [rbs.wallet.request.TRANSACTION.LIST](#rbswalletrequesttransaction_list)
 
-* [rbs.wallet.request.UPDATE.BALANCE.NAME](#rbswalletrequestupdatebalancename)
+* [rbs.wallet.request.UPDATE.BALANCE.NAME](#rbswalletrequestupdate_balance_name)
 
-* [rbs.wallet.request.UPDATE.BALANCE.MIN.LIMIT](#rbswalletrequestupdatebalancename)
+* [rbs.wallet.request.UPDATE.BALANCE.MIN.LIMIT](#rbswalletrequestupdate_balance_name)
 
 ##### Types and Enums
 ```js
