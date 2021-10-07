@@ -111,6 +111,11 @@ environments:
   DummyUndefinedWithDefaultValue: $PARAM(DummyUndefinedWithDefaultValue, "DummyUndefinedWithDefaultValue-default-value")
   UndefinedValue: $PARAM(UndefinedValue)
   SuperUserId: $PARAM(superUserId)
+logMasks:
+  - query: $.foo // $ -> request
+    maskWith: '#' // optional default *
+    unmaskEnd: 1 // optional default 0
+    unmaskStart: 1 // optional default 0
 logMapping:
   - key: 'param1'
     query: $.request.data.test
