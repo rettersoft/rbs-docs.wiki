@@ -114,8 +114,8 @@ environments:
 logMasks:
   - query: $.foo // $ -> request Ex: {"foo": "bar"}
     maskWith: '#' // optional default *
-    unmaskEnd: 1 // optional default 0 Ex: b**
-    unmaskStart: 1 // optional default 0 Ex: **r 
+    unmaskEnd: 1 // optional default 0 Ex: **r
+    unmaskStart: 1 // optional default 0 Ex: b** 
 logMapping:
   - key: 'param1'
     query: $.request.data.test
