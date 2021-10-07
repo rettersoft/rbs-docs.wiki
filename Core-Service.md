@@ -112,10 +112,10 @@ environments:
   UndefinedValue: $PARAM(UndefinedValue)
   SuperUserId: $PARAM(superUserId)
 logMasks:
-  - query: $.foo // $ -> request
+  - query: $.foo // $ -> request Ex: {"foo": "bar"}
     maskWith: '#' // optional default *
-    unmaskEnd: 1 // optional default 0
-    unmaskStart: 1 // optional default 0
+    unmaskEnd: 1 // optional default 0 Ex: b**
+    unmaskStart: 1 // optional default 0 Ex: **r 
 logMapping:
   - key: 'param1'
     query: $.request.data.test
