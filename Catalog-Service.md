@@ -225,4 +225,13 @@ const response = {
 }
 ```
 
+---
+- **rbs.product.event.REMOVED**
+``` javascript
+const response = {
+     modelName: string,
+     variantGroupId: string,
+     id: string,
+}
+```
 
