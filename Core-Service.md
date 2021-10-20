@@ -236,6 +236,9 @@ Context {
 
 ## Rate Limit Options Sample
 ```RBS Console > Project Detail > Roles & Definitions > Rate Limit Options```
+
+duration: milliseconds
+
 ```json
 {
   "whiteList": ["127.0.0.1"],
