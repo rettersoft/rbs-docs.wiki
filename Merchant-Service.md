@@ -263,6 +263,7 @@ Item : Array<String>
 Payload : PriceEventUpdateRemoveObject
 
 PriceEventUpdateRemoveObject {
+    divider?: number // optional
     variantGroupId: string
     itemId: string
     merchantId: string
